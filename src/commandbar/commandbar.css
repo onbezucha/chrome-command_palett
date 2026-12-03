@@ -230,6 +230,41 @@ kbd {
   color: var(--gray-text);
 }
 
+.hl {
+  font-weight: 500;
+  background: color-mix(in srgb, var(--blue) 30%, transparent);
+  border-radius: 2px;
+}
+
+.foot .notice {
+  font-weight: 500;
+  color: var(--ink);
+}
+.foot .notice.err {
+  color: #c0392b;
+}
+
+.detail {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 6px 20px;
+  border-top: 0.5px solid var(--gray-100);
+  font-size: 11px;
+  color: var(--gray-text);
+  flex: none;
+}
+.detail .url {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.detail .when {
+  flex: none;
+}
+
 .foot {
   display: flex;
   gap: 16px;

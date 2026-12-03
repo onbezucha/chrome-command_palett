@@ -1,5 +1,6 @@
 import { evaluate } from './expr'
 import { dateTime } from './datetime'
+import { emoji } from './emoji'
 import { tools } from './tools'
 import { convertUnits } from './units'
 import { vat } from './vat'
@@ -9,14 +10,14 @@ export { needsClipboard } from './tools'
 export type { QuickCtx, QuickResult } from './types'
 
 /**
- * Okamžité výsledky pro napsaný dotaz: nástroje, DPH, datum/čas, převody a kalkulačka.
+ * Okamžité výsledky pro napsaný dotaz: emoji, nástroje, DPH, datum/čas, převody a kalkulačka.
  * První modul, který něco vrátí, vyhrává (pořadí odpovídá jednoznačnosti zápisu).
  */
 export function quickResults(raw: string, ctx: QuickCtx): QuickResult[] {
   const q = raw.trim()
   if (!q || q.startsWith('@')) return []
 
-  for (const fn of [tools, vat, dateTime, convertUnits]) {
+  for (const fn of [emoji, tools, vat, dateTime, convertUnits]) {
     const r = fn(q, ctx)
     if (r.length) return r
   }

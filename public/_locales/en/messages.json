@@ -53,6 +53,14 @@
   "footOpen": {
     "message": "open"
   },
+  "lastUsed": {
+    "message": "last used $WHEN$",
+    "placeholders": {
+      "WHEN": {
+        "content": "$1"
+      }
+    }
+  },
   "footFilter": {
     "message": "filter"
   },
@@ -109,6 +117,28 @@
       }
     }
   },
+  "filterWindow": {
+    "message": "@windows"
+  },
+  "groupWindow": {
+    "message": "Windows"
+  },
+  "windowTitle": {
+    "message": "Window $N$",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
+  "windowTabs": {
+    "message": "$N$ tabs",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
   "filterClosed": {
     "message": "@closed"
   },
@@ -158,6 +188,15 @@
   },
   "hintBackground": {
     "message": "in background"
+  },
+  "justNow": {
+    "message": "just now"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "copyFailed": {
+    "message": "Copy failed"
   },
   "openedBg": {
     "message": "opened in background"

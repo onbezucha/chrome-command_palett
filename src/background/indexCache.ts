@@ -60,6 +60,31 @@ async function loadTabs(): Promise<ResultItem[]> {
     })
 }
 
+/** Ostatní okna (přepínač oken); ukazují se, jen když existuje víc než jedno běžné okno. */
+async function loadWindows(currentWindowId?: number): Promise<ResultItem[]> {
+  const windows = await chrome.windows.getAll({ populate: true, windowTypes: ['normal'] })
+  if (windows.length < 2) return []
+  const ownOrigin = chrome.runtime.getURL('')
+  const out: ResultItem[] = []
+  windows.forEach((w, i) => {
+    if (w.id === undefined || w.id === currentWindowId) return
+    const tabs = (w.tabs ?? []).filter((t) => !t.url?.startsWith(ownOrigin))
+    const active = tabs.find((t) => t.active) ?? tabs[0]
+    const hosts = [...new Set(tabs.map((t) => host(t.url)).filter((h): h is string => !!h))]
+    const no = String(i + 1)
+    out.push({
+      id: `win:${w.id}`,
+      kind: 'window',
+      title: `${msgSub('windowTitle', no)} – ${active?.title || active?.url || ''}`,
+      subtitle: msgSub('windowTabs', String(tabs.length)),
+      lastUsed: Math.max(0, ...tabs.map((t) => t.lastAccessed ?? 0)) || undefined,
+      windowId: w.id,
+      keywords: [...hosts, ...tabs.map((t) => t.title ?? '')].filter(Boolean),
+    })
+  })
+  return out
+}
+
 /** Nedávno zavřené panely (a panely ze zavřených oken). Čtou se živě, mění se rychle. */
 async function loadClosed(): Promise<ResultItem[]> {
   const sessions = await chrome.sessions.getRecentlyClosed({ maxResults: 10 })
@@ -213,8 +238,9 @@ export async function buildIndex(): Promise<IndexData> {
   }
 
   const on = settings.sources
-  const [tabs, closed, { rates, note }, timers] = await Promise.all([
+  const [tabs, windows, closed, { rates, note }, timers] = await Promise.all([
     on.tab ? loadTabs() : [],
+    on.tab ? loadWindows(session.invoker?.windowId) : [],
     on.closed ? loadClosed() : [],
     getRates(settings),
     listTimers(),
@@ -222,6 +248,7 @@ export async function buildIndex(): Promise<IndexData> {
   return {
     items: [
       ...tabs,
+      ...windows,
       ...(on.bookmark ? cache.bookmarks : []),
       ...closed,
       ...(on.history ? cache.history : []),

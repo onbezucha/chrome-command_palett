@@ -20,6 +20,7 @@ export default defineManifest({
     'alarms',
     'notifications',
     'clipboardRead',
+    'clipboardWrite',
   ],
   optional_host_permissions: ['https://www.cnb.cz/*'],
   options_ui: { page: 'src/options/index.html', open_in_tab: true },

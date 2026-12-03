@@ -8,11 +8,15 @@ All notable changes to Trail are documented here.
 
 - Command Bar features ported from the `chrome-arc` project: recently closed tabs (`@zavřené`), search-engine prefixes (`@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm`), per-tab actions (`Alt+W/P/D/M/N`), close-others / close-duplicates / move-to-new-window commands, frecency ranking, background open (`Alt+↵`), selected-text and clipboard pre-fill.
 - Instant results: calculator, unit and currency conversion, VAT, date and time, UUID / URL / Base64 / JSON / colour tools and timers.
+- Match highlighting in result titles and a detail line for the selected result (full URL, last used time).
+- Window switcher: other browser windows appear as results (`@okna` / `@windows` filter, searchable by tab titles and domains); Enter focuses the window and restores it if minimized.
+- Emoji search as an instant result: `:heart`, `:srdce` or `emoji palec` lists matching emoji (Czech and English names, diacritics ignored); Enter copies the emoji. Built-in set of ~380 common emoji, no new dependency.
 - Settings page (`options_ui`) with optional live CNB exchange rates.
 - New permissions: `sessions`, `alarms`, `notifications`; optional host permission `https://www.cnb.cz/*`.
 
 ### Changed
 
+- The „search / open what you typed“ row is now first (right after instant results such as the calculator), so Enter searches by default and matching tabs, bookmarks and history are below it.
 - Command Bar index now reads tabs live and caches bookmarks and history in `storage.session` (replaces the `indexUpdated` streaming).
 - The single shortcut is `Alt+K`; the toolbar icon opens the Command Bar.
 - The manifest and the popup use localized strings from `public/_locales`.

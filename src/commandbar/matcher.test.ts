@@ -138,3 +138,26 @@ describe('prefix a frecency', () => {
     expect(r.map((x) => x.kind)).toEqual(['closed'])
   })
 })
+
+describe('okna', () => {
+  const win = (id: number, title: string, keywords: string[] = []): ResultItem => ({
+    id: `win:${id}`,
+    kind: 'window',
+    title,
+    windowId: id,
+    keywords,
+  })
+  it('okna jsou hned za panely a filtr @okna je izoluje', () => {
+    const items = [
+      win(2, 'Okno 2 – Jira'),
+      tab(1, 'Jira board', 'https://jira.example.com'),
+      bm(1, 'Jira', 'https://jira.example.com/x'),
+    ]
+    expect(rank(items, '', null, NOW).map((i) => i.kind)).toEqual(['tab', 'window', 'bookmark'])
+    expect(rank(items, '', 'window', NOW).map((i) => i.kind)).toEqual(['window'])
+  })
+  it('okno se najde podle domény otevřených panelů', () => {
+    const items = [win(2, 'Okno 2 – Úvod', ['github.com']), win(3, 'Okno 3 – Mail', ['gmail.com'])]
+    expect(rank(items, 'github', null, NOW)[0]?.id).toBe('win:2')
+  })
+})

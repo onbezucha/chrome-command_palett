@@ -2,7 +2,7 @@
 
 **Arc-style Command panel for Chrome.**
 
-Trail is a Chrome extension (Manifest V3) with one focused tool: a **Command Bar** — fuzzy search across open tabs, recently closed tabs, bookmarks, browser history and built-in commands, plus instant results (calculator, conversions, tools).
+Trail is a Chrome extension (Manifest V3) with one focused tool: a **Command Bar** — fuzzy search across open tabs, other browser windows, recently closed tabs, bookmarks, browser history and built-in commands, plus instant results (calculator, conversions, emoji search, tools).
 
 Everything runs locally. No backend, no telemetry. The only optional network access is the daily CNB exchange rate, off by default. The UI ships in Czech (default) and English.
 
@@ -67,21 +67,23 @@ Starts Vite on `http://localhost:5173` with hot module replacement. After changi
 
 Press the command bar shortcut (default `Alt + K`, i.e. `Option + K` on a Mac) anywhere in a normal web page. A floating search dialog appears over the page, focused and ready to type.
 
-- Type to fuzzy-search **open tabs**, **bookmarks**, **history** (last 30 days, up to 200 entries) and **commands**.
+- Type to fuzzy-search **open tabs**, **other windows**, **bookmarks**, **recently closed tabs**, **history** (last 30 days, up to 200 entries) and **commands**.
+- Matching words are highlighted in the result titles, and a line above the footer shows the full URL and when the selected result was last used.
 - Use **↑ / ↓** to move, **Enter** to open, **Esc** to close.
 - Clicking the dimmed background (scrim) also closes it.
-- If nothing matches, the last row becomes a **fallback**: open the typed text as a URL, or search the web for it.
+- The **„search / open what you typed“ row** (for example _Search Google: seznam_) sits at the top of the results, right below instant results such as the calculator. **Enter** on it opens the typed text as a URL or searches the web; the matching tabs, bookmarks and history are listed below it (press **↓** to reach them). When nothing matches, it is the only row.
 - On `chrome://` pages, the Chrome Web Store, and the New Tab page, the Command Bar opens as a **separate popup window** instead of an overlay — the browser does not allow injecting scripts there.
 
 Prefix filters let you restrict the search to one source:
 
-| Prefix | Aliases | Filters |
-| --- | --- | --- |
-| `@panely` | `@panel`, `@tabs`, `@tab` | Open tabs |
-| `@záložky` | `@bookmark`, `@bookmarks` | Bookmarks |
-| `@historie` | `@history` | History |
-| `@zavřené` | `@closed`, `@recent` | Recently closed tabs |
-| `@příkazy` | `@action`, `@actions` | Commands |
+| Prefix      | Aliases                        | Filters               |
+| ----------- | ------------------------------ | --------------------- |
+| `@panely`   | `@panel`, `@tabs`, `@tab`      | Open tabs             |
+| `@okna`     | `@okno`, `@windows`, `@window` | Other browser windows |
+| `@záložky`  | `@bookmark`, `@bookmarks`      | Bookmarks             |
+| `@historie` | `@history`                     | History               |
+| `@zavřené`  | `@closed`, `@recent`           | Recently closed tabs  |
+| `@příkazy`  | `@action`, `@actions`          | Commands              |
 
 Typing a prefix switches to that filter automatically; the filter chips above the results can also be clicked directly, and **Tab** cycles through them.
 
@@ -95,14 +97,14 @@ To use a different shortcut (for example `Cmd + K`), open `chrome://extensions/s
 
 While the Command Bar is open:
 
-| Key | Action |
-| --- | --- |
-| `↑` / `↓` | Move the selection |
-| `Enter` | Open the selected result |
-| `Alt + Enter` | Open in the background and keep the Command Bar open |
-| `Cmd/Ctrl + Enter` | Open or search the typed text right away |
-| `Esc` | Close |
-| `Tab` | Cycle the source filter |
+| Key                | Action                                                         |
+| ------------------ | -------------------------------------------------------------- |
+| `↑` / `↓`          | Move the selection                                             |
+| `Enter`            | Open the selected result (copy it, for instant results)        |
+| `Alt + Enter`      | Open in the background and keep the Command Bar open           |
+| `Cmd/Ctrl + Enter` | Open or search the typed text right away, whatever is selected |
+| `Esc`              | Close                                                          |
+| `Tab`              | Cycle the source filter                                        |
 
 ---
 
@@ -110,23 +112,27 @@ While the Command Bar is open:
 
 Built-in commands (find them with `@příkazy` / `@actions`):
 
-| Command | What it does |
-| --- | --- |
-| New tab | Opens a new tab in the window the Command Bar was opened from |
-| Copy URL of active tab | Copies the active tab's URL to the clipboard |
-| Close other tabs / Close duplicate tabs | Cleans up the window the Command Bar was opened from |
-| Move tab to new window | Detaches the active tab into its own window |
-| Open settings | Opens the settings page |
+| Command                                 | What it does                                                  |
+| --------------------------------------- | ------------------------------------------------------------- |
+| New tab                                 | Opens a new tab in the window the Command Bar was opened from |
+| Copy URL of active tab                  | Copies the active tab's URL to the clipboard                  |
+| Close other tabs / Close duplicate tabs | Cleans up the window the Command Bar was opened from          |
+| Move tab to new window                  | Detaches the active tab into its own window                   |
+| Open settings                           | Opens the settings page                                       |
 
 **Tab actions:** `Alt+W` close, `Alt+P` pin, `Alt+D` duplicate, `Alt+M` mute, `Alt+N` move to a new window — applied to the selected tab row.
 
 **Search engines:** type a prefix to search a service directly — `@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm` (plus your own, see settings). Recently closed tabs are searchable with `@zavřené` / `@closed`.
 
-**Instant results:** calculator (own parser, no `eval`), unit and currency conversion (built-in approximate rates, optionally the daily CNB rate), VAT, date and time, and tools (UUID, URL/Base64, JSON, colours with eyedropper, timers via `chrome.alarms`).
+**Window switcher:** when more than one normal browser window is open, every _other_ window is a result (the active tab's title and the number of tabs; the window the Command Bar was opened from is left out). It is found by the titles and domains of its tabs; `@okna` / `@windows` lists only windows. **Enter** focuses the window and restores it if it is minimised. Windows follow the „Open tabs“ source in settings.
+
+**Instant results:** calculator (own parser, no `eval`), unit and currency conversion (built-in approximate rates, optionally the daily CNB rate), VAT, date and time, emoji search and tools (UUID, URL/Base64, JSON, colours with eyedropper, timers via `chrome.alarms`). **Enter** on an instant result copies it (or runs it, e.g. a timer) and shows „✓ Copied“; if the browser refuses to write to the clipboard, a red „Copy failed“ is shown and the Command Bar stays open.
+
+**Emoji search:** type `:` followed by a word — `:heart`, `:srdce`, `:usmev` — or `emoji thumb`. Up to 8 matches are listed (Czech and English names, diacritics ignored), and **Enter** copies the selected emoji. A bare `:` lists the first few. The built-in set has about 380 common emoji (no skin-tone variants and not the full Unicode set); it is a plain list in `src/commandbar/quick/emoji.ts`, so it is easy to extend.
 
 **Settings page:** sources, history window and size, behaviour (selected text pre-fill, clipboard URL, switch to an already open tab), VAT and currency, live rates, custom search engines. Stored in `chrome.storage.local`.
 
-**Ranking rules:** results are grouped as tabs, bookmarks, recently closed tabs, history, commands. Within a group they are scored by fuzzy match quality, with small bonuses for recent use (decays over about a week), for frequent visits (history) and for a match at the start of the title. Tabs from all open windows are searchable, and matching ignores diacritics (`@prikazy` works like `@příkazy`). History that is already open as a tab, bookmark or closed tab is not shown twice.
+**Ranking rules:** instant results come first, then the „search / open what you typed“ row, then the groups: tabs, windows, bookmarks, recently closed tabs, history, commands. Within a group they are scored by fuzzy match quality, with small bonuses for recent use (decays over about a week), for frequent visits (history) and for a match at the start of the title. Tabs from all open windows are searchable, and matching ignores diacritics (`@prikazy` works like `@příkazy`). History that is already open as a tab, bookmark or closed tab is not shown twice.
 
 **Duplicates:** „Close duplicate tabs“ and „switch to the already open tab“ compare URLs ignoring a trailing slash only; the `#hash` counts, because single-page apps use it to tell pages apart.
 
@@ -136,20 +142,21 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 
 ## Permissions and why they are needed
 
-| Permission | Why |
-| --- | --- |
-| `tabs` | List, open and switch tabs from the Command Bar. |
-| `tabGroups` | Show the tab group name next to a tab. |
-| `storage` | Persist settings and timers locally (`chrome.storage.local` / `chrome.storage.session`). |
-| `bookmarks` | Search bookmarks from the Command Bar. |
-| `history` | Search browsing history (last 30 days) from the Command Bar. |
-| `favicon` | Render tab/bookmark favicons in the Command Bar. |
-| `activeTab` | Inject the Command Bar overlay into the current page **only after you invoke Trail** — granted by the shortcut, and it expires when you switch pages. |
-| `scripting` | Deliver the overlay script into the page for the Command Bar. |
-| `sessions` | List recently closed tabs and restore them. |
-| `alarms` | Run timers from the Command Bar so they survive the service worker going to sleep. |
-| `notifications` | Show the timer notification when it fires. |
-| `clipboardRead` | Offer the URL from your clipboard when the Command Bar is empty (can be turned off in settings). |
+| Permission       | Why                                                                                                                                                   |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tabs`           | List, open and switch tabs from the Command Bar.                                                                                                      |
+| `tabGroups`      | Show the tab group name next to a tab.                                                                                                                |
+| `storage`        | Persist settings and timers locally (`chrome.storage.local` / `chrome.storage.session`).                                                              |
+| `bookmarks`      | Search bookmarks from the Command Bar.                                                                                                                |
+| `history`        | Search browsing history (last 30 days) from the Command Bar.                                                                                          |
+| `favicon`        | Render tab/bookmark favicons in the Command Bar.                                                                                                      |
+| `activeTab`      | Inject the Command Bar overlay into the current page **only after you invoke Trail** — granted by the shortcut, and it expires when you switch pages. |
+| `scripting`      | Deliver the overlay script into the page for the Command Bar.                                                                                         |
+| `sessions`       | List recently closed tabs and restore them.                                                                                                           |
+| `alarms`         | Run timers from the Command Bar so they survive the service worker going to sleep.                                                                    |
+| `notifications`  | Show the timer notification when it fires.                                                                                                            |
+| `clipboardWrite` | Copy results (calculator, emoji, colours, the page URL) to your clipboard.                                                                            |
+| `clipboardRead`  | Offer the URL from your clipboard when the Command Bar is empty (can be turned off in settings).                                                      |
 
 **No `<all_urls>` host permission.** Trail never requests blanket access to all websites. The only optional host permission is `https://www.cnb.cz/*`, requested solely if you turn on live exchange rates.
 
@@ -159,7 +166,10 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 
 - The overlay cannot run on `chrome://` pages, the Chrome Web Store or the New Tab page. Trail falls back to a popup window there.
 - Chrome grants `activeTab` only after a shortcut or a click on the extension icon, so the overlay is always opened that way.
-- The service worker cannot read the clipboard; the Command Bar reads it from the page.
+- The service worker cannot read the clipboard; the Command Bar reads it from the page. Writing uses `navigator.clipboard` with a fallback to `document.execCommand('copy')`; some pages may still block both.
+- Emoji search uses a curated list of about 380 emoji, not the full Unicode set.
+- The window switcher needs at least two normal windows; popup and app windows are not listed.
+- Enter on the first row searches the web, so opening a known page by a short name needs one **↓** (or `Cmd/Ctrl + Enter` to search straight away).
 - Chrome remembers shortcuts it assigned earlier — after changing the default, set it manually in `chrome://extensions/shortcuts`.
 - `Ctrl`/`Cmd` + `1…9` are reserved by Chrome and are never used as Trail shortcuts.
 
@@ -185,8 +195,9 @@ npm run format   # Prettier
 src/
   manifest.ts            # MV3 manifest, permissions, commands
   background/            # stateless service worker: messages, index cache, tab actions, timers, rates
-  commandbar/            # overlay + popup fallback + CommandBar component, matcher, prefixes
-    quick/               # instant results: calculator, units, VAT, date/time, tools
+  commandbar/            # overlay + popup fallback + CommandBar component, matcher, prefixes,
+                         # match highlighting (highlight.ts), clipboard helper (clipboard.ts)
+    quick/               # instant results: calculator, units, VAT, date/time, emoji, tools
   options/               # settings page
   shared/                # typed messages, settings, shared types
 ```

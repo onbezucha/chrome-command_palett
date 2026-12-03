@@ -173,3 +173,27 @@ describe('parseDuration', () => {
     expect(parseDuration('abc')).toBeNull()
   })
 })
+
+describe('emoji', () => {
+  it('hledá česky i anglicky', () => {
+    expect(copies(':srdce')).toContain('❤️')
+    expect(copies(':heart')).toContain('❤️')
+    expect(copies('emoji palec')[0]).toBe('👍')
+  })
+  it('ignoruje diakritiku a vícenásobná slova', () => {
+    expect(copies(':usmev')).toContain('😀')
+    expect(copies(':zlata medaile')[0]).toBe('🥇')
+  })
+  it('prázdný dotaz nabídne výchozí emoji, nesmysl nic', () => {
+    expect(quickResults(':', ctx())).toHaveLength(8)
+    expect(quickResults(':qqqzzz', ctx())).toEqual([])
+  })
+  it('název podle jazyka', () => {
+    expect(titles(':pes')[0]).toContain('pes')
+    expect(titles(':dog', ctx({ locale: 'en-US' }))[0]).toContain('dog')
+  })
+  it('neplete se s kalkulačkou ani slovy začínajícími emoji', () => {
+    expect(quickResults('emojis', ctx())).toEqual([])
+    expect(copies('2+2')[0]).toBe('4')
+  })
+})

@@ -8,6 +8,8 @@ describe('parseQuery', () => {
   it('česká i anglická aliasy', () => {
     expect(parseQuery('@panely foo')).toMatchObject({ filter: 'tab', text: 'foo' })
     expect(parseQuery('@tabs foo')).toMatchObject({ filter: 'tab', text: 'foo' })
+    expect(parseQuery('@okna foo')).toMatchObject({ filter: 'window', text: 'foo' })
+    expect(parseQuery('@windows foo')).toMatchObject({ filter: 'window', text: 'foo' })
     expect(parseQuery('@záložky foo')).toMatchObject({ filter: 'bookmark', text: 'foo' })
     expect(parseQuery('@bookmarks foo')).toMatchObject({ filter: 'bookmark', text: 'foo' })
     expect(parseQuery('@historie foo')).toMatchObject({ filter: 'history', text: 'foo' })
@@ -32,6 +34,8 @@ describe('nextFilter', () => {
   it('cykluje a vrací se na Vše', () => {
     let f = nextFilter(null)
     expect(f).toBe('tab')
+    expect(nextFilter(f)).toBe('window')
+    f = nextFilter(f)
     f = nextFilter(f)
     f = nextFilter(f)
     f = nextFilter(f)

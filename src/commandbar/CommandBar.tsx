@@ -6,6 +6,8 @@ import { engineUrl } from './engines'
 import { rank } from './matcher'
 import { nextFilter, parseQuery } from './prefix'
 import { resolveFallback } from './fallback'
+import { copyText } from './clipboard'
+import { relativeTime, splitMatches } from './highlight'
 import { needsClipboard, quickResults, type QuickCtx } from './quick'
 import { isHttpUrl } from '../shared/url'
 
@@ -18,12 +20,14 @@ interface Props {
   initialQuery?: string
 }
 
+const UI_LOCALE = chrome.i18n.getUILanguage()
 const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform)
 const ALT = IS_MAC ? '⌥' : 'Alt'
 
 const FILTERS: { value: ResultFilter | null; label: string }[] = [
   { value: null, label: 'filterAll' },
   { value: 'tab', label: 'filterTab' },
+  { value: 'window', label: 'filterWindow' },
   { value: 'bookmark', label: 'filterBookmark' },
   { value: 'history', label: 'filterHistory' },
   { value: 'closed', label: 'filterClosed' },
@@ -32,6 +36,7 @@ const FILTERS: { value: ResultFilter | null; label: string }[] = [
 
 const GROUP_LABEL: Record<ResultKind, string> = {
   tab: 'groupTab',
+  window: 'groupWindow',
   bookmark: 'groupBookmark',
   closed: 'groupClosed',
   history: 'groupHistory',
@@ -100,6 +105,16 @@ function Fav({ item }: { item: ResultItem }) {
   if (item.kind === 'calc') {
     return <span class="fav">{item.run?.type === 'open-url' ? '↗' : item.run ? '▶' : '='}</span>
   }
+  if (item.kind === 'window') {
+    return (
+      <span class="fav">
+        <svg width="16" height="16" {...svgProps}>
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 9h18" />
+        </svg>
+      </span>
+    )
+  }
   if (item.kind === 'action') {
     return (
       <span class="fav">
@@ -157,6 +172,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   const [clip, setClip] = useState<string | null | undefined>(undefined)
   const [chip, setChip] = useState<ResultFilter | null>(null)
   const [sel, setSel] = useState(0)
+  const [notice, setNotice] = useState<{ text: string; ok: boolean } | null>(null)
   const [opened, setOpened] = useState<Set<string>>(new Set())
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -245,7 +261,12 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
         }
   }, [parsed.text, engine, defaultEngine])
   const total = results.length + (typed ? 1 : 0)
-  const selected = results[sel]
+  // Řádek „hledat/otevřít napsané“ je hned za okamžitými výsledky (kalkulačka, emoji…), před panely a ostatním.
+  const typedAt = typed ? results.filter((r) => r.kind === 'calc').length : -1
+  /** Výsledek na řádku `gi` (index mezi všemi řádky); `undefined` je řádek „napsané“. */
+  const itemAt = (gi: number): ResultItem | undefined =>
+    typed && gi === typedAt ? undefined : results[typed && gi > typedAt ? gi - 1 : gi]
+  const selected = itemAt(sel)
 
   useEffect(() => {
     const input = inputRef.current
@@ -272,6 +293,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   }, [])
 
   useEffect(() => setSel(0), [parsed.text, filter, engine])
+  useEffect(() => setNotice(null), [query])
   // po akci nad panelem (zavření) může výběr ukazovat za konec seznamu
   useEffect(() => setSel((s) => Math.min(s, Math.max(0, total - 1))), [total])
 
@@ -279,16 +301,28 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [sel, results])
 
+  /** Kořen, do kterého se vkládá pomocné pole pro kopírování (Shadow DOM overlaye). */
+  const rootNode = () => inputRef.current?.getRootNode()
+
+  /** Zkopíruje text a ukáže výsledek; při selhání zůstane panel otevřený, ať je to vidět. */
+  async function copyWithNotice(text: string): Promise<boolean> {
+    const ok = await copyText(text, rootNode())
+    setNotice({ text: t(ok ? 'copied' : 'copyFailed'), ok })
+    if (ok) await new Promise((r) => setTimeout(r, 400))
+    return ok
+  }
+
   async function activate(i: number) {
-    const item = results[i]
+    const item = itemAt(i)
+    let keepOpen = false
     try {
       if (item?.kind === 'calc') {
-        await runCalc(item)
+        keepOpen = (await runCalc(item)) === false
         return
       }
       if (item?.kind === 'action' && item.actionId === 'copy-url') {
         // schránka potřebuje fokus stránky, proto se overlay zavře až po zápisu
-        await navigator.clipboard.writeText(idx.activeUrl ?? '')
+        keepOpen = !(await copyWithNotice(idx.activeUrl ?? ''))
         return
       }
       // Overlay se zavře hned: stránka může po přepnutí panelu zamrznout a odpověď by nedorazila.
@@ -302,15 +336,15 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
         await openTyped()
       }
     } finally {
-      onClose()
+      if (!keepOpen) onClose()
     }
   }
 
   /** Řádek `calc`: spustí akci (časovač, pipeta, otevřít URL), jinak zkopíruje výsledek. */
-  async function runCalc(item: ResultItem) {
+  async function runCalc(item: ResultItem): Promise<boolean | void> {
     const run = item.run
     if (!run) {
-      if (item.copy) await navigator.clipboard.writeText(item.copy)
+      if (item.copy) return copyWithNotice(item.copy)
       return
     }
     if (run.type === 'timer') {
@@ -332,7 +366,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
       if (!Picker) return
       try {
         const { sRGBHex } = await new Picker().open()
-        await navigator.clipboard.writeText(sRGBHex)
+        await copyWithNotice(sRGBHex)
       } catch {
         /* zrušeno uživatelem */
       }
@@ -351,7 +385,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
 
   /** Alt+Enter: otevře na pozadí a nechá Command Bar otevřený (víc věcí po sobě). */
   async function openBackground(i: number) {
-    const item = results[i]
+    const item = itemAt(i)
     const id = item ? item.id : 'typed'
     if (item) {
       if (!item.url || item.kind === 'tab' || item.kind === 'action' || item.kind === 'calc') {
@@ -426,7 +460,8 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   }
 
   let lastKind: ResultKind | null = null
-  const rows = results.map((item, i) => {
+  const rows = results.map((item, ri) => {
+    const i = typed && ri >= typedAt ? ri + 1 : ri
     const header = item.kind !== lastKind ? item.kind : null
     lastKind = item.kind
     return (
@@ -441,7 +476,13 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
           onClick={() => void activate(i)}
         >
           <Fav item={item} />
-          <span class="t">{item.title}</span>
+          <span class="t">
+            {item.kind === 'calc' || engine
+              ? item.title
+              : splitMatches(item.title, parsed.text).map((p) =>
+                  p.hit ? <b class="hl">{p.text}</b> : p.text,
+                )}
+          </span>
           <Flags item={item} />
           {opened.has(item.id) && <span class="sub">✓ {t('openedBg')}</span>}
           <span class="sub">{item.kind === 'action' ? t('tagAction') : item.subtitle}</span>
@@ -462,7 +503,9 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
               </svg>
             </button>
           )}
-          {i === sel && item.kind === 'tab' && <kbd>↵ {t('badgeSwitch')}</kbd>}
+          {i === sel && (item.kind === 'tab' || item.kind === 'window') && (
+            <kbd>↵ {t('badgeSwitch')}</kbd>
+          )}
         </div>
       </div>
     )
@@ -536,15 +579,15 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
             aria-label={t('resultsLabel')}
             ref={listRef}
           >
-            {rows}
+            {typed && rows.slice(0, typedAt)}
             {typed && (
               <div
                 class="row"
-                id={`opt-${results.length}`}
+                id={`opt-${typedAt}`}
                 role="option"
-                aria-selected={sel === results.length}
-                onMouseMove={() => setSel(results.length)}
-                onClick={() => void activate(results.length)}
+                aria-selected={sel === typedAt}
+                onMouseMove={() => setSel(typedAt)}
+                onClick={() => void activate(typedAt)}
               >
                 <span class="fav">
                   <svg width="14" height="14" {...svgProps}>
@@ -555,8 +598,23 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
                 {opened.has('typed') && <span class="sub">✓ {t('openedBg')}</span>}
               </div>
             )}
+            {typed ? rows.slice(typedAt) : rows}
             {total === 0 && !query && <div class="empty">{t('searchPlaceholder')}</div>}
           </div>
+
+          {selected && selected.kind !== 'calc' && (selected.url || selected.lastUsed) && (
+            <div class="detail" title={selected.url}>
+              {selected.url && <span class="url">{selected.url}</span>}
+              {selected.lastUsed ? (
+                <span class="when">
+                  {t(
+                    'lastUsed',
+                    relativeTime(selected.lastUsed, Date.now(), UI_LOCALE, t('justNow')),
+                  )}
+                </span>
+              ) : null}
+            </div>
+          )}
 
           <div class="foot">
             {selected?.kind === 'calc' ? (
@@ -592,6 +650,12 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
               </>
             )}
             <span class="spacer" />
+            {notice && (
+              <span class={notice.ok ? 'notice' : 'notice err'} role="status">
+                {notice.ok ? '✓ ' : ''}
+                {notice.text}
+              </span>
+            )}
             <span>
               <kbd>{IS_MAC ? '⌘ ↵' : 'Ctrl ↵'}</kbd> {t('footTyped')}
             </span>

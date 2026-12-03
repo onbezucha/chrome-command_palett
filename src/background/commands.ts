@@ -141,6 +141,15 @@ async function switchToExisting(url: string, background: boolean): Promise<boole
 }
 
 export async function openItem(item: ResultItem, background = false): Promise<void> {
+  if (item.kind === 'window' && item.windowId !== undefined) {
+    const win = await chrome.windows.get(item.windowId)
+    // minimalizované okno se nejdřív obnoví, jinak by `focused` nestačilo
+    await chrome.windows.update(item.windowId, {
+      focused: true,
+      ...(win.state === 'minimized' ? { state: 'normal' as const } : {}),
+    })
+    return
+  }
   if (item.kind === 'tab' && item.tabId !== undefined) {
     await chrome.tabs.update(item.tabId, { active: true })
     if (item.windowId !== undefined) await chrome.windows.update(item.windowId, { focused: true })

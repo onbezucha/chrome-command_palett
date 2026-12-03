@@ -3,7 +3,7 @@
 import type { Settings } from './settings'
 
 /** `calc` = okamžité výsledky (výpočty, převody, nástroje); nejsou součástí hledání ani filtrů. */
-export type ResultKind = 'tab' | 'bookmark' | 'history' | 'closed' | 'action' | 'calc'
+export type ResultKind = 'tab' | 'window' | 'bookmark' | 'history' | 'closed' | 'action' | 'calc'
 export type ResultFilter = Exclude<ResultKind, 'calc'>
 
 export type ActionId =

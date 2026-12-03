@@ -2,11 +2,19 @@ import Fuse from 'fuse.js'
 import type { ResultFilter, ResultItem } from '../shared/types'
 import { stripDiacritics } from './prefix'
 
-export const GROUP_ORDER: ResultFilter[] = ['tab', 'bookmark', 'closed', 'history', 'action']
+export const GROUP_ORDER: ResultFilter[] = [
+  'tab',
+  'window',
+  'bookmark',
+  'closed',
+  'history',
+  'action',
+]
 
 /** Max. počet výsledků na skupinu při filtru „Vše“ / při zapnutém filtru. */
 const CAP_MIXED: Record<ResultFilter, number> = {
   tab: 8,
+  window: 4,
   bookmark: 5,
   closed: 3,
   history: 5,
@@ -63,6 +71,7 @@ export function rank(
   const caps = filter
     ? {
         tab: CAP_FILTERED,
+        window: CAP_FILTERED,
         bookmark: CAP_FILTERED,
         closed: CAP_FILTERED,
         history: CAP_FILTERED,
@@ -101,6 +110,7 @@ export function rank(
 
   const taken: Record<ResultFilter, number> = {
     tab: 0,
+    window: 0,
     bookmark: 0,
     closed: 0,
     history: 0,

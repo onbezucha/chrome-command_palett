@@ -53,6 +53,14 @@
   "footOpen": {
     "message": "otevřít"
   },
+  "lastUsed": {
+    "message": "naposledy $WHEN$",
+    "placeholders": {
+      "WHEN": {
+        "content": "$1"
+      }
+    }
+  },
   "footFilter": {
     "message": "filtr"
   },
@@ -109,6 +117,28 @@
       }
     }
   },
+  "filterWindow": {
+    "message": "@okna"
+  },
+  "groupWindow": {
+    "message": "Okna"
+  },
+  "windowTitle": {
+    "message": "Okno $N$",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
+  "windowTabs": {
+    "message": "panelů: $N$",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
   "filterClosed": {
     "message": "@zavřené"
   },
@@ -158,6 +188,15 @@
   },
   "hintBackground": {
     "message": "na pozadí"
+  },
+  "justNow": {
+    "message": "právě teď"
+  },
+  "copied": {
+    "message": "Zkopírováno"
+  },
+  "copyFailed": {
+    "message": "Kopírování selhalo"
   },
   "openedBg": {
     "message": "otevřeno na pozadí"

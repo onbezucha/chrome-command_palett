@@ -18,7 +18,7 @@ Vitest, ESLint + Prettier. Žádný backend; jediný síťový požadavek je vol
 
 ```
 permissions: tabs, tabGroups, sessions, storage, bookmarks, history, favicon, activeTab, scripting,
-             alarms, notifications, clipboardRead
+             alarms, notifications, clipboardRead, clipboardWrite
 host_permissions: (žádná)
 optional_host_permissions: https://www.cnb.cz/*   # jen po zapnutí „živých kurzů“
 ```
@@ -39,6 +39,7 @@ Overlay se vkládá přes `activeTab` + `scripting.executeScript` po zkratce.
   `role="dialog"`). Na `chrome://`, Web Store a New Tab se otevře popup 680×560.
 - Zdroje: otevřené panely (všechna okna; skupina, číslo okna, zvuk, spící, připnuté), záložky,
   nedávno zavřené panely (`sessions`), historie (30 dní, max 200), příkazy.
+- Přepínač oken: když je víc běžných oken, každé jiné okno je řádek (název aktivního panelu, počet panelů, hledá se i podle domén a názvů panelů); Enter okno zaostří (minimalizované obnoví). Filtr `@okna`/`@windows`, zapíná se se zdrojem „panely“.
 - Filtry `@panely`, `@záložky`, `@zavřené`, `@historie`, `@příkazy` (+ anglické aliasy) a stejné
   chipy; `Tab` cyklí filtry.
 - Vyhledávače přes prefix: `@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm` (seznam v `engines.ts`) – `@yt foo`
@@ -51,17 +52,18 @@ Overlay se vkládá přes `activeTab` + `scripting.executeScript` po zkratce.
 - Označený text na stránce se předvyplní (kurzor na začátku); u prázdného panelu se nabídne URL
   ze schránky; otevření URL, která už je otevřená, přepne na existující panel (vše vypínatelné).
 - Okamžité výsledky (`commandbar/quick/`, čisté funkce s testy): kalkulačka (vlastní parser, žádný
-  `eval`), převody jednotek a měn, DPH, datum a čas, nástroje (UUID, URL/Base64, JSON, barvy, pipeta,
+  `eval`), převody jednotek a měn, DPH, datum a čas, vyhledávač emoji (`:srdce`, `emoji palec`; vlastní sada ~380 běžných emoji s českými a anglickými názvy, Enter zkopíruje), nástroje (UUID, URL/Base64, JSON, barvy, pipeta,
   časovač přes `chrome.alarms`). Kurzy: zabudované orientační, volitelně denní kurz ČNB.
 - Stránka nastavení (`options_ui`): zdroje, historie (dny, počet), chování, DPH a měna, živé kurzy,
   vlastní vyhledávače a výchozí vyhledávač. Uloženo v `chrome.storage.local`, normalizace s testy.
-- Klávesy: ↑↓, ↵, Esc. Poslední řádek vždy nabízí „hledat/otevřít napsané“; `Cmd/Ctrl+↵` ho spustí hned, bez ohledu na výsledky. Když nic nesedí, ↵ dělá totéž.
+- Zvýraznění shody v názvu výsledku (bez ohledu na diakritiku a velikost písmen) a řádek detailu nad patičkou: úplná URL vybraného výsledku a „naposledy před …“.
+- Klávesy: ↑↓, ↵, Esc. Řádek „hledat/otevřít napsané“ je hned za okamžitými výsledky (kalkulačka, emoji…) a před panely, záložkami a historií, takže Enter ho vybere jako první, pokud není co počítat; `Cmd/Ctrl+↵` ho spustí hned, bez ohledu na výsledky. Když nic nesedí, ↵ dělá totéž.
 - ✅ Od zkratky po vykreslení < 150 ms; výsledky do 50 ms po znaku při 500 položkách historie.
 
 ## 6. Design
 
 Tokeny Etnetera Activate (neoficiální): modrá `#0BBBEF`, teplé šedé, `--ink #1A1A1A`; váhy 400/500;
-hairline bordery 0.5 px; hover 120 ms; stíny jen na overlay; inline SVG ikony, žádné emoji;
+hairline bordery 0.5 px; hover 120 ms; stíny jen na overlay; inline SVG ikony, žádné emoji jako ikony rozhraní (emoji se zobrazují jen jako výsledky vyhledávače emoji);
 dark mode přes `prefers-color-scheme`. Přístupnost: skutečné `<button>`, `aria-label`, kontrast
 min. 4.5:1, `role="dialog"`.
 
