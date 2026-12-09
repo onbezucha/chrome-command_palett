@@ -1,10 +1,38 @@
 # Trail
 
-**Arc-style Command panel for Chrome.**
+**Arc-style Command Bar for Chrome.**
 
-Trail is a Chrome extension (Manifest V3) with one focused tool: a **Command Bar** — fuzzy search across open tabs, other browser windows, recently closed tabs, bookmarks, browser history and built-in commands, plus instant results (calculator, conversions, emoji search, tools).
+Trail is a Chrome extension (Manifest V3) that puts a keyboard-driven **Command Bar** over any page. Search open tabs, other windows, recently closed tabs, bookmarks, history and built-in commands — plus instant results (calculator, conversions, emoji search, tools) — without touching the mouse.
 
-Everything runs locally. No backend, no telemetry. The only optional network access is the daily CNB exchange rate, off by default. The UI ships in Czech (default) and English.
+Everything runs locally. No backend, no telemetry. The only optional network call is the daily CNB exchange rate, off by default. The UI ships in Czech (default) and English.
+
+---
+
+## Screenshots
+
+### Tab search
+
+![Tab search](docs/screenshots/tab-search.jpg)
+
+Type anything to fuzzy-search across all your open tabs, bookmarks and history at once. Filter chips and `@`-prefixes let you narrow to one source.
+
+### Built-in calculator
+
+![Calculator](docs/screenshots/calculator.jpg)
+
+Math expressions are evaluated instantly — no `eval`, custom parser. Press `Enter` to copy the result.
+
+### Emoji search
+
+![Emoji search](docs/screenshots/emoji-search.jpg)
+
+Type `:word` to search ~380 emoji by English and Czech name. Press `Enter` to copy.
+
+### Built-in commands
+
+![Commands](docs/screenshots/commands.jpg)
+
+`@actions` lists built-in commands: open a new tab, copy the current URL, close duplicates, move a tab to a new window and more.
 
 ---
 
@@ -65,13 +93,13 @@ Starts Vite on `http://localhost:5173` with hot module replacement. After changi
 
 ## Usage guide
 
-Press the command bar shortcut (default `Alt + K`, i.e. `Option + K` on a Mac) anywhere in a normal web page. A floating search dialog appears over the page, focused and ready to type.
+Press the Command Bar shortcut (default `Alt + K`, i.e. `Option + K` on a Mac) anywhere in a normal web page. A floating search dialog appears over the page, focused and ready to type.
 
 - Type to fuzzy-search **open tabs**, **other windows**, **bookmarks**, **recently closed tabs**, **history** (last 30 days, up to 200 entries) and **commands**.
 - Matching words are highlighted in the result titles, and a line above the footer shows the full URL and when the selected result was last used.
 - Use **↑ / ↓** to move, **Enter** to open, **Esc** to close.
 - Clicking the dimmed background (scrim) also closes it.
-- The **„search / open what you typed“ row** (for example _Search Google: seznam_) sits at the top of the results, right below instant results such as the calculator. **Enter** on it opens the typed text as a URL or searches the web; the matching tabs, bookmarks and history are listed below it (press **↓** to reach them). When nothing matches, it is the only row.
+- The **"search / open what you typed" row** (e.g. _Open https://seznam.cz_) sits at the top of the results, right below instant results such as the calculator. **Enter** on it opens the typed text as a URL or searches the web; matching tabs, bookmarks and history are listed below it. When nothing matches, it is the only row.
 - On `chrome://` pages, the Chrome Web Store, and the New Tab page, the Command Bar opens as a **separate popup window** instead of an overlay — the browser does not allow injecting scripts there.
 
 Prefix filters let you restrict the search to one source:
@@ -124,17 +152,17 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 
 **Search engines:** type a prefix to search a service directly — `@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm` (plus your own, see settings). Recently closed tabs are searchable with `@zavřené` / `@closed`.
 
-**Window switcher:** when more than one normal browser window is open, every _other_ window is a result (the active tab's title and the number of tabs; the window the Command Bar was opened from is left out). It is found by the titles and domains of its tabs; `@okna` / `@windows` lists only windows. **Enter** focuses the window and restores it if it is minimised. Windows follow the „Open tabs“ source in settings.
+**Window switcher:** when more than one normal browser window is open, every _other_ window is a result (the active tab's title and the number of tabs; the window the Command Bar was opened from is left out). It is found by the titles and domains of its tabs; `@okna` / `@windows` lists only windows. **Enter** focuses the window and restores it if it is minimised. Windows follow the „Open tabs" source in settings.
 
-**Instant results:** calculator (own parser, no `eval`), unit and currency conversion (built-in approximate rates, optionally the daily CNB rate), VAT, date and time, emoji search and tools (UUID, URL/Base64, JSON, colours with eyedropper, timers via `chrome.alarms`). **Enter** on an instant result copies it (or runs it, e.g. a timer) and shows „✓ Copied“; if the browser refuses to write to the clipboard, a red „Copy failed“ is shown and the Command Bar stays open.
+**Instant results:** calculator (own parser, no `eval`), unit and currency conversion (built-in approximate rates, optionally the daily CNB rate), VAT, date and time, emoji search and tools (UUID, URL/Base64, JSON, colours with eyedropper, timers via `chrome.alarms`). **Enter** on an instant result copies it (or runs it, e.g. a timer) and shows „✓ Copied"; if the browser refuses to write to the clipboard, a red „Copy failed" is shown and the Command Bar stays open.
 
 **Emoji search:** type `:` followed by a word — `:heart`, `:srdce`, `:usmev` — or `emoji thumb`. Up to 8 matches are listed (Czech and English names, diacritics ignored), and **Enter** copies the selected emoji. A bare `:` lists the first few. The built-in set has about 380 common emoji (no skin-tone variants and not the full Unicode set); it is a plain list in `src/commandbar/quick/emoji.ts`, so it is easy to extend.
 
 **Settings page:** sources, history window and size, behaviour (selected text pre-fill, clipboard URL, switch to an already open tab), VAT and currency, live rates, custom search engines. Stored in `chrome.storage.local`.
 
-**Ranking rules:** instant results come first, then the „search / open what you typed“ row, then the groups: tabs, windows, bookmarks, recently closed tabs, history, commands. Within a group they are scored by fuzzy match quality, with small bonuses for recent use (decays over about a week), for frequent visits (history) and for a match at the start of the title. Tabs from all open windows are searchable, and matching ignores diacritics (`@prikazy` works like `@příkazy`). History that is already open as a tab, bookmark or closed tab is not shown twice.
+**Ranking rules:** instant results come first, then the „search / open what you typed" row, then the groups: tabs, windows, bookmarks, recently closed tabs, history, commands. Within a group they are scored by fuzzy match quality, with small bonuses for recent use (decays over about a week), for frequent visits (history) and for a match at the start of the title. Tabs from all open windows are searchable, and matching ignores diacritics (`@prikazy` works like `@příkazy`). History that is already open as a tab, bookmark or closed tab is not shown twice.
 
-**Duplicates:** „Close duplicate tabs“ and „switch to the already open tab“ compare URLs ignoring a trailing slash only; the `#hash` counts, because single-page apps use it to tell pages apart.
+**Duplicates:** „Close duplicate tabs" and „switch to the already open tab" compare URLs ignoring a trailing slash only; the `#hash` counts, because single-page apps use it to tell pages apart.
 
 **Performance:** bookmarks and history are cached in `chrome.storage.session`. A stale cache is shown immediately and refreshed in the background (it is also warmed on browser start), while tabs are always read live, so the dialog paints without waiting.
 
@@ -217,4 +245,4 @@ src/
 
 ## License
 
-No license has been chosen yet; until one is added, all rights are reserved.
+[MIT](LICENSE)
