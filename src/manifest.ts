@@ -30,9 +30,6 @@ export default defineManifest({
     '48': 'icons/icon-48.png',
     '128': 'icons/icon-128.png',
   },
-  web_accessible_resources: [
-    { resources: ['_favicon/*'], matches: ['<all_urls>'], extension_ids: ['*'] },
-  ],
   background: {
     service_worker: 'src/background/index.ts',
     type: 'module',

@@ -15,6 +15,13 @@ All notable changes to Trail are documented here.
 - Settings page (`options_ui`) with optional live CNB exchange rates.
 - New permissions: `sessions`, `alarms`, `notifications`; optional host permission `https://www.cnb.cz/*`.
 
+### Security
+
+- The overlay now uses a closed Shadow DOM and stops keyboard events from bubbling into the page, so websites cannot read the dialog's content.
+- Favicons are fetched by the service worker and passed to the overlay as data URLs; the `_favicon` web-accessible resource (readable by every website) was removed.
+- Only `http(s)`, `file`, `ftp`, `chrome`, `chrome-extension` and `about` URLs are opened from results.
+- Dev dependencies updated with `npm audit fix` (`cross-spawn`, `minimatch`); added `SECURITY.md`.
+
 ### Changed
 
 - Naming unified: the UI, manifest description and settings page now say „Command Bar“ and „Trail“ instead of „Command panel“ and „Chrome: Command panel“.

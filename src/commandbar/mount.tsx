@@ -21,7 +21,12 @@ export async function mountCommandBar(
   if (mode === 'overlay') {
     host.style.cssText = 'display: block; position: fixed; inset: 0; z-index: 2147483647;'
   }
-  const shadow = host.attachShadow({ mode: 'open' })
+  // closed: skripty hostitelské stránky nesmí číst obsah dialogu (taby, historie, dotaz)
+  const shadow = host.attachShadow({ mode: 'closed' })
+  // psaní v dialogu nemá bublat do stránky (capture listenery stránky to ale nezastaví)
+  for (const type of ['keydown', 'keyup', 'keypress'] as const) {
+    host.addEventListener(type, (e) => e.stopPropagation())
+  }
   const style = document.createElement('style')
   style.textContent = css
   const container = document.createElement('div')

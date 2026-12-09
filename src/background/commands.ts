@@ -4,7 +4,7 @@ import type { ToggleOverlayMessage } from '../shared/messages'
 import type { ActionId, ResultItem } from '../shared/types'
 import { centerIn, type Rect } from './bounds'
 import { loadSettings } from '../shared/settings'
-import { normalizeUrl } from '../shared/url'
+import { isOpenableUrl, normalizeUrl } from '../shared/url'
 import { getSession, patchSession } from './session'
 import { findDuplicateTabIds, otherTabIds, runTabAction } from './tabActions'
 
@@ -161,7 +161,7 @@ export async function openItem(item: ResultItem, background = false): Promise<vo
     await chrome.sessions.restore(item.sessionId)
     return
   }
-  if (!item.url) return
+  if (!item.url || !isOpenableUrl(item.url)) return
   if (await switchToExisting(item.url, background)) return
   const { invoker } = await getSession()
   try {

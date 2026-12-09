@@ -8,6 +8,7 @@ export type Request =
   | { type: 'startTimer'; ms: number; label: string }
   | { type: 'cancelTimer'; id: string }
   | { type: 'refreshRates' }
+  | { type: 'getFavicon'; url: string }
 
 /** Zpráva ze service workeru do stránky (přepnutí overlaye). */
 export interface ToggleOverlayMessage {
@@ -22,6 +23,7 @@ export interface ResponseMap {
   startTimer: void
   cancelTimer: void
   refreshRates: void
+  getFavicon: string | undefined
 }
 
 export function send<K extends Request['type']>(

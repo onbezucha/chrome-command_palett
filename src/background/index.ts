@@ -5,6 +5,7 @@ import { refreshRates } from './rates'
 import { patchSession } from './session'
 import { runTabAction } from './tabActions'
 import { cancelTimer, onAlarm, startTimer } from './timers'
+import { getFavicon } from './favicon'
 
 // Service worker je bezstavový: všechny listenery se registrují synchronně na nejvyšší úrovni,
 // stav žije v chrome.storage.session / local.
@@ -31,6 +32,8 @@ chrome.runtime.onMessage.addListener((req: Request, _sender, sendResponse) => {
       case 'refreshRates':
         await refreshRates(true)
         return
+      case 'getFavicon':
+        return getFavicon(req.url)
     }
   }
   run().then(sendResponse, (err) => {

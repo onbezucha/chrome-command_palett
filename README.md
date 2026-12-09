@@ -240,7 +240,8 @@ src/
 
 - The service worker is **stateless** — state lives in `chrome.storage.session` / `local`.
 - Contexts communicate through typed messages (`shared/messages.ts`).
-- The overlay lives in a Shadow DOM, so the page's stylesheet can neither break the dialog nor be broken by it.
+- The overlay lives in a closed Shadow DOM, so the page's stylesheet can neither break the dialog nor be broken by it, and the page's scripts cannot read its content.
+- Favicons are fetched by the service worker and handed to the overlay as data URLs.
 
 ---
 
@@ -248,6 +249,7 @@ src/
 
 - All data stays in `chrome.storage` on your machine.
 - No analytics, no telemetry, no remote servers. The CNB request happens only if you enable live rates and grant the optional permission.
+- See [SECURITY.md](SECURITY.md) for the security design and how to report a vulnerability.
 
 ---
 

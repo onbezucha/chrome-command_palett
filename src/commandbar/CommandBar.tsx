@@ -58,8 +58,15 @@ interface Typed {
   label: string
 }
 
-function faviconSrc(pageUrl: string): string {
-  return `${chrome.runtime.getURL('/_favicon/')}?pageUrl=${encodeURIComponent(pageUrl)}&size=32`
+const faviconCache = new Map<string, Promise<string | undefined>>()
+
+function loadFavicon(pageUrl: string): Promise<string | undefined> {
+  let p = faviconCache.get(pageUrl)
+  if (!p) {
+    p = send({ type: 'getFavicon', url: pageUrl }).catch(() => undefined)
+    faviconCache.set(pageUrl, p)
+  }
+  return p
 }
 
 const svgProps = {
@@ -101,7 +108,19 @@ function ActionIcon({ id }: { id?: string }) {
 }
 
 function Fav({ item }: { item: ResultItem }) {
-  const [failed, setFailed] = useState(false)
+  const [src, setSrc] = useState<string>()
+  useEffect(() => {
+    setSrc(undefined)
+    if (!item.url || item.kind === 'calc' || item.kind === 'window' || item.kind === 'action')
+      return
+    let live = true
+    void loadFavicon(item.url).then((s) => {
+      if (live) setSrc(s)
+    })
+    return () => {
+      live = false
+    }
+  }, [item.url, item.kind])
   if (item.kind === 'calc') {
     return <span class="fav">{item.run?.type === 'open-url' ? '↗' : item.run ? '▶' : '='}</span>
   }
@@ -122,10 +141,10 @@ function Fav({ item }: { item: ResultItem }) {
       </span>
     )
   }
-  if (item.url && !failed) {
+  if (src) {
     return (
       <span class="fav">
-        <img src={faviconSrc(item.url)} alt="" onError={() => setFailed(true)} />
+        <img src={src} alt="" />
       </span>
     )
   }
