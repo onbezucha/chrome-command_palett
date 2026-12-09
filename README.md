@@ -1,8 +1,8 @@
-# Trail
+# Command Palette
 
 **Arc-style Command Bar for Chrome.**
 
-Trail is a Chrome extension (Manifest V3) that puts a keyboard-driven **Command Bar** over any page. Search open tabs, other windows, recently closed tabs, bookmarks, history and built-in commands — plus instant results (calculator, conversions, emoji search, tools) — without touching the mouse.
+Command Palette is a Chrome extension (Manifest V3) that puts a keyboard-driven **Command Bar** over any page. Search open tabs, other windows, recently closed tabs, bookmarks, history and built-in commands — plus instant results (calculator, conversions, emoji search, tools) — without touching the mouse.
 
 Everything runs locally. No backend, no telemetry. The only optional network call is the daily CNB exchange rate, off by default. The UI ships in Czech (default) and English.
 
@@ -66,8 +66,8 @@ Choose which sources are searched, set the history window, VAT and base currency
 1. Clone the repository and install dependencies:
 
    ```bash
-   git clone https://github.com/onbezucha/chrome-command_pallet.git
-   cd chrome-command_pallet
+   git clone https://github.com/onbezucha/chrome-command_palett.git
+   cd chrome-command_palett
    npm install
    ```
 
@@ -85,7 +85,7 @@ Choose which sources are searched, set the history window, VAT and base currency
    - Click **Load unpacked**
    - Select the **`dist/`** folder (not the repository root)
 
-4. Pin Trail: click the puzzle-piece icon in the toolbar and pin **Trail**. Clicking the toolbar icon opens the Command Bar.
+4. Pin Command Palette: click the puzzle-piece icon in the toolbar and pin **Command Palette**. Clicking the toolbar icon opens the Command Bar.
 
 > You need Chrome **121 or newer** to run the extension and Node.js **22.12+** (or 24+) to build it (`.nvmrc` pins 24).
 
@@ -129,7 +129,7 @@ Typing a prefix switches to that filter automatically; the filter chips above th
 
 Default binding: `Alt + K` (`Option + K` on a Mac) opens or closes the Command Bar. Clicking the toolbar icon does the same.
 
-To use a different shortcut (for example `Cmd + K`), open `chrome://extensions/shortcuts` and set it for **Trail**. Chrome refuses combinations it reserves for itself, and the field stays empty if another extension already owns the shortcut.
+To use a different shortcut (for example `Cmd + K`), open `chrome://extensions/shortcuts` and set it for **Command Palette**. Chrome refuses combinations it reserves for itself, and the field stays empty if another extension already owns the shortcut.
 
 While the Command Bar is open:
 
@@ -186,7 +186,7 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 | `bookmarks`      | Search bookmarks from the Command Bar.                                                                                                                |
 | `history`        | Search browsing history (last 30 days) from the Command Bar.                                                                                          |
 | `favicon`        | Render tab/bookmark favicons in the Command Bar.                                                                                                      |
-| `activeTab`      | Inject the Command Bar overlay into the current page **only after you invoke Trail** — granted by the shortcut, and it expires when you switch pages. |
+| `activeTab`      | Inject the Command Bar overlay into the current page **only after you invoke Command Palette** — granted by the shortcut, and it expires when you switch pages. |
 | `scripting`      | Deliver the overlay script into the page for the Command Bar.                                                                                         |
 | `sessions`       | List recently closed tabs and restore them.                                                                                                           |
 | `alarms`         | Run timers from the Command Bar so they survive the service worker going to sleep.                                                                    |
@@ -194,20 +194,20 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 | `clipboardWrite` | Copy results (calculator, emoji, colours, the page URL) to your clipboard.                                                                            |
 | `clipboardRead`  | Offer the URL from your clipboard when the Command Bar is empty (can be turned off in settings).                                                      |
 
-**No `<all_urls>` host permission.** Trail never requests blanket access to all websites. The only optional host permission is `https://www.cnb.cz/*`, requested solely if you turn on live exchange rates.
+**No `<all_urls>` host permission.** Command Palette never requests blanket access to all websites. The only optional host permission is `https://www.cnb.cz/*`, requested solely if you turn on live exchange rates.
 
 ---
 
 ## Known limitations
 
-- The overlay cannot run on `chrome://` pages, the Chrome Web Store or the New Tab page. Trail falls back to a popup window there.
+- The overlay cannot run on `chrome://` pages, the Chrome Web Store or the New Tab page. Command Palette falls back to a popup window there.
 - Chrome grants `activeTab` only after a shortcut or a click on the extension icon, so the overlay is always opened that way.
 - The service worker cannot read the clipboard; the Command Bar reads it from the page. Writing uses `navigator.clipboard` with a fallback to `document.execCommand('copy')`; some pages may still block both.
 - Emoji search uses a curated list of about 380 emoji, not the full Unicode set.
 - The window switcher needs at least two normal windows; popup and app windows are not listed.
 - Enter on the first row searches the web, so opening a known page by a short name needs one **↓** (or `Cmd/Ctrl + Enter` to search straight away).
 - Chrome remembers shortcuts it assigned earlier — after changing the default, set it manually in `chrome://extensions/shortcuts`.
-- `Ctrl`/`Cmd` + `1…9` are reserved by Chrome and are never used as Trail shortcuts.
+- `Ctrl`/`Cmd` + `1…9` are reserved by Chrome and are never used as Command Palette shortcuts.
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Trail"
+    "message": "Command Palette"
   },
   "extDescription": {
     "message": "Arc-style Command Bar for Chrome."
@@ -205,7 +205,7 @@
     "message": "Close tab"
   },
   "optTitle": {
-    "message": "Settings – Trail"
+    "message": "Settings – Command Palette"
   },
   "optSaved": {
     "message": "Saved"

@@ -1,6 +1,6 @@
 {
   "extName": {
-    "message": "Trail"
+    "message": "Command Palette"
   },
   "extDescription": {
     "message": "Command Bar ve stylu Arc pro Chrome."
@@ -205,7 +205,7 @@
     "message": "Zavřít panel"
   },
   "optTitle": {
-    "message": "Nastavení – Trail"
+    "message": "Nastavení – Command Palette"
   },
   "optSaved": {
     "message": "Uloženo"

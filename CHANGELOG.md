@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Trail are documented here.
+All notable changes to Command Palette are documented here.
 
 ## [Unreleased]
 
@@ -24,6 +24,7 @@ All notable changes to Trail are documented here.
 
 ### Changed
 
+- Extension renamed from „Trail“ to „Command Palette“ (UI, manifest, docs, package name).
 - Naming unified: the UI, manifest description and settings page now say „Command Bar“ and „Trail“ instead of „Command panel“ and „Chrome: Command panel“.
 - The „search / open what you typed“ row is now first (right after instant results such as the calculator), so Enter searches by default and matching tabs, bookmarks and history are below it.
 - Command Bar index now reads tabs live and caches bookmarks and history in `storage.session` (replaces the `indexUpdated` streaming).

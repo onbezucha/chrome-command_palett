@@ -15,7 +15,7 @@ labels: bug
 
 **Environment**
 
-- Trail version:
+- Command Palette version:
 - Chrome version:
 - OS:
 - Page where the Command Bar was opened (for example a normal page, `chrome://` or New Tab):

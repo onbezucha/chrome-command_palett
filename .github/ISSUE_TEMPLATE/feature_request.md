@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for Trail
+about: Suggest an idea for Command Palette
 labels: enhancement
 ---
 

@@ -1,12 +1,12 @@
-# Contributing to Trail
+# Contributing to Command Palette
 
 Thanks for your interest! Bug reports, ideas and pull requests are welcome.
 
 ## Setup
 
 ```bash
-git clone https://github.com/onbezucha/chrome-command_pallet.git
-cd chrome-command_pallet
+git clone https://github.com/onbezucha/chrome-command_palett.git
+cd chrome-command_palett
 npm install
 npm run dev
 ```
@@ -28,7 +28,7 @@ npm run build
 
 ## Scope and privacy
 
-Trail runs fully locally. Pull requests that add telemetry, remote servers or broad host permissions (such as `<all_urls>`) will not be accepted. Any new permission needs a justification in the README table.
+Command Palette runs fully locally. Pull requests that add telemetry, remote servers or broad host permissions (such as `<all_urls>`) will not be accepted. Any new permission needs a justification in the README table.
 
 ## License
 
