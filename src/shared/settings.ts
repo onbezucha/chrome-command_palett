@@ -8,7 +8,7 @@ export interface Settings {
   historyMax: number
   /** Otevření s označeným textem na stránce ho vloží do hledání. */
   prefillSelection: boolean
-  /** Nabídnout URL ze schránky, když je Command panel prázdný. */
+  /** Nabídnout URL ze schránky, když je Command Bar prázdný. */
   clipboardUrl: boolean
   /** Otevírání URL, která už je otevřená, přepne na existující panel. */
   switchToExisting: boolean

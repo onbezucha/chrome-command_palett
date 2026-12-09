@@ -58,7 +58,7 @@ export interface IndexData {
   rates: Record<string, number>
   rateNote: string
   timers: TimerInfo[]
-  /** URL aktivního panelu okna, ze kterého byl Command panel vyvolán */
+  /** URL aktivního panelu okna, ze kterého byl Command Bar vyvolán */
   activeUrl?: string
   /** Čas vyvolání zkratky (ms) – pro měření zkratka → vykreslení */
   invokedAt?: number

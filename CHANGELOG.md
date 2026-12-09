@@ -6,6 +6,7 @@ All notable changes to Trail are documented here.
 
 ### Added
 
+- MIT license, README screenshots, `CONTRIBUTING.md` and GitHub issue templates for the public repository.
 - Command Bar features ported from the `chrome-arc` project: recently closed tabs (`@zavřené`), search-engine prefixes (`@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm`), per-tab actions (`Alt+W/P/D/M/N`), close-others / close-duplicates / move-to-new-window commands, frecency ranking, background open (`Alt+↵`), selected-text and clipboard pre-fill.
 - Instant results: calculator, unit and currency conversion, VAT, date and time, UUID / URL / Base64 / JSON / colour tools and timers.
 - Match highlighting in result titles and a detail line for the selected result (full URL, last used time).
@@ -16,6 +17,7 @@ All notable changes to Trail are documented here.
 
 ### Changed
 
+- Naming unified: the UI, manifest description and settings page now say „Command Bar“ and „Trail“ instead of „Command panel“ and „Chrome: Command panel“.
 - The „search / open what you typed“ row is now first (right after instant results such as the calculator), so Enter searches by default and matching tabs, bookmarks and history are below it.
 - Command Bar index now reads tabs live and caches bookmarks and history in `storage.session` (replaces the `indexUpdated` streaming).
 - The single shortcut is `Alt+K`; the toolbar icon opens the Command Bar.
@@ -32,6 +34,7 @@ All notable changes to Trail are documented here.
 
 ### Removed
 
+- Internal `SPEC.md` (the design notes are no longer part of the public repository).
 - Sidebar (`sidePanel`), favorites, pinned tabs, JSON export/import, Quick Window and their shortcuts and permission (`sidePanel`).
 
 ## [0.1.0] — 2026-09-21

@@ -3,13 +3,13 @@
     "message": "Trail"
   },
   "extDescription": {
-    "message": "Command panel ve stylu Arc pro Chrome."
+    "message": "Command Bar ve stylu Arc pro Chrome."
   },
   "actionTitle": {
-    "message": "Otevřít Command panel"
+    "message": "Otevřít Command Bar"
   },
   "cmdOpenBar": {
-    "message": "Otevřít Command panel"
+    "message": "Otevřít Command Bar"
   },
   "searchPlaceholder": {
     "message": "Hledat panely, záložky, historii…"
@@ -87,7 +87,7 @@
     "message": "Výsledky"
   },
   "dialogLabel": {
-    "message": "Command panel"
+    "message": "Command Bar"
   },
   "actNewTab": {
     "message": "Nový panel"
@@ -205,7 +205,7 @@
     "message": "Zavřít panel"
   },
   "optTitle": {
-    "message": "Nastavení – Chrome: Command panel"
+    "message": "Nastavení – Trail"
   },
   "optSaved": {
     "message": "Uloženo"
@@ -214,7 +214,7 @@
     "message": "Zdroje výsledků"
   },
   "optSourcesHint": {
-    "message": "Co se v Command panelu hledá."
+    "message": "Co se v Command Baru hledá."
   },
   "srcTab": {
     "message": "Otevřené panely"
@@ -247,7 +247,7 @@
     "message": "Předvyplnit hledání textem označeným na stránce"
   },
   "optClipboard": {
-    "message": "Nabídnout URL ze schránky, když je panel prázdný"
+    "message": "Nabídnout URL ze schránky, když je Command Bar prázdný"
   },
   "optSwitch": {
     "message": "Otevřít URL, která už je otevřená, přepnutím na existující panel"

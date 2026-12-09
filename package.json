@@ -1,6 +1,15 @@
 {
   "name": "trail",
   "version": "0.1.0",
+  "description": "Arc-style Command Bar for Chrome: fuzzy search across tabs, windows, bookmarks, history and commands, plus instant results.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onbezucha/chrome-command_pallet.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onbezucha/chrome-command_pallet/issues"
+  },
   "type": "module",
   "engines": {
     "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
