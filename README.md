@@ -4,7 +4,7 @@
 
 Command Palette is a Chrome extension (Manifest V3) that puts a keyboard-driven **Command Bar** over any page. Search open tabs, other windows, recently closed tabs, bookmarks, history and built-in commands — plus instant results (calculator, conversions, emoji search, tools) — without touching the mouse.
 
-Everything runs locally. No backend, no telemetry. The only optional network call is the daily CNB exchange rate, off by default. The UI ships in Czech (default) and English.
+Everything runs locally. No backend, no telemetry. The only optional network call is the daily CNB exchange rate, off by default. The UI ships in English (default) and Czech.
 
 ---
 

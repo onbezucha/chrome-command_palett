@@ -5,7 +5,7 @@ export default defineManifest({
   name: '__MSG_extName__',
   version: '0.1.0',
   description: '__MSG_extDescription__',
-  default_locale: 'cs',
+  default_locale: 'en',
   minimum_chrome_version: '121',
   permissions: [
     'tabs',

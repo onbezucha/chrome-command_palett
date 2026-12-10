@@ -3,7 +3,7 @@
     "message": "Command Palette"
   },
   "extDescription": {
-    "message": "Arc-style Command Bar for Chrome."
+    "message": "Arc-style Command Bar: search tabs, bookmarks, history and commands, with a calculator and converters."
   },
   "actionTitle": {
     "message": "Open Command Bar"
