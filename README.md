@@ -85,7 +85,7 @@ Choose which sources are searched, set the history window, VAT and base currency
    - Click **Load unpacked**
    - Select the **`dist/`** folder (not the repository root)
 
-4. Pin Command Palette: click the puzzle-piece icon in the toolbar and pin **Command Palette**. Clicking the toolbar icon opens the Command Bar.
+4. Pin Command Palette: click the puzzle-piece icon in the toolbar and pin **Command Palette**. Clicking the toolbar icon shows your current shortcut, a button to open the Command Bar right away and a link to change the shortcut.
 
 > You need Chrome **121 or newer** to run the extension and Node.js **22.12+** (or 24+) to build it (`.nvmrc` pins 24).
 
@@ -127,7 +127,7 @@ Typing a prefix switches to that filter automatically; the filter chips above th
 
 ## Keyboard shortcuts
 
-Default binding: `Alt + K` (`Option + K` on a Mac) opens or closes the Command Bar. Clicking the toolbar icon does the same.
+Default binding: `Alt + K` (`Option + K` on a Mac) opens or closes the Command Bar. You can change it at `chrome://extensions/shortcuts` (the toolbar icon links there).
 
 To use a different shortcut (for example `Cmd + K`), open `chrome://extensions/shortcuts` and set it for **Command Palette**. Chrome refuses combinations it reserves for itself, and the field stays empty if another extension already owns the shortcut.
 

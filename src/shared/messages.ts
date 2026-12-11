@@ -2,6 +2,7 @@ import type { ActionId, IndexData, ResultItem, TabAction } from './types'
 
 export type Request =
   | { type: 'getIndex' }
+  | { type: 'openCommandBar' }
   | { type: 'openItem'; item: ResultItem; background?: boolean }
   | { type: 'runAction'; id: ActionId }
   | { type: 'tabAction'; action: TabAction; tabId: number }
@@ -17,6 +18,7 @@ export interface ToggleOverlayMessage {
 
 export interface ResponseMap {
   getIndex: IndexData
+  openCommandBar: void
   openItem: void
   runAction: void
   tabAction: void

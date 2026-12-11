@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         popup: 'src/commandbar/popup.html',
         options: 'src/options/index.html',
+        action: 'src/action/popup.html',
       },
     },
   },

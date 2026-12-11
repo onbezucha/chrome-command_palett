@@ -63,7 +63,7 @@ Open source (MIT): https://github.com/onbezucha/chrome-command_palett
   - `bookmarks`: Search the user's bookmarks.
   - `history`: Search browsing history (default last 30 days) in the Command Bar.
   - `favicon`: Show site icons next to results.
-  - `activeTab`: Inject the Command Bar into the current page only after the user invokes it with the shortcut or toolbar icon.
+  - `activeTab`: Inject the Command Bar into the current page only after the user invokes it with the keyboard shortcut or the "Open Command Bar now" button in the toolbar popup.
   - `scripting`: Inject the Command Bar script into the current page after the user invokes it.
   - `alarms`: Run user-created timers reliably while the service worker sleeps.
   - `notifications`: Notify the user when a timer finishes.

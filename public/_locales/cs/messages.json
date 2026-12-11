@@ -455,5 +455,23 @@
   },
   "toolJsonInvalid": {
     "message": "Neplatný JSON"
+  },
+  "popupTitle": {
+    "message": "Command Bar otevřete zkratkou"
+  },
+  "popupHint": {
+    "message": "Stiskněte ji na libovolné webové stránce. Kdykoli ji můžete změnit."
+  },
+  "popupNoShortcut": {
+    "message": "Zkratka není nastavená"
+  },
+  "popupOpenNow": {
+    "message": "Otevřít Command Bar"
+  },
+  "popupChangeShortcut": {
+    "message": "Změnit zkratku"
+  },
+  "popupSettings": {
+    "message": "Nastavení"
   }
 }

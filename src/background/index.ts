@@ -11,7 +11,6 @@ import { getFavicon } from './favicon'
 // stav žije v chrome.storage.session / local.
 
 chrome.commands.onCommand.addListener((command) => void handleCommand(command))
-chrome.action.onClicked.addListener(() => void openCommandBar())
 chrome.alarms.onAlarm.addListener((alarm) => void onAlarm(alarm))
 
 chrome.runtime.onMessage.addListener((req: Request, _sender, sendResponse) => {
@@ -19,6 +18,8 @@ chrome.runtime.onMessage.addListener((req: Request, _sender, sendResponse) => {
     switch (req.type) {
       case 'getIndex':
         return buildIndex()
+      case 'openCommandBar':
+        return openCommandBar()
       case 'openItem':
         return openItem(req.item, req.background)
       case 'tabAction':

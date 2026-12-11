@@ -9,6 +9,11 @@ All notable changes to Command Palette are documented here.
 ### Changed
 
 - New extension icon and English-first store listing (default locale is now English).
+- The toolbar icon now opens a small popup with the current shortcut, an "open now" button and a link to change the shortcut.
+
+### Fixed
+
+- Repeated clicks or shortcuts no longer open several Command Bar windows.
 
 ### Added
 

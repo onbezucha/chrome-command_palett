@@ -455,5 +455,23 @@
   },
   "toolJsonInvalid": {
     "message": "Invalid JSON"
+  },
+  "popupTitle": {
+    "message": "Open the Command Bar with"
+  },
+  "popupHint": {
+    "message": "Press this shortcut on any web page. You can change it at any time."
+  },
+  "popupNoShortcut": {
+    "message": "No shortcut set"
+  },
+  "popupOpenNow": {
+    "message": "Open Command Bar now"
+  },
+  "popupChangeShortcut": {
+    "message": "Change shortcut"
+  },
+  "popupSettings": {
+    "message": "Settings"
   }
 }

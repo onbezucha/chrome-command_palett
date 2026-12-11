@@ -36,6 +36,7 @@ export default defineManifest({
   },
   action: {
     default_title: '__MSG_actionTitle__',
+    default_popup: 'src/action/popup.html',
     default_icon: { '16': 'icons/icon-16.png', '32': 'icons/icon-32.png' },
   },
   commands: {
