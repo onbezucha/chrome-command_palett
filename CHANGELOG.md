@@ -4,6 +4,12 @@ All notable changes to Command Palette are documented here.
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Changed
+
+- New extension icon and English-first store listing (default locale is now English).
+
 ### Added
 
 - MIT license, README screenshots, `CONTRIBUTING.md` and GitHub issue templates for the public repository.

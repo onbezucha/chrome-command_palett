@@ -5,7 +5,7 @@ Everything below is ready to paste into the Developer Dashboard.
 ## Files
 | Dashboard field | File |
 | --- | --- |
-| Package | `store/command-palette-0.1.0.zip` |
+| Package | `store/command-palette-0.1.1.zip` |
 | Store icon (128×128) | `store/icon-128.png` (also `store/icon-512.png` for other uses) |
 | Screenshots (1280×800, max 5) | `store/screenshots/1…5-*.png`, upload in this order |
 | Small promo tile (440×280, required) | `store/promo-small-440x280.png` |
@@ -77,5 +77,5 @@ Open source (MIT): https://github.com/onbezucha/chrome-command_palett
 
 ## Before submitting
 1. Push `PRIVACY.md` and make the repo public.
-2. Ship version 0.1.0 as-is, or bump `version` in `src/manifest.ts` and `package.json` before rebuilding.
-3. Rebuild the zip: `npm run build && (cd dist && zip -qr ../store/command-palette-0.1.0.zip . -x "*.DS_Store")`
+2. Version is 0.1.1; bump `version` in `src/manifest.ts` and `package.json` before rebuilding.
+3. Rebuild the zip: `npm run build && (cd dist && zip -qr ../store/command-palette-0.1.1.zip . -x "*.DS_Store")`
