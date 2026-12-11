@@ -3,7 +3,7 @@ import { defineManifest } from '@crxjs/vite-plugin'
 export default defineManifest({
   manifest_version: 3,
   name: '__MSG_extName__',
-  version: '0.1.1',
+  version: '0.1.2',
   description: '__MSG_extDescription__',
   default_locale: 'en',
   minimum_chrome_version: '121',

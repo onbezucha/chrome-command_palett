@@ -1,6 +1,6 @@
 {
   "name": "command-palette",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Arc-style Command Bar for Chrome: fuzzy search across tabs, windows, bookmarks, history and commands, plus instant results.",
   "license": "MIT",
   "repository": {
