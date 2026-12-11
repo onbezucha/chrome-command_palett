@@ -178,21 +178,21 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 
 ## Permissions and why they are needed
 
-| Permission       | Why                                                                                                                                                   |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tabs`           | List, open and switch tabs from the Command Bar.                                                                                                      |
-| `tabGroups`      | Show the tab group name next to a tab.                                                                                                                |
-| `storage`        | Persist settings and timers locally (`chrome.storage.local` / `chrome.storage.session`).                                                              |
-| `bookmarks`      | Search bookmarks from the Command Bar.                                                                                                                |
-| `history`        | Search browsing history (last 30 days) from the Command Bar.                                                                                          |
-| `favicon`        | Render tab/bookmark favicons in the Command Bar.                                                                                                      |
+| Permission       | Why                                                                                                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tabs`           | List, open and switch tabs from the Command Bar.                                                                                                                |
+| `tabGroups`      | Show the tab group name next to a tab.                                                                                                                          |
+| `storage`        | Persist settings and timers locally (`chrome.storage.local` / `chrome.storage.session`).                                                                        |
+| `bookmarks`      | Search bookmarks from the Command Bar.                                                                                                                          |
+| `history`        | Search browsing history (last 30 days) from the Command Bar.                                                                                                    |
+| `favicon`        | Render tab/bookmark favicons in the Command Bar.                                                                                                                |
 | `activeTab`      | Inject the Command Bar overlay into the current page **only after you invoke Command Palette** — granted by the shortcut, and it expires when you switch pages. |
-| `scripting`      | Deliver the overlay script into the page for the Command Bar.                                                                                         |
-| `sessions`       | List recently closed tabs and restore them.                                                                                                           |
-| `alarms`         | Run timers from the Command Bar so they survive the service worker going to sleep.                                                                    |
-| `notifications`  | Show the timer notification when it fires.                                                                                                            |
-| `clipboardWrite` | Copy results (calculator, emoji, colours, the page URL) to your clipboard.                                                                            |
-| `clipboardRead`  | Offer the URL from your clipboard when the Command Bar is empty (can be turned off in settings).                                                      |
+| `scripting`      | Deliver the overlay script into the page for the Command Bar.                                                                                                   |
+| `sessions`       | List recently closed tabs and restore them.                                                                                                                     |
+| `alarms`         | Run timers from the Command Bar so they survive the service worker going to sleep.                                                                              |
+| `notifications`  | Show the timer notification when it fires.                                                                                                                      |
+| `clipboardWrite` | Copy results (calculator, emoji, colours, the page URL) to your clipboard.                                                                                      |
+| `clipboardRead`  | Offer the URL from your clipboard when the Command Bar is empty (can be turned off in settings).                                                                |
 
 **No `<all_urls>` host permission.** Command Palette never requests blanket access to all websites. The only optional host permission is `https://www.cnb.cz/*`, requested solely if you turn on live exchange rates.
 

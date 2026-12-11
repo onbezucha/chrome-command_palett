@@ -3,20 +3,22 @@
 Everything below is ready to paste into the Developer Dashboard.
 
 ## Files
-| Dashboard field | File |
-| --- | --- |
-| Package | `store/command-palette-0.1.1.zip` |
-| Store icon (128×128) | `store/icon-128.png` (also `store/icon-512.png` for other uses) |
-| Screenshots (1280×800, max 5) | `store/screenshots/1…5-*.png`, upload in this order |
-| Small promo tile (440×280, required) | `store/promo-small-440x280.png` |
-| Marquee promo tile (1400×560, optional) | `store/promo-marquee-1400x560.png` |
-| Privacy policy URL | https://github.com/onbezucha/chrome-command_palett/blob/main/PRIVACY.md (push first; repo must be public) |
-| Homepage URL | https://ondrejbezucha.com |
-| Support URL | https://github.com/onbezucha/chrome-command_palett/issues |
+
+| Dashboard field                         | File                                                                                                      |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Package                                 | `store/command-palette-0.1.1.zip`                                                                         |
+| Store icon (128×128)                    | `store/icon-128.png` (also `store/icon-512.png` for other uses)                                           |
+| Screenshots (1280×800, max 5)           | `store/screenshots/1…5-*.png`, upload in this order                                                       |
+| Small promo tile (440×280, required)    | `store/promo-small-440x280.png`                                                                           |
+| Marquee promo tile (1400×560, optional) | `store/promo-marquee-1400x560.png`                                                                        |
+| Privacy policy URL                      | https://github.com/onbezucha/chrome-command_palett/blob/main/PRIVACY.md (push first; repo must be public) |
+| Homepage URL                            | https://ondrejbezucha.com                                                                                 |
+| Support URL                             | https://github.com/onbezucha/chrome-command_palett/issues                                                 |
 
 Screenshots are real renders of the built extension UI (fake demo data, generic "Acme Docs" page behind the overlay; no third-party branding).
 
 ## Store listing
+
 - **Name:** Command Palette
 - **Category:** Productivity → Workflow & Planning
 - **Language:** English
@@ -54,6 +56,7 @@ Open source (MIT): https://github.com/onbezucha/chrome-command_palett
 ```
 
 ## Privacy practices tab
+
 - **Single purpose:** Let users quickly search and switch between their open tabs, windows, bookmarks, history and browser commands from a keyboard-activated Command Bar, with built-in calculator and converters.
 - **Permission justifications**
   - `tabs`: List, search, open and switch tabs and windows from the Command Bar.
@@ -76,6 +79,7 @@ Open source (MIT): https://github.com/onbezucha/chrome-command_palett
 - **Certifications (tick all three):** data is not sold to third parties; not used or transferred for purposes unrelated to the single purpose; not used for creditworthiness or lending.
 
 ## Before submitting
+
 1. Push `PRIVACY.md` and make the repo public.
 2. Version is 0.1.1; bump `version` in `src/manifest.ts` and `package.json` before rebuilding.
 3. Rebuild the zip: `npm run build && (cd dist && zip -qr ../store/command-palette-0.1.1.zip . -x "*.DS_Store")`
