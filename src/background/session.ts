@@ -55,3 +55,17 @@ export async function patchSession(patch: Partial<Session>): Promise<void> {
     else await chrome.storage.session.remove(CACHE_KEY)
   }
 }
+
+// Id okna s fallback popupem; vlastní klíč, aby se nepřepisoval s ostatním stavem.
+const POPUP_KEY = 'cp-popup-window'
+
+export async function getPopupWindowId(): Promise<number | undefined> {
+  const got = await chrome.storage.session.get(POPUP_KEY)
+  const id = got[POPUP_KEY]
+  return typeof id === 'number' ? id : undefined
+}
+
+export async function setPopupWindowId(id: number | undefined): Promise<void> {
+  if (id === undefined) await chrome.storage.session.remove(POPUP_KEY)
+  else await chrome.storage.session.set({ [POPUP_KEY]: id })
+}

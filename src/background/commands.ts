@@ -5,7 +5,7 @@ import type { ActionId, ResultItem } from '../shared/types'
 import { centerIn, type Rect } from './bounds'
 import { loadSettings } from '../shared/settings'
 import { isOpenableUrl, normalizeUrl } from '../shared/url'
-import { getSession, patchSession } from './session'
+import { getPopupWindowId, getSession, patchSession, setPopupWindowId } from './session'
 import { findDuplicateTabIds, otherTabIds, runTabAction } from './tabActions'
 
 const POPUP_URL = 'src/commandbar/popup.html'
@@ -24,7 +24,21 @@ export function canInject(url?: string): boolean {
   return true
 }
 
+/** Když popup už je otevřený, jen ho přenese do popředí (vrací true). */
+async function focusExistingPopup(): Promise<boolean> {
+  const id = await getPopupWindowId()
+  if (id === undefined) return false
+  try {
+    await chrome.windows.update(id, { focused: true, drawAttention: true })
+    return true
+  } catch {
+    await setPopupWindowId(undefined) // okno už je zavřené
+    return false
+  }
+}
+
 async function openPopupFallback(windowId?: number) {
+  if (await focusExistingPopup()) return
   let bounds: Partial<Rect> = { ...POPUP_SIZE }
   try {
     const win =
@@ -40,15 +54,26 @@ async function openPopupFallback(windowId?: number) {
   } catch {
     // výchozí poloha
   }
-  await chrome.windows.create({
+  const win = await chrome.windows.create({
     url: chrome.runtime.getURL(POPUP_URL),
     type: 'popup',
     focused: true,
     ...bounds,
   })
+  await setPopupWindowId(win?.id)
 }
 
-export async function openCommandBar(): Promise<void> {
+// Rychlé opakované kliknutí / zkratka nesmí spustit víc souběžných otevření.
+let opening: Promise<void> | null = null
+
+export function openCommandBar(): Promise<void> {
+  opening ??= doOpenCommandBar().finally(() => {
+    opening = null
+  })
+  return opening
+}
+
+async function doOpenCommandBar(): Promise<void> {
   const [tab] = await chrome.tabs.query({
     active: true,
     lastFocusedWindow: true,
