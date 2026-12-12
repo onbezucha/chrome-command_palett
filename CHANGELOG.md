@@ -4,6 +4,10 @@ All notable changes to Command Palette are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Redesigned the settings page: a shortcut card with a "Change shortcut" button, sections with descriptions, toggle switches, source chips and a search engine table with a default-engine selector.
+
 ## [0.1.3]
 
 ### Changed

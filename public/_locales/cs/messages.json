@@ -235,22 +235,13 @@
     "message": "Historie"
   },
   "optHistoryDays": {
-    "message": "Historie za posledních (dní)"
+    "message": "Za posledních"
   },
   "optHistoryMax": {
-    "message": "Max. počet položek historie"
+    "message": "Max. položek historie"
   },
   "optBehavior": {
     "message": "Chování"
-  },
-  "optPrefill": {
-    "message": "Předvyplnit hledání textem označeným na stránce"
-  },
-  "optClipboard": {
-    "message": "Nabídnout URL ze schránky, když je Command Bar prázdný"
-  },
-  "optSwitch": {
-    "message": "Otevřít URL, která už je otevřená, přepnutím na existující panel"
   },
   "optQuick": {
     "message": "Kalkulačka, převody, datum a čas a nástroje (UUID, kódování, JSON, barva, časovač)"
@@ -259,13 +250,10 @@
     "message": "Kalkulačka a převody"
   },
   "optVat": {
-    "message": "Sazba DPH (%)"
+    "message": "Sazba DPH"
   },
   "optBaseCur": {
-    "message": "Základní měna (3 písmena)"
-  },
-  "optLive": {
-    "message": "Aktuální kurzy z ČNB"
+    "message": "Základní měna"
   },
   "optLiveHint": {
     "message": "Jednou za 6 hodin stáhne denní kurzy z cnb.cz. Vyžaduje povolení přístupu k cnb.cz, bez něj se použijí orientační kurzy a nic se neposílá po síti."
@@ -301,10 +289,82 @@
     "message": "Červený řádek se neuloží: chybí název, zkratka nebo adresa http(s) s %s."
   },
   "optDefaultEngine": {
-    "message": "Výchozí vyhledávač (Cmd/Ctrl+Enter a řádek „hledat napsané“)"
+    "message": "Výchozí vyhledávač se používá pro Cmd/Ctrl+Enter a řádek „hledat napsané“."
   },
   "optReset": {
     "message": "Obnovit všechna nastavení"
+  },
+  "optHeading": {
+    "message": "Nastavení"
+  },
+  "optSubtitle": {
+    "message": "Command Palette"
+  },
+  "optNavShortcut": {
+    "message": "Zkratka"
+  },
+  "optNavSources": {
+    "message": "Zdroje"
+  },
+  "optNavEngines": {
+    "message": "Vyhledávače"
+  },
+  "optNavCalc": {
+    "message": "Kalkulačka"
+  },
+  "optShortcutHint": {
+    "message": "Jak Command Bar otevřete."
+  },
+  "optShortcutDesc": {
+    "message": "Funguje na libovolné webové stránce. Zkratky spravuje Chrome."
+  },
+  "optBehaviorHint": {
+    "message": "Co se stane po otevření Command Baru."
+  },
+  "optHistoryHint": {
+    "message": "Kolik historie prohlížení se prohledává."
+  },
+  "optCalcHint": {
+    "message": "Převody, DPH a směnné kurzy."
+  },
+  "optPrefillT": {
+    "message": "Předvyplnit označený text"
+  },
+  "optPrefillD": {
+    "message": "Text označený na stránce se po otevření objeví v Command Baru."
+  },
+  "optClipboardT": {
+    "message": "Nabídnout URL ze schránky"
+  },
+  "optClipboardD": {
+    "message": "Zobrazí se, když je Command Bar prázdný."
+  },
+  "optSwitchT": {
+    "message": "Přepnout na již otevřený panel"
+  },
+  "optSwitchD": {
+    "message": "Otevření URL, která už je otevřená, přepne na existující panel."
+  },
+  "optQuickT": {
+    "message": "Kalkulačka, převody a nástroje"
+  },
+  "optLiveT": {
+    "message": "Aktuální kurzy"
+  },
+  "optUnitDays": {
+    "message": "dní"
+  },
+  "optUnitItems": {
+    "message": "položek"
+  },
+  "optEngDefault": {
+    "message": "Výchozí"
+  },
+  "optEngAliasesShort": {
+    "message": "Zkratky"
+  },
+  "optAutoSave": {
+    "message": "Změny se ukládají automaticky."
   },
   "ratesStatic": {
     "message": "orientační kurz"

@@ -235,22 +235,13 @@
     "message": "History"
   },
   "optHistoryDays": {
-    "message": "History for the last (days)"
+    "message": "Look back"
   },
   "optHistoryMax": {
-    "message": "Max. number of history items"
+    "message": "Max. history items"
   },
   "optBehavior": {
     "message": "Behavior"
-  },
-  "optPrefill": {
-    "message": "Prefill the search with text selected on the page"
-  },
-  "optClipboard": {
-    "message": "Offer the URL from the clipboard when the Command Bar is empty"
-  },
-  "optSwitch": {
-    "message": "Opening a URL that is already open switches to the existing tab"
   },
   "optQuick": {
     "message": "Calculator, conversions, date and time, and tools (UUID, encoding, JSON, color, timer)"
@@ -259,13 +250,10 @@
     "message": "Calculator and conversions"
   },
   "optVat": {
-    "message": "VAT rate (%)"
+    "message": "VAT rate"
   },
   "optBaseCur": {
-    "message": "Base currency (3 letters)"
-  },
-  "optLive": {
-    "message": "Live exchange rates from the Czech National Bank"
+    "message": "Base currency"
   },
   "optLiveHint": {
     "message": "Downloads daily rates from cnb.cz every 6 hours. Requires access to cnb.cz; without it approximate built-in rates are used and nothing is sent over the network."
@@ -301,10 +289,82 @@
     "message": "Red rows are not saved: a name, shortcut or http(s) URL with %s is missing."
   },
   "optDefaultEngine": {
-    "message": "Default search engine (Cmd/Ctrl+Enter and the \"search what you typed\" row)"
+    "message": "The default search engine is used for Cmd/Ctrl+Enter and the \"search what you typed\" row."
   },
   "optReset": {
     "message": "Restore all settings"
+  },
+  "optHeading": {
+    "message": "Settings"
+  },
+  "optSubtitle": {
+    "message": "Command Palette"
+  },
+  "optNavShortcut": {
+    "message": "Shortcut"
+  },
+  "optNavSources": {
+    "message": "Sources"
+  },
+  "optNavEngines": {
+    "message": "Engines"
+  },
+  "optNavCalc": {
+    "message": "Calculator"
+  },
+  "optShortcutHint": {
+    "message": "How you open the Command Bar."
+  },
+  "optShortcutDesc": {
+    "message": "Works on any web page. Shortcuts are managed by Chrome."
+  },
+  "optBehaviorHint": {
+    "message": "What happens when the Command Bar opens."
+  },
+  "optHistoryHint": {
+    "message": "How much browsing history is searched."
+  },
+  "optCalcHint": {
+    "message": "Conversions, VAT and exchange rates."
+  },
+  "optPrefillT": {
+    "message": "Prefill with selected text"
+  },
+  "optPrefillD": {
+    "message": "The text you selected on the page appears in the Command Bar when it opens."
+  },
+  "optClipboardT": {
+    "message": "Offer the URL from the clipboard"
+  },
+  "optClipboardD": {
+    "message": "Shown when the Command Bar is empty."
+  },
+  "optSwitchT": {
+    "message": "Switch to an already open tab"
+  },
+  "optSwitchD": {
+    "message": "Opening a URL that is already open switches to the existing tab."
+  },
+  "optQuickT": {
+    "message": "Calculator, conversions and tools"
+  },
+  "optLiveT": {
+    "message": "Live exchange rates"
+  },
+  "optUnitDays": {
+    "message": "days"
+  },
+  "optUnitItems": {
+    "message": "items"
+  },
+  "optEngDefault": {
+    "message": "Default"
+  },
+  "optEngAliasesShort": {
+    "message": "Shortcuts"
+  },
+  "optAutoSave": {
+    "message": "Changes are saved automatically."
   },
   "ratesStatic": {
     "message": "approximate rate"
