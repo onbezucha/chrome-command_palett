@@ -2,9 +2,18 @@
   color-scheme: light dark;
   --bg: #ffffff;
   --ink: #1a1a1a;
-  --muted: #6a6965;
-  --line: #c8c7c2;
-  --blue: #0b7fd8;
+  --muted: #5f5e5a;
+  --card: #f6f5f2;
+  --card-line: #dcdbd6;
+  --ctl: #8a8984;
+  --hover: #ecebe7;
+  --key: #ffffff;
+  --key-line: #c8c7c2;
+  --key-edge: #a9a8a2;
+  --blue: #0a6fc2;
+  --blue-hover: #0959a0;
+  --on-blue: #ffffff;
+  --tint: #0a6fc218;
   --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -12,71 +21,183 @@
     --bg: #202124;
     --ink: #f5f4f2;
     --muted: #a8a7a2;
-    --line: #55544f;
+    --card: #2a2b2f;
+    --card-line: #3c3d42;
+    --ctl: #7a7c82;
+    --hover: #34363b;
+    --key: #34363b;
+    --key-line: #4a4c52;
+    --key-edge: #17181a;
     --blue: #0bbbef;
+    --blue-hover: #3fcdf5;
+    --on-blue: #06202b;
+    --tint: #0bbbef22;
   }
 }
 body {
   margin: 0;
-  width: 300px;
-  padding: 18px 18px 14px;
+  width: 336px;
+  box-sizing: border-box;
+  padding: 18px;
   background: var(--bg);
   color: var(--ink);
   font: 13px/1.5 var(--font);
 }
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+header img {
+  display: block;
+  border-radius: 8px;
+}
 h1 {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 15px;
   font-weight: 600;
 }
 p {
-  margin: 0 0 14px;
+  margin: 10px 2px 16px;
   color: var(--muted);
-}
-.keys {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
-}
-kbd {
-  min-width: 30px;
-  padding: 5px 10px;
-  border: 1px solid var(--line);
-  border-bottom-width: 2px;
-  border-radius: 7px;
-  font: 600 14px var(--font);
-  text-align: center;
-}
-.unset {
-  color: var(--muted);
-  font-style: italic;
+  font-size: 12px;
 }
 button {
   font: inherit;
   cursor: pointer;
 }
-.primary {
-  width: 100%;
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+}
+.keys {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--key-line);
+  border-bottom-width: 3px;
+  border-bottom-color: var(--key-edge);
+  border-radius: 9px;
+  background: var(--key);
+  font: 600 16px/1 var(--font);
+}
+.unset {
+  color: var(--muted);
+  font-size: 14px;
+  font-style: italic;
+}
+.ico {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ico.accent {
+  width: 16px;
+  height: 16px;
+  stroke: var(--blue);
+}
+.ico.ext {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.2;
+}
+.pill {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   padding: 8px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--blue);
-  color: #fff;
+  border: 1px solid var(--ctl);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pill .ico:first-child {
+  stroke: var(--blue);
+}
+.pill .ext {
+  color: var(--muted);
+}
+.pill:hover {
+  border-color: var(--blue);
+  background: var(--tint);
+}
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
   font-weight: 600;
 }
-.links {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
-}
-.link {
-  padding: 0;
+.primary {
   border: 0;
-  background: none;
-  color: var(--blue);
-  font-size: 12px;
+  background: var(--blue);
+  color: var(--on-blue);
 }
-.link:hover {
-  text-decoration: underline;
+.primary:hover {
+  background: var(--blue-hover);
+}
+.primary .ext {
+  opacity: 0.8;
+}
+.secondary {
+  border: 1px solid var(--ctl);
+  background: transparent;
+  color: var(--ink);
+}
+.secondary:hover {
+  background: var(--hover);
+}
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--card-line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 500;
+}
+.settings:hover {
+  background: var(--hover);
+  border-color: var(--ctl);
 }

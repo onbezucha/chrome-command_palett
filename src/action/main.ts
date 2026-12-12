@@ -1,48 +1,98 @@
 import { send, t } from '../shared/messages'
+import { parseShortcut } from './shortcut'
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T
 
+const SVG_NS = 'http://www.w3.org/2000/svg'
+
 /** Zkratka přiřazená příkazu `open-command-bar` (uživatel ji může změnit v chrome://extensions/shortcuts). */
 async function currentShortcut(): Promise<string> {
-  const cmds = await chrome.commands.getAll()
-  return cmds.find((c) => c.name === 'open-command-bar')?.shortcut ?? ''
+  try {
+    const cmds = await chrome.commands.getAll()
+    return cmds.find((c) => c.name === 'open-command-bar')?.shortcut ?? ''
+  } catch {
+    return ''
+  }
 }
 
-function renderKeys(shortcut: string) {
-  const box = $('keys')
+function icon(paths: string[], cls = ''): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('aria-hidden', 'true')
+  svg.setAttribute('class', `ico ${cls}`.trim())
+  for (const d of paths) {
+    const p = document.createElementNS(SVG_NS, 'path')
+    p.setAttribute('d', d)
+    svg.append(p)
+  }
+  return svg
+}
+
+const keyboardIcon = () =>
+  icon([
+    'M4 6h16a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 18H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 6z',
+    'M6.5 10h.01M10 10h.01M14 10h.01M17.5 10h.01M7.5 14h9',
+  ])
+const externalIcon = () => icon(['M7 17 17 7M8 7h9v9'], 'ext')
+
+/** Tlačítko vedoucí na chrome://extensions/shortcuts (otevře novou záložku, popup se zavře). */
+function shortcutButton(className: string, label: string): HTMLButtonElement {
+  const b = document.createElement('button')
+  b.className = className
+  b.title = t('popupChangeShortcutTitle')
+  b.append(keyboardIcon(), label, externalIcon())
+  b.addEventListener('click', () => {
+    void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })
+    window.close()
+  })
+  return b
+}
+
+function openButton(className: string): HTMLButtonElement {
+  const b = document.createElement('button')
+  b.className = className
+  b.textContent = t('popupOpenNow')
+  b.addEventListener('click', async () => {
+    await send({ type: 'openCommandBar' })
+    window.close()
+  })
+  return b
+}
+
+function renderCard(shortcut: string) {
+  const card = $('card')
+  const slot = $('open-slot')
   if (!shortcut) {
-    const s = document.createElement('span')
+    // Bez zkratky je nastavení jediná užitečná akce, proto je primární.
+    const s = document.createElement('div')
     s.className = 'unset'
     s.textContent = t('popupNoShortcut')
-    box.append(s)
+    card.append(s, shortcutButton('primary', t('popupSetShortcut')))
+    $('hint').textContent = t('popupHintNone')
+    slot.append(openButton('secondary'))
     return
   }
-  // Na Macu vrací Chrome symboly bez oddělovače (⌥K), jinde `Alt+K`.
-  const parts = shortcut.includes('+') ? shortcut.split('+') : [...shortcut]
+  const parts = parseShortcut(shortcut)
+  const keys = document.createElement('div')
+  keys.className = 'keys'
+  keys.setAttribute('role', 'img')
+  keys.setAttribute('aria-label', parts.join(' '))
   for (const p of parts) {
     const k = document.createElement('kbd')
     k.textContent = p
-    box.append(k)
+    keys.append(k)
   }
+  card.append(keys, shortcutButton('pill', t('popupChangeShortcut')))
+  $('hint').textContent = t('popupHint')
+  const open = openButton('primary')
+  slot.append(open)
+  open.focus()
 }
 
 async function main() {
   $('title').textContent = t('popupTitle')
-  $('hint').textContent = t('popupHint')
-  $('open').textContent = t('popupOpenNow')
-  $('shortcut').textContent = t('popupChangeShortcut')
-  $('settings').textContent = t('popupSettings')
-
-  renderKeys(await currentShortcut())
-
-  $('open').addEventListener('click', async () => {
-    await send({ type: 'openCommandBar' })
-    window.close()
-  })
-  $('shortcut').addEventListener('click', () => {
-    void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' })
-    window.close()
-  })
+  $('settings-label').textContent = t('popupSettings')
+  renderCard(await currentShortcut())
   $('settings').addEventListener('click', () => {
     void chrome.runtime.openOptionsPage()
     window.close()

@@ -460,7 +460,7 @@
     "message": "Command Bar otevřete zkratkou"
   },
   "popupHint": {
-    "message": "Stiskněte ji na libovolné webové stránce. Kdykoli ji můžete změnit."
+    "message": "Funguje na libovolné webové stránce."
   },
   "popupNoShortcut": {
     "message": "Zkratka není nastavená"
@@ -470,6 +470,15 @@
   },
   "popupChangeShortcut": {
     "message": "Změnit zkratku"
+  },
+  "popupChangeShortcutTitle": {
+    "message": "Otevře nastavení zkratek v Chromu"
+  },
+  "popupHintNone": {
+    "message": "Zvolte klávesovou zkratku pro otevření Command Baru na jakékoli stránce."
+  },
+  "popupSetShortcut": {
+    "message": "Nastavit zkratku"
   },
   "popupSettings": {
     "message": "Nastavení"

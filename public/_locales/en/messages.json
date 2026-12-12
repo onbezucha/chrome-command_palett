@@ -460,7 +460,7 @@
     "message": "Open the Command Bar with"
   },
   "popupHint": {
-    "message": "Press this shortcut on any web page. You can change it at any time."
+    "message": "Works on any web page."
   },
   "popupNoShortcut": {
     "message": "No shortcut set"
@@ -470,6 +470,15 @@
   },
   "popupChangeShortcut": {
     "message": "Change shortcut"
+  },
+  "popupChangeShortcutTitle": {
+    "message": "Opens Chrome’s shortcut settings"
+  },
+  "popupHintNone": {
+    "message": "Pick a key combination to open the Command Bar on any page."
+  },
+  "popupSetShortcut": {
+    "message": "Set shortcut"
   },
   "popupSettings": {
     "message": "Settings"

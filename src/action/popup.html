@@ -7,16 +7,22 @@
     <link rel="stylesheet" href="./popup.css" />
   </head>
   <body>
-    <h1 id="title"></h1>
+    <header>
+      <img src="/icons/icon-48.png" alt="" width="30" height="30" />
+      <h1 id="title"></h1>
+    </header>
+    <div class="card" id="card"></div>
     <p id="hint"></p>
-    <div class="keys" id="keys"></div>
-    <div class="row">
-      <button id="open" class="primary"></button>
-    </div>
-    <div class="links">
-      <button id="shortcut" class="link"></button>
-      <button id="settings" class="link"></button>
-    </div>
+    <div id="open-slot"></div>
+    <button id="settings" class="settings">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="ico accent">
+        <circle cx="12" cy="12" r="3" />
+        <path
+          d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"
+        />
+      </svg>
+      <span id="settings-label"></span>
+    </button>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
