@@ -4,6 +4,8 @@ All notable changes to Command Palette are documented here.
 
 ## [Unreleased]
 
+## [0.1.3]
+
 ### Changed
 
 - Redesigned the toolbar popup: the shortcut is shown as keys with a "Change shortcut" button below it, Settings is a full-width button, and a missing shortcut now offers "Set shortcut" as the main action.
