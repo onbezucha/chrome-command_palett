@@ -46,7 +46,7 @@ async function open() {
     // Esc works even when the page steals focus from the input.
     window.addEventListener('keydown', onEscape, true)
   } catch (err) {
-    console.debug('[trail] overlay se nepodařilo otevřít', err)
+    console.debug('[command-palette] failed to open the overlay', err)
   } finally {
     opening = false
   }

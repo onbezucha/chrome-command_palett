@@ -38,7 +38,7 @@ chrome.runtime.onMessage.addListener((req: Request, _sender, sendResponse) => {
     }
   }
   run().then(sendResponse, (err) => {
-    console.error('[command-panel]', err)
+    console.error('[command-palette]', err)
     sendResponse(undefined)
   })
   return true // the response is asynchronous

@@ -15,5 +15,14 @@ export default defineConfig({
     },
   },
   server: { port: 5173, strictPort: true, hmr: { port: 5173 } },
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  test: {
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.test.ts', 'src/test/**', 'src/**/*.d.ts', 'src/manifest.ts'],
+      reporter: ['text-summary', 'html'],
+    },
+  },
 })

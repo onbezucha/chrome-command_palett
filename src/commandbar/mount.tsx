@@ -42,7 +42,7 @@ export async function mountCommandBar(
       initialQuery={initialQuery}
       onReady={() => {
         if (started) {
-          console.debug(`[trail] zkratka → vykreslení: ${Date.now() - started} ms`)
+          console.debug(`[command-palette] shortcut → render: ${Date.now() - started} ms`)
         }
       }}
     />,

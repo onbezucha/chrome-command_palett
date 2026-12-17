@@ -159,7 +159,7 @@ async function refreshCache(settings: Settings) {
     await patchSession({ cache })
   } catch (err) {
     // e.g. storage.session quota exceeded: the index works without the stored cache too
-    console.debug('[trail] cache se nepodařilo uložit', err)
+    console.debug('[command-palette] failed to store the cache', err)
   }
   return cache
 }
@@ -169,7 +169,7 @@ export async function warmCache(): Promise<void> {
   try {
     await refreshCache(await loadSettings())
   } catch (err) {
-    console.debug('[trail] předehřátí cache selhalo', err)
+    console.debug('[command-palette] cache warm-up failed', err)
   }
 }
 

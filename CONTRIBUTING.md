@@ -17,12 +17,12 @@ Load the `dist/` folder via `chrome://extensions` → **Developer mode** → **L
 
 ```bash
 npm run lint
-npm run test
+npm run test        # npm run coverage for a coverage report
 npm run build
 ```
 
 - Code is formatted with Prettier (`npm run format`).
-- Add or update unit tests next to the code you change (`*.test.ts`).
+- Add or update unit tests next to the code you change (`*.test.ts`). Service worker code can use the `chrome.*` mock in `src/test/chromeMock.ts`.
 - Add a line to the `[Unreleased]` section of [CHANGELOG.md](CHANGELOG.md).
 - Keep UI strings in `public/_locales` (Czech and English).
 
