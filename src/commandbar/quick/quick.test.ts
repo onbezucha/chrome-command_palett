@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { quickResults } from './index'
+import { beforeAll, describe, expect, it } from 'vitest'
+import { loadEmoji, quickResults } from './index'
 import { parseDuration } from './tools'
 import { parseDate, isoWeek } from './datetime'
 import type { QuickCtx } from './types'
@@ -175,6 +175,8 @@ describe('parseDuration', () => {
 })
 
 describe('emoji', () => {
+  beforeAll(() => loadEmoji())
+
   it('searches in Czech and English', () => {
     expect(copies(':srdce')).toContain('❤️')
     expect(copies(':heart')).toContain('❤️')

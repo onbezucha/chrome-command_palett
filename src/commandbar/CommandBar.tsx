@@ -8,7 +8,14 @@ import { nextFilter, parseQuery } from './prefix'
 import { resolveFallback } from './fallback'
 import { copyText } from './clipboard'
 import { relativeTime, splitMatches } from './highlight'
-import { needsClipboard, quickResults, type QuickCtx } from './quick'
+import {
+  emojiQuery,
+  emojiReady,
+  loadEmoji,
+  needsClipboard,
+  quickResults,
+  type QuickCtx,
+} from './quick'
 import { isHttpUrl } from '../shared/url'
 
 interface Props {
@@ -214,6 +221,17 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
       .catch(() => setClip(null))
   }, [wantClip, clip])
 
+  // Emoji data is a separate chunk, loaded the first time an emoji query is typed.
+  const [emojiLoaded, setEmojiLoaded] = useState(emojiReady)
+  const wantEmoji = settings.quick && !emojiLoaded && emojiQuery(query) !== null
+  useEffect(() => {
+    if (!wantEmoji) return
+    loadEmoji().then(
+      () => setEmojiLoaded(true),
+      (err: unknown) => console.debug('[command-palette] failed to load emoji', err),
+    )
+  }, [wantEmoji])
+
   const quick = useMemo(() => {
     if (!settings.quick) return []
     const ctx: QuickCtx = {
@@ -235,7 +253,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
       copy: r.copy,
       run: r.run,
     }))
-  }, [query, settings, idx.rates, idx.rateNote, idx.timers, clip])
+  }, [query, settings, idx.rates, idx.rateNote, idx.timers, clip, emojiLoaded])
 
   // clipboard URL (only for an empty query and only http/https)
   const clipUrl = useMemo<ResultItem[]>(() => {

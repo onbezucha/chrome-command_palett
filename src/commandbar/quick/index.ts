@@ -7,6 +7,7 @@ import { vat } from './vat'
 import { fmt, type QuickCtx, type QuickResult } from './types'
 
 export { needsClipboard } from './tools'
+export { emojiQuery, emojiReady, loadEmoji } from './emoji'
 export type { QuickCtx, QuickResult } from './types'
 
 /**
