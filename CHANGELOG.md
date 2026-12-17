@@ -4,6 +4,19 @@ All notable changes to Command Palette are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Tab groups are results: search them by name or by the titles and domains of their tabs, or list only groups with `@groups` / `@skupiny`. **Enter** expands the group and switches to its most recent tab, `Alt+C` collapses or expands it and `Alt+U` ungroups it.
+- New commands: add the tab to an existing or a new group, remove the tab from its group, collapse all tab groups, copy the URLs of all tabs in the window, reopen the last closed window, sort tabs by domain (pinned and grouped tabs stay in place) and discard inactive tabs to free memory.
+- Quick links: a custom search engine whose URL has no `%s` opens that URL directly (`@jira`). Engines with a `%s` URL typed without text now open the site's home page.
+- GitHub Actions workflow (format check, lint, tests and build), `npm run format:check` and `npm run coverage`.
+- Unit tests for the service worker (`chrome.*` mock in `src/test/chromeMock.ts`).
+
+### Changed
+
+- The emoji data is a separate chunk loaded the first time you type an emoji query, which makes the injected overlay about 11 kB smaller.
+- Code comments, test names and console messages are now in English.
+
 ## [0.1.4]
 
 ### Changed

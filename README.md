@@ -112,14 +112,15 @@ Press the Command Bar shortcut (default `Alt + K`, i.e. `Option + K` on a Mac) a
 
 Prefix filters let you restrict the search to one source:
 
-| Prefix      | Aliases                        | Filters               |
-| ----------- | ------------------------------ | --------------------- |
-| `@panely`   | `@panel`, `@tabs`, `@tab`      | Open tabs             |
-| `@okna`     | `@okno`, `@windows`, `@window` | Other browser windows |
-| `@záložky`  | `@bookmark`, `@bookmarks`      | Bookmarks             |
-| `@historie` | `@history`                     | History               |
-| `@zavřené`  | `@closed`, `@recent`           | Recently closed tabs  |
-| `@příkazy`  | `@action`, `@actions`          | Commands              |
+| Prefix      | Aliases                         | Filters               |
+| ----------- | ------------------------------- | --------------------- |
+| `@panely`   | `@panel`, `@tabs`, `@tab`       | Open tabs             |
+| `@skupiny`  | `@skupina`, `@groups`, `@group` | Tab groups            |
+| `@okna`     | `@okno`, `@windows`, `@window`  | Other browser windows |
+| `@záložky`  | `@bookmark`, `@bookmarks`       | Bookmarks             |
+| `@historie` | `@history`                      | History               |
+| `@zavřené`  | `@closed`, `@recent`            | Recently closed tabs  |
+| `@příkazy`  | `@action`, `@actions`           | Commands              |
 
 Typing a prefix switches to that filter automatically; the filter chips above the results can also be clicked directly, and **Tab** cycles through them.
 
@@ -154,11 +155,19 @@ Built-in commands (find them with `@příkazy` / `@actions`):
 | Copy URL of active tab                  | Copies the active tab's URL to the clipboard                  |
 | Close other tabs / Close duplicate tabs | Cleans up the window the Command Bar was opened from          |
 | Move tab to new window                  | Detaches the active tab into its own window                   |
+| Add tab to group / new group            | Moves the active tab into an existing or a new tab group      |
+| Remove tab from group / Collapse groups | Ungroups the active tab / collapses all groups in the window  |
+| Copy URLs of all tabs                   | Copies the URL of every tab in the window, one per line       |
+| Reopen last closed window               | Restores the most recently closed window                      |
+| Sort tabs by domain                     | Orders unpinned, ungrouped tabs by domain                     |
+| Discard inactive tabs                   | Frees memory by unloading tabs that are not active or playing |
 | Open settings                           | Opens the settings page                                       |
 
 **Tab actions:** `Alt+W` close, `Alt+P` pin, `Alt+D` duplicate, `Alt+M` mute, `Alt+N` move to a new window — applied to the selected tab row.
 
-**Search engines:** type a prefix to search a service directly — `@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm` (plus your own, see settings). Recently closed tabs are searchable with `@zavřené` / `@closed`.
+**Tab groups:** groups are results (found by name or by their tabs; `@skupiny` / `@groups` lists only groups). **Enter** expands the group and switches to it, `Alt+C` collapses or expands it, `Alt+U` ungroups it.
+
+**Search engines and quick links:** type a prefix to search a service directly — `@g`, `@yt`, `@gh`, `@m`, `@w`, `@npm` (plus your own, see settings). A custom entry whose URL has no `%s` is a quick link: `@jira` opens that URL. Recently closed tabs are searchable with `@zavřené` / `@closed`.
 
 **Window switcher:** when more than one normal browser window is open, every _other_ window is a result (the active tab's title and the number of tabs; the window the Command Bar was opened from is left out). It is found by the titles and domains of its tabs; `@okna` / `@windows` lists only windows. **Enter** focuses the window and restores it if it is minimised. Windows follow the „Open tabs“ source in settings.
 
