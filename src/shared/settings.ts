@@ -1,4 +1,4 @@
-import { DEFAULT_ENGINES, type Engine } from '../commandbar/engines'
+import { DEFAULT_ENGINES, isQuickLink, type Engine } from '../commandbar/engines'
 
 export type SourceKind = 'tab' | 'bookmark' | 'closed' | 'history' | 'action'
 
@@ -57,7 +57,7 @@ function cleanEngines(raw: unknown): Engine[] {
     if (!r || typeof r !== 'object') continue
     const { id, name, aliases, url } = r as Record<string, unknown>
     if (typeof name !== 'string' || !name.trim()) continue
-    if (typeof url !== 'string' || !url.includes('%s') || !/^https?:\/\//i.test(url)) continue
+    if (typeof url !== 'string' || !/^https?:\/\/\S+$/i.test(url.trim())) continue
     const list = (Array.isArray(aliases) ? aliases : [])
       .filter((a): a is string => typeof a === 'string')
       .map(normAlias)
@@ -71,7 +71,13 @@ function cleanEngines(raw: unknown): Engine[] {
       url: url.trim(),
     })
   }
-  return out.length ? out : DEFAULT_ENGINES
+  if (!out.length) return DEFAULT_ENGINES
+  // the default search needs at least one real search engine
+  if (out.every(isQuickLink)) {
+    const fallback = DEFAULT_ENGINES[0]!
+    out.push({ ...fallback, aliases: fallback.aliases.filter((a) => !seen.has(a)) })
+  }
+  return out
 }
 
 /** Any stored shape → valid settings (missing and invalid values = defaults). */
@@ -83,9 +89,11 @@ export function normalizeSettings(raw: unknown): Settings {
   >
   const engines = cleanEngines(r.engines)
   const defaultEngine =
-    typeof r.defaultEngine === 'string' && engines.some((e) => e.id === r.defaultEngine)
+    typeof r.defaultEngine === 'string' &&
+    engines.some((e) => e.id === r.defaultEngine && !isQuickLink(e))
       ? r.defaultEngine
-      : (engines.find((e) => e.id === DEFAULT_SETTINGS.defaultEngine)?.id ?? engines[0]!.id)
+      : (engines.find((e) => e.id === DEFAULT_SETTINGS.defaultEngine && !isQuickLink(e))?.id ??
+        engines.find((e) => !isQuickLink(e))!.id)
   const cur = typeof r.baseCurrency === 'string' ? r.baseCurrency.trim().toUpperCase() : ''
   return {
     sources: {

@@ -262,10 +262,10 @@
     "message": "Přístup k cnb.cz nebyl povolen."
   },
   "optEngines": {
-    "message": "Vyhledávače"
+    "message": "Vyhledávače a rychlé odkazy"
   },
   "optEnginesHint": {
-    "message": "Napište @zkratka a text, třeba @yt kočky. V adrese použijte %s místo hledaného textu."
+    "message": "Napište @zkratka a text, třeba @yt kočky. V adrese použijte %s místo hledaného textu. Adresa bez %s je rychlý odkaz: @zkratka ji rovnou otevře."
   },
   "optEngName": {
     "message": "Název"
@@ -274,7 +274,7 @@
     "message": "Zkratky (oddělené čárkou)"
   },
   "optEngUrl": {
-    "message": "Adresa s %s"
+    "message": "Adresa (%s = hledaný text)"
   },
   "optEngAdd": {
     "message": "Přidat vyhledávač"
@@ -286,7 +286,7 @@
     "message": "Odebrat"
   },
   "optEngInvalid": {
-    "message": "Červený řádek se neuloží: chybí název, zkratka nebo adresa http(s) s %s."
+    "message": "Červený řádek se neuloží: chybí název, zkratka nebo adresa http(s)."
   },
   "optDefaultEngine": {
     "message": "Výchozí vyhledávač se používá pro Cmd/Ctrl+Enter a řádek „hledat napsané“."
@@ -632,5 +632,21 @@
   },
   "hintUngroup": {
     "message": "zrušit skupinu"
+  },
+  "openSite": {
+    "message": "Otevřít $E$",
+    "placeholders": {
+      "E": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLinkHint": {
+    "message": "Enterem otevřete $E$",
+    "placeholders": {
+      "E": {
+        "content": "$1"
+      }
+    }
   }
 }

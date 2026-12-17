@@ -3,9 +3,12 @@ export interface Engine {
   name: string
   /** prefixes without `@`, lowercase and without diacritics */
   aliases: string[]
-  /** `%s` is replaced with the encoded query */
+  /** `%s` is replaced with the encoded query; a URL without `%s` is a quick link */
   url: string
 }
+
+/** A quick link opens a fixed URL (`@jira` → https://jira.example.com) instead of searching. */
+export const isQuickLink = (engine: Engine): boolean => !engine.url.includes('%s')
 
 export const DEFAULT_ENGINES: Engine[] = [
   {
@@ -43,4 +46,21 @@ export const DEFAULT_ENGINES: Engine[] = [
 
 export function engineUrl(engine: Engine, text: string): string {
   return engine.url.replace('%s', encodeURIComponent(text.trim()))
+}
+
+export interface EngineTarget {
+  url: string
+  /** `search` = search for the text, `link` = quick link, `site` = home page (no text yet) */
+  kind: 'search' | 'link' | 'site'
+}
+
+/** What Enter opens in engine mode (`@yt cats`, `@yt`, `@jira`). */
+export function engineTarget(engine: Engine, text: string): EngineTarget {
+  if (isQuickLink(engine)) return { url: engine.url, kind: 'link' }
+  if (text.trim()) return { url: engineUrl(engine, text), kind: 'search' }
+  try {
+    return { url: new URL(engine.url.replace('%s', '')).origin + '/', kind: 'site' }
+  } catch {
+    return { url: engineUrl(engine, ''), kind: 'site' }
+  }
 }

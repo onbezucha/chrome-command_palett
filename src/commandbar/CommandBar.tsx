@@ -9,7 +9,7 @@ import type {
   TabAction,
 } from '../shared/types'
 import { send, t } from '../shared/messages'
-import { engineUrl } from './engines'
+import { engineTarget, engineUrl, isQuickLink } from './engines'
 import { rank } from './matcher'
 import { nextFilter, parseQuery } from './prefix'
 import { resolveFallback } from './fallback'
@@ -307,13 +307,15 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   // The "search/open what you typed" row is always last once there is something to search.
   const typed = useMemo<Typed | null>(() => {
     const text = parsed.text.trim()
-    if (!text) return null
     if (engine) {
+      const target = engineTarget(engine, text)
       return {
-        url: engineUrl(engine, text),
-        label: t('searchOn', engine.name, text),
+        url: target.url,
+        label:
+          target.kind === 'search' ? t('searchOn', engine.name, text) : t('openSite', engine.name),
       }
     }
+    if (!text) return null
     const fb = resolveFallback(text)
     return fb.kind === 'url'
       ? { url: fb.url, label: t('openUrlFor', fb.url) }
@@ -625,7 +627,11 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
               aria-controls="trail-results"
               aria-activedescendant={total ? `opt-${sel}` : undefined}
               aria-label={t('searchPlaceholder')}
-              placeholder={engine ? t('engineHint', engine.name) : t('searchPlaceholder')}
+              placeholder={
+                engine
+                  ? t(isQuickLink(engine) ? 'engineLinkHint' : 'engineHint', engine.name)
+                  : t('searchPlaceholder')
+              }
               autocomplete="off"
               spellcheck={false}
               value={query}

@@ -262,10 +262,10 @@
     "message": "Access to cnb.cz was not granted."
   },
   "optEngines": {
-    "message": "Search engines"
+    "message": "Search engines and quick links"
   },
   "optEnginesHint": {
-    "message": "Type @shortcut and text, e.g. @yt cats. Use %s in the URL where the search text goes."
+    "message": "Type @shortcut and text, e.g. @yt cats. Use %s in the URL where the search text goes. A URL without %s is a quick link: @shortcut opens it directly."
   },
   "optEngName": {
     "message": "Name"
@@ -274,7 +274,7 @@
     "message": "Shortcuts (comma separated)"
   },
   "optEngUrl": {
-    "message": "URL with %s"
+    "message": "URL (%s = search text)"
   },
   "optEngAdd": {
     "message": "Add search engine"
@@ -286,7 +286,7 @@
     "message": "Remove"
   },
   "optEngInvalid": {
-    "message": "Red rows are not saved: a name, shortcut or http(s) URL with %s is missing."
+    "message": "Red rows are not saved: a name, shortcut or http(s) URL is missing."
   },
   "optDefaultEngine": {
     "message": "The default search engine is used for Cmd/Ctrl+Enter and the \"search what you typed\" row."
@@ -632,5 +632,21 @@
   },
   "hintUngroup": {
     "message": "ungroup"
+  },
+  "openSite": {
+    "message": "Open $E$",
+    "placeholders": {
+      "E": {
+        "content": "$1"
+      }
+    }
+  },
+  "engineLinkHint": {
+    "message": "Press Enter to open $E$",
+    "placeholders": {
+      "E": {
+        "content": "$1"
+      }
+    }
   }
 }

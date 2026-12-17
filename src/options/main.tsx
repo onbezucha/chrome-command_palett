@@ -34,7 +34,7 @@ const toRows = (s: Settings): EngineRow[] =>
 const rowValid = (r: EngineRow) =>
   r.name.trim() !== '' &&
   r.aliases.split(',').some((a) => a.trim() !== '') &&
-  /^https?:\/\/\S*%s/i.test(r.url.trim())
+  /^https?:\/\/\S+$/i.test(r.url.trim())
 
 const ICONS = {
   check: 'm5 12.5 4.5 4.5L19 7.5',
@@ -408,7 +408,7 @@ function App() {
                 name="default-engine"
                 aria-label={`${t('optEngDefault')}: ${r.name}`}
                 checked={s.defaultEngine === r.id}
-                disabled={!rowValid(r)}
+                disabled={!rowValid(r) || !r.url.includes('%s')}
                 onChange={() => set('defaultEngine', r.id)}
               />
               <input
