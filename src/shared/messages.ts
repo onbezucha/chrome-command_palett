@@ -1,10 +1,12 @@
-import type { ActionId, IndexData, ResultItem, TabAction } from './types'
+import type { ActionId, GroupAction, IndexData, ResultItem, TabAction } from './types'
 
 export type Request =
   | { type: 'getIndex' }
   | { type: 'openCommandBar' }
   | { type: 'openItem'; item: ResultItem; background?: boolean }
-  | { type: 'runAction'; id: ActionId }
+  | { type: 'runAction'; id: ActionId; groupId?: number }
+  | { type: 'groupAction'; action: GroupAction; groupId: number }
+  | { type: 'getWindowUrls' }
   | { type: 'tabAction'; action: TabAction; tabId: number }
   | { type: 'startTimer'; ms: number; label: string }
   | { type: 'cancelTimer'; id: string }
@@ -21,6 +23,8 @@ export interface ResponseMap {
   openCommandBar: void
   openItem: void
   runAction: void
+  groupAction: void
+  getWindowUrls: string
   tabAction: void
   startTimer: void
   cancelTimer: void

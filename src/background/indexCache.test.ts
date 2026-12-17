@@ -104,4 +104,13 @@ describe('buildIndex', () => {
     expect(ids).toContain('new-tab')
     expect(ids).toContain('open-settings')
   })
+  it('lists tab groups and an "add to group" command per group', async () => {
+    chromeMock.tabs.query.mockResolvedValue([tab(1, 'https://example.com', { groupId: 7 })])
+    chromeMock.tabGroups.query.mockResolvedValue([
+      { id: 7, title: 'Work', color: 'green', collapsed: false, windowId: 1 },
+    ] as chrome.tabGroups.TabGroup[])
+    const { items } = await buildIndex()
+    expect(items.find((i) => i.kind === 'group')).toMatchObject({ title: 'Work', groupId: 7 })
+    expect(items.find((i) => i.actionId === 'add-to-group')).toMatchObject({ groupId: 7 })
+  })
 })

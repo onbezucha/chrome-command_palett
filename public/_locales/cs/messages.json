@@ -542,5 +542,95 @@
   },
   "popupSettings": {
     "message": "Nastavení"
+  },
+  "filterGroup": {
+    "message": "@skupiny"
+  },
+  "groupGroup": {
+    "message": "Skupiny panelů"
+  },
+  "groupTabs": {
+    "message": "panelů: $N$",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupCollapsed": {
+    "message": "sbalená"
+  },
+  "groupUnnamed": {
+    "message": "Skupina: $COLOR$",
+    "placeholders": {
+      "COLOR": {
+        "content": "$1"
+      }
+    }
+  },
+  "color_grey": {
+    "message": "šedá"
+  },
+  "color_blue": {
+    "message": "modrá"
+  },
+  "color_red": {
+    "message": "červená"
+  },
+  "color_yellow": {
+    "message": "žlutá"
+  },
+  "color_green": {
+    "message": "zelená"
+  },
+  "color_pink": {
+    "message": "růžová"
+  },
+  "color_purple": {
+    "message": "fialová"
+  },
+  "color_cyan": {
+    "message": "tyrkysová"
+  },
+  "color_orange": {
+    "message": "oranžová"
+  },
+  "actAddToGroup": {
+    "message": "Přidat panel do skupiny „$NAME$“",
+    "placeholders": {
+      "NAME": {
+        "content": "$1"
+      }
+    }
+  },
+  "actNewGroup": {
+    "message": "Přidat panel do nové skupiny"
+  },
+  "actUngroupTab": {
+    "message": "Odebrat panel ze skupiny"
+  },
+  "actCollapseGroups": {
+    "message": "Sbalit všechny skupiny panelů"
+  },
+  "actCopyAllUrls": {
+    "message": "Kopírovat adresy všech panelů v okně"
+  },
+  "actReopenWindow": {
+    "message": "Znovu otevřít naposledy zavřené okno"
+  },
+  "actSortTabs": {
+    "message": "Seřadit panely podle domény"
+  },
+  "actDiscardInactive": {
+    "message": "Uspat neaktivní panely a uvolnit paměť"
+  },
+  "hintCollapse": {
+    "message": "sbalit"
+  },
+  "hintExpand": {
+    "message": "rozbalit"
+  },
+  "hintUngroup": {
+    "message": "zrušit skupinu"
   }
 }

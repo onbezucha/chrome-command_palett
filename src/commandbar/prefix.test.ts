@@ -16,6 +16,11 @@ describe('parseQuery', () => {
     expect(parseQuery('@příkazy foo')).toMatchObject({ filter: 'action', text: 'foo' })
     expect(parseQuery('@actions foo')).toMatchObject({ filter: 'action', text: 'foo' })
   })
+  it('group aliases', () => {
+    expect(parseQuery('@skupiny práce').filter).toBe('group')
+    expect(parseQuery('@groups work').filter).toBe('group')
+  })
+
   it('ignores case and diacritics', () => {
     expect(parseQuery('@ZALOZKY x').filter).toBe('bookmark')
     expect(parseQuery('@Příkazy x').filter).toBe('action')
@@ -34,7 +39,8 @@ describe('nextFilter', () => {
   it('cycles and returns to All', () => {
     let f = nextFilter(null)
     expect(f).toBe('tab')
-    expect(nextFilter(f)).toBe('window')
+    expect(nextFilter(f)).toBe('group')
+    f = nextFilter(f)
     f = nextFilter(f)
     f = nextFilter(f)
     f = nextFilter(f)

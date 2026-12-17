@@ -161,3 +161,26 @@ describe('windows', () => {
     expect(rank(items, 'github', null, NOW)[0]?.id).toBe('win:2')
   })
 })
+
+describe('tab groups', () => {
+  const group: ResultItem = {
+    id: 'group:1',
+    kind: 'group',
+    title: 'Work',
+    groupId: 1,
+    keywords: ['mail.example.com', 'Inbox'],
+  }
+  const items = [
+    bm(1, 'Work notes', 'https://notes.example.com'),
+    group,
+    tab(1, 'Workday', 'https://x.example'),
+  ]
+
+  it('groups come right after tabs', () => {
+    expect(rank(items, 'work', null, NOW).map((r) => r.kind)).toEqual(['tab', 'group', 'bookmark'])
+  })
+
+  it('the @groups filter isolates groups and a group is found by its tabs', () => {
+    expect(rank(items, 'inbox', 'group', NOW).map((r) => r.id)).toEqual(['group:1'])
+  })
+})

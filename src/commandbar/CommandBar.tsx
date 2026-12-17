@@ -1,6 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import type { JSX } from 'preact'
-import type { IndexData, ResultFilter, ResultItem, ResultKind, TabAction } from '../shared/types'
+import type {
+  GroupAction,
+  IndexData,
+  ResultFilter,
+  ResultItem,
+  ResultKind,
+  TabAction,
+} from '../shared/types'
 import { send, t } from '../shared/messages'
 import { engineUrl } from './engines'
 import { rank } from './matcher'
@@ -34,6 +41,7 @@ const ALT = IS_MAC ? '⌥' : 'Alt'
 const FILTERS: { value: ResultFilter | null; label: string }[] = [
   { value: null, label: 'filterAll' },
   { value: 'tab', label: 'filterTab' },
+  { value: 'group', label: 'filterGroup' },
   { value: 'window', label: 'filterWindow' },
   { value: 'bookmark', label: 'filterBookmark' },
   { value: 'history', label: 'filterHistory' },
@@ -43,6 +51,7 @@ const FILTERS: { value: ResultFilter | null; label: string }[] = [
 
 const GROUP_LABEL: Record<ResultKind, string> = {
   tab: 'groupTab',
+  group: 'groupGroup',
   window: 'groupWindow',
   bookmark: 'groupBookmark',
   closed: 'groupClosed',
@@ -58,6 +67,12 @@ const TAB_KEYS: Record<string, TabAction> = {
   KeyD: 'duplicate',
   KeyM: 'mute',
   KeyN: 'new-window',
+}
+
+/** Alt + physical key on a tab group row. */
+const GROUP_KEYS: Record<string, GroupAction> = {
+  KeyC: 'collapse',
+  KeyU: 'ungroup',
 }
 
 interface Typed {
@@ -138,6 +153,16 @@ function Fav({ item }: { item: ResultItem }) {
           <rect x="3" y="5" width="18" height="14" rx="2" />
           <path d="M3 9h18" />
         </svg>
+      </span>
+    )
+  }
+  if (item.kind === 'group' || (item.kind === 'action' && item.color)) {
+    return (
+      <span class="fav">
+        <span
+          class={item.collapsed ? 'gdot collapsed' : 'gdot'}
+          style={{ '--gcolor': item.color }}
+        />
       </span>
     )
   }
@@ -362,11 +387,17 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
         keepOpen = !(await copyWithNotice(idx.activeUrl ?? ''))
         return
       }
+      if (item?.kind === 'action' && item.actionId === 'copy-all-urls') {
+        keepOpen = !(await copyWithNotice(await send({ type: 'getWindowUrls' })))
+        return
+      }
       // The overlay closes immediately: the page may freeze after switching tabs and the reply would not arrive.
       // The popup closes only after sending, otherwise the message could be cancelled.
       if (mode === 'overlay') onClose()
       if (item?.kind === 'action') {
-        if (item.actionId) await send({ type: 'runAction', id: item.actionId })
+        if (item.actionId) {
+          await send({ type: 'runAction', id: item.actionId, groupId: item.groupId })
+        }
       } else if (item) {
         await send({ type: 'openItem', item })
       } else {
@@ -447,6 +478,13 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     setIdx(await send({ type: 'getIndex' }))
   }
 
+  async function groupAction(action: GroupAction, item: ResultItem) {
+    if (item.groupId === undefined) return
+    await send({ type: 'groupAction', action, groupId: item.groupId })
+    // the list reloads after the action (collapsed state, an ungrouped group disappears)
+    setIdx(await send({ type: 'getIndex' }))
+  }
+
   function setChipAndClearPrefix(next: ResultFilter | null) {
     setChip(next)
     if (parsed.filter || parsed.engine) setQuery(parsed.text)
@@ -460,6 +498,13 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
       if (selected?.kind === 'tab') {
         e.preventDefault()
         void tabAction(TAB_KEYS[e.code] as TabAction, selected)
+      }
+      return
+    }
+    if (e.altKey && !e.metaKey && !e.ctrlKey && GROUP_KEYS[e.code]) {
+      if (selected?.kind === 'group') {
+        e.preventDefault()
+        void groupAction(GROUP_KEYS[e.code] as GroupAction, selected)
       }
       return
     }
@@ -540,9 +585,10 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
               </svg>
             </button>
           )}
-          {i === sel && (item.kind === 'tab' || item.kind === 'window') && (
-            <kbd>↵ {t('badgeSwitch')}</kbd>
-          )}
+          {i === sel &&
+            (item.kind === 'tab' || item.kind === 'window' || item.kind === 'group') && (
+              <kbd>↵ {t('badgeSwitch')}</kbd>
+            )}
         </div>
       </div>
     )
@@ -658,6 +704,18 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
               <span>
                 <kbd>↵</kbd> {selected.run ? t('footRun') : t('footCopy')}
               </span>
+            ) : selected?.kind === 'group' ? (
+              <>
+                <span>
+                  <kbd>↵</kbd> {t('badgeSwitch')}
+                </span>
+                <span>
+                  <kbd>{ALT} C</kbd> {selected.collapsed ? t('hintExpand') : t('hintCollapse')}
+                </span>
+                <span>
+                  <kbd>{ALT} U</kbd> {t('hintUngroup')}
+                </span>
+              </>
             ) : selected?.kind === 'tab' ? (
               <>
                 <span>

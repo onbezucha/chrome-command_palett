@@ -6,7 +6,14 @@ import { centerIn, type Rect } from './bounds'
 import { loadSettings } from '../shared/settings'
 import { isOpenableUrl, normalizeUrl } from '../shared/url'
 import { getPopupWindowId, getSession, patchSession, setPopupWindowId } from './session'
-import { findDuplicateTabIds, otherTabIds, runTabAction } from './tabActions'
+import {
+  discardableTabIds,
+  findDuplicateTabIds,
+  otherTabIds,
+  runTabAction,
+  sortByDomain,
+} from './tabActions'
+import { collapseGroups, openGroup } from './groups'
 
 const POPUP_URL = 'src/commandbar/popup.html'
 const POPUP_SIZE = { width: 680, height: 560 }
@@ -111,7 +118,7 @@ export async function handleCommand(command: string): Promise<void> {
   if (command === 'open-command-bar') return openCommandBar()
 }
 
-export async function runAction(id: ActionId): Promise<void> {
+export async function runAction(id: ActionId, groupId?: number): Promise<void> {
   const { invoker } = await getSession()
   switch (id) {
     case 'new-tab':
@@ -144,7 +151,53 @@ export async function runAction(id: ActionId): Promise<void> {
     case 'open-settings':
       await chrome.runtime.openOptionsPage()
       return
+    case 'copy-all-urls':
+      return // the UI copies the result of `getWindowUrls`
+    case 'new-group':
+      if (invoker?.tabId !== undefined) await chrome.tabs.group({ tabIds: invoker.tabId })
+      return
+    case 'add-to-group':
+      if (invoker?.tabId !== undefined && groupId !== undefined) {
+        await chrome.tabs.group({ tabIds: invoker.tabId, groupId })
+      }
+      return
+    case 'ungroup-tab':
+      if (invoker?.tabId !== undefined) await chrome.tabs.ungroup(invoker.tabId)
+      return
+    case 'collapse-groups':
+      if (invoker?.windowId !== undefined) await collapseGroups(invoker.windowId)
+      return
+    case 'reopen-window': {
+      const sessions = await chrome.sessions.getRecentlyClosed()
+      const win = sessions.find((s) => s.window?.sessionId)?.window
+      if (win?.sessionId) await chrome.sessions.restore(win.sessionId)
+      return
+    }
+    case 'sort-tabs': {
+      if (invoker?.windowId === undefined) return
+      const ids = sortByDomain(await chrome.tabs.query({ windowId: invoker.windowId }))
+      // sorted ungrouped tabs go to the end of the strip, after pinned tabs and groups
+      if (ids.length > 1) await chrome.tabs.move(ids, { windowId: invoker.windowId, index: -1 })
+      return
+    }
+    case 'discard-inactive': {
+      const ids = discardableTabIds(await chrome.tabs.query({}))
+      // some tabs cannot be discarded (e.g. chrome:// pages); the others still are
+      await Promise.allSettled(ids.map((tabId) => chrome.tabs.discard(tabId)))
+      return
+    }
   }
+}
+
+/** URLs of all tabs in the window the Command Bar was opened from, one per line. */
+export async function getWindowUrls(): Promise<string> {
+  const { invoker } = await getSession()
+  if (invoker?.windowId === undefined) return ''
+  const tabs = await chrome.tabs.query({ windowId: invoker.windowId })
+  return tabs
+    .map((t) => t.url)
+    .filter((u): u is string => !!u)
+    .join('\n')
 }
 
 /**
@@ -166,6 +219,7 @@ async function switchToExisting(url: string, background: boolean): Promise<boole
 }
 
 export async function openItem(item: ResultItem, background = false): Promise<void> {
+  if (item.kind === 'group' && item.groupId !== undefined) return openGroup(item.groupId)
   if (item.kind === 'window' && item.windowId !== undefined) {
     const win = await chrome.windows.get(item.windowId)
     // restore a minimized window first, otherwise `focused` is not enough

@@ -1,6 +1,7 @@
 import type { Request } from '../shared/messages'
 import { buildIndex, warmCache } from './indexCache'
-import { handleCommand, openCommandBar, openItem, runAction } from './commands'
+import { getWindowUrls, handleCommand, openCommandBar, openItem, runAction } from './commands'
+import { runGroupAction } from './groups'
 import { refreshRates } from './rates'
 import { patchSession } from './session'
 import { runTabAction } from './tabActions'
@@ -25,7 +26,11 @@ chrome.runtime.onMessage.addListener((req: Request, _sender, sendResponse) => {
       case 'tabAction':
         return runTabAction(req.action, req.tabId)
       case 'runAction':
-        return runAction(req.id)
+        return runAction(req.id, req.groupId)
+      case 'groupAction':
+        return runGroupAction(req.action, req.groupId)
+      case 'getWindowUrls':
+        return getWindowUrls()
       case 'startTimer':
         return startTimer(req.ms, req.label)
       case 'cancelTimer':

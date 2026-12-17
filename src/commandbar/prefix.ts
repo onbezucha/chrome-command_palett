@@ -13,6 +13,10 @@ const ALIASES: Record<string, ResultFilter> = {
   panel: 'tab',
   tabs: 'tab',
   tab: 'tab',
+  skupiny: 'group',
+  skupina: 'group',
+  groups: 'group',
+  group: 'group',
   okna: 'window',
   okno: 'window',
   windows: 'window',
@@ -56,6 +60,7 @@ export function parseQuery(raw: string, engines: Engine[] = DEFAULT_ENGINES): Pa
 export const FILTER_CYCLE: (ResultFilter | null)[] = [
   null,
   'tab',
+  'group',
   'window',
   'bookmark',
   'history',

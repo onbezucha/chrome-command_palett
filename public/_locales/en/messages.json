@@ -542,5 +542,95 @@
   },
   "popupSettings": {
     "message": "Settings"
+  },
+  "filterGroup": {
+    "message": "@groups"
+  },
+  "groupGroup": {
+    "message": "Tab groups"
+  },
+  "groupTabs": {
+    "message": "$N$ tabs",
+    "placeholders": {
+      "N": {
+        "content": "$1"
+      }
+    }
+  },
+  "groupCollapsed": {
+    "message": "collapsed"
+  },
+  "groupUnnamed": {
+    "message": "$COLOR$ group",
+    "placeholders": {
+      "COLOR": {
+        "content": "$1"
+      }
+    }
+  },
+  "color_grey": {
+    "message": "Grey"
+  },
+  "color_blue": {
+    "message": "Blue"
+  },
+  "color_red": {
+    "message": "Red"
+  },
+  "color_yellow": {
+    "message": "Yellow"
+  },
+  "color_green": {
+    "message": "Green"
+  },
+  "color_pink": {
+    "message": "Pink"
+  },
+  "color_purple": {
+    "message": "Purple"
+  },
+  "color_cyan": {
+    "message": "Cyan"
+  },
+  "color_orange": {
+    "message": "Orange"
+  },
+  "actAddToGroup": {
+    "message": "Add tab to group \"$NAME$\"",
+    "placeholders": {
+      "NAME": {
+        "content": "$1"
+      }
+    }
+  },
+  "actNewGroup": {
+    "message": "Add tab to a new group"
+  },
+  "actUngroupTab": {
+    "message": "Remove tab from its group"
+  },
+  "actCollapseGroups": {
+    "message": "Collapse all tab groups"
+  },
+  "actCopyAllUrls": {
+    "message": "Copy URLs of all tabs in this window"
+  },
+  "actReopenWindow": {
+    "message": "Reopen last closed window"
+  },
+  "actSortTabs": {
+    "message": "Sort tabs by domain"
+  },
+  "actDiscardInactive": {
+    "message": "Discard inactive tabs to free memory"
+  },
+  "hintCollapse": {
+    "message": "collapse"
+  },
+  "hintExpand": {
+    "message": "expand"
+  },
+  "hintUngroup": {
+    "message": "ungroup"
   }
 }

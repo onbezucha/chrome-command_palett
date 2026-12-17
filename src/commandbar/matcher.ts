@@ -4,6 +4,7 @@ import { stripDiacritics } from './prefix'
 
 export const GROUP_ORDER: ResultFilter[] = [
   'tab',
+  'group',
   'window',
   'bookmark',
   'closed',
@@ -14,6 +15,7 @@ export const GROUP_ORDER: ResultFilter[] = [
 /** Max results per group with the "All" filter / with a filter on. */
 const CAP_MIXED: Record<ResultFilter, number> = {
   tab: 8,
+  group: 4,
   window: 4,
   bookmark: 5,
   closed: 3,
@@ -69,14 +71,10 @@ export function rank(
   const query = text.trim()
 
   const caps = filter
-    ? {
-        tab: CAP_FILTERED,
-        window: CAP_FILTERED,
-        bookmark: CAP_FILTERED,
-        closed: CAP_FILTERED,
-        history: CAP_FILTERED,
-        action: CAP_FILTERED,
-      }
+    ? (Object.fromEntries(GROUP_ORDER.map((k) => [k, CAP_FILTERED])) as Record<
+        ResultFilter,
+        number
+      >)
     : CAP_MIXED
 
   let ordered: ResultItem[]
@@ -108,13 +106,6 @@ export function rank(
       .map((r) => r.item)
   }
 
-  const taken: Record<ResultFilter, number> = {
-    tab: 0,
-    window: 0,
-    bookmark: 0,
-    closed: 0,
-    history: 0,
-    action: 0,
-  }
+  const taken = Object.fromEntries(GROUP_ORDER.map((k) => [k, 0])) as Record<ResultFilter, number>
   return ordered.filter((it) => taken[it.kind as ResultFilter]++ < caps[it.kind as ResultFilter])
 }

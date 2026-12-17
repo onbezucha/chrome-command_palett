@@ -3,6 +3,7 @@ import { loadSettings, type Settings } from '../shared/settings'
 import { getSession, patchSession } from './session'
 import { getRates } from './rates'
 import { listTimers } from './timers'
+import { addToGroupActions, groupItems } from './groups'
 
 const DAY = 86_400_000
 const FRESH_MS = 5_000
@@ -18,7 +19,12 @@ function host(url?: string): string | undefined {
   }
 }
 
-async function loadTabs(): Promise<ResultItem[]> {
+/** Open tabs and tab groups (rows for both and the "add to group" commands). */
+async function loadTabs(): Promise<{
+  tabs: ResultItem[]
+  groups: ResultItem[]
+  groupActions: ResultItem[]
+}> {
   const ownOrigin = chrome.runtime.getURL('')
   const [tabs, groups, windows] = await Promise.all([
     chrome.tabs.query({}),
@@ -30,7 +36,7 @@ async function loadTabs(): Promise<ResultItem[]> {
   const windowNo = new Map(windows.map((w, i) => [w.id, i + 1]))
   const multi = windows.length > 1
 
-  return tabs
+  const items = tabs
     .filter((tab) => tab.id !== undefined && !tab.url?.startsWith(ownOrigin))
     .map((tab) => {
       const group =
@@ -58,7 +64,10 @@ async function loadTabs(): Promise<ResultItem[]> {
         pinned: tab.pinned,
       }
     })
+  return { tabs: items, groups: groupItems(groups, tabs), groupActions: addToGroupActions(groups) }
 }
+
+const NO_TABS = { tabs: [], groups: [], groupActions: [] }
 
 /** Other windows (window switcher); shown only when there is more than one normal window. */
 async function loadWindows(currentWindowId?: number): Promise<ResultItem[]> {
@@ -211,6 +220,55 @@ function buildActions(): ResultItem[] {
       keywords: ['move to new window', 'nové okno', 'oddělit'],
     },
     {
+      id: 'a:copy-all-urls',
+      kind: 'action',
+      title: msg('actCopyAllUrls'),
+      actionId: 'copy-all-urls',
+      keywords: ['copy all urls', 'copy links', 'kopírovat všechny odkazy', 'adresy'],
+    },
+    {
+      id: 'a:reopen-window',
+      kind: 'action',
+      title: msg('actReopenWindow'),
+      actionId: 'reopen-window',
+      keywords: ['reopen closed window', 'restore window', 'obnovit okno', 'zavřené okno'],
+    },
+    {
+      id: 'a:sort-tabs',
+      kind: 'action',
+      title: msg('actSortTabs'),
+      actionId: 'sort-tabs',
+      keywords: ['sort tabs by domain', 'seřadit panely', 'řadit podle domény'],
+    },
+    {
+      id: 'a:discard-inactive',
+      kind: 'action',
+      title: msg('actDiscardInactive'),
+      actionId: 'discard-inactive',
+      keywords: ['discard inactive tabs', 'free memory', 'sleep tabs', 'uspat panely', 'paměť'],
+    },
+    {
+      id: 'a:new-group',
+      kind: 'action',
+      title: msg('actNewGroup'),
+      actionId: 'new-group',
+      keywords: ['new tab group', 'group tab', 'nová skupina', 'seskupit'],
+    },
+    {
+      id: 'a:ungroup-tab',
+      kind: 'action',
+      title: msg('actUngroupTab'),
+      actionId: 'ungroup-tab',
+      keywords: ['remove from group', 'ungroup tab', 'odebrat ze skupiny'],
+    },
+    {
+      id: 'a:collapse-groups',
+      kind: 'action',
+      title: msg('actCollapseGroups'),
+      actionId: 'collapse-groups',
+      keywords: ['collapse all groups', 'sbalit skupiny'],
+    },
+    {
       id: 'a:open-settings',
       kind: 'action',
       title: msg('actOpenSettings'),
@@ -238,21 +296,23 @@ export async function buildIndex(): Promise<IndexData> {
   }
 
   const on = settings.sources
-  const [tabs, windows, closed, { rates, note }, timers] = await Promise.all([
-    on.tab ? loadTabs() : [],
-    on.tab ? loadWindows(session.invoker?.windowId) : [],
-    on.closed ? loadClosed() : [],
-    getRates(settings),
-    listTimers(),
-  ])
+  const [{ tabs, groups, groupActions }, windows, closed, { rates, note }, timers] =
+    await Promise.all([
+      on.tab ? loadTabs() : NO_TABS,
+      on.tab ? loadWindows(session.invoker?.windowId) : [],
+      on.closed ? loadClosed() : [],
+      getRates(settings),
+      listTimers(),
+    ])
   return {
     items: [
       ...tabs,
+      ...groups,
       ...windows,
       ...(on.bookmark ? cache.bookmarks : []),
       ...closed,
       ...(on.history ? cache.history : []),
-      ...(on.action ? buildActions() : []),
+      ...(on.action ? [...buildActions(), ...(on.tab ? groupActions : [])] : []),
     ],
     settings,
     rates,

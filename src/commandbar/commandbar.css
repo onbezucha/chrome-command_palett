@@ -210,6 +210,17 @@ kbd {
   width: 16px;
   height: 16px;
 }
+/* tab group colour dot; a collapsed group is shown as a ring */
+.gdot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gcolor, var(--gray-700));
+  border: 2px solid var(--gcolor, var(--gray-700));
+}
+.gdot.collapsed {
+  background: transparent;
+}
 .t {
   flex: 1;
   min-width: 0;

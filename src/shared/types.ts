@@ -3,14 +3,31 @@
 import type { Settings } from './settings'
 
 /** `calc` = instant results (calculations, conversions, tools); not part of search or filters. */
-export type ResultKind = 'tab' | 'window' | 'bookmark' | 'history' | 'closed' | 'action' | 'calc'
+export type ResultKind =
+  'tab' | 'group' | 'window' | 'bookmark' | 'history' | 'closed' | 'action' | 'calc'
 export type ResultFilter = Exclude<ResultKind, 'calc'>
 
 export type ActionId =
-  'new-tab' | 'copy-url' | 'close-others' | 'close-duplicates' | 'to-new-window' | 'open-settings'
+  | 'new-tab'
+  | 'copy-url'
+  | 'copy-all-urls'
+  | 'close-others'
+  | 'close-duplicates'
+  | 'to-new-window'
+  | 'open-settings'
+  | 'new-group'
+  | 'add-to-group'
+  | 'ungroup-tab'
+  | 'collapse-groups'
+  | 'reopen-window'
+  | 'sort-tabs'
+  | 'discard-inactive'
 
 /** Actions on one tab (Alt+W/P/D/M/N on the selected row). */
 export type TabAction = 'close' | 'pin' | 'duplicate' | 'mute' | 'new-window'
+
+/** Actions on a tab group row (Alt+C collapse/expand, Alt+U ungroup). */
+export type GroupAction = 'collapse' | 'ungroup'
 
 /** What Enter does on a `calc` row (without `run`, `copy` is copied). */
 export type RunSpec =
@@ -34,6 +51,11 @@ export interface ResultItem {
   /** session id for restoring a recently closed tab */
   sessionId?: string
   actionId?: ActionId
+  /** tab group (`group` rows and the `add-to-group` command) */
+  groupId?: number
+  /** tab group colour (`chrome.tabGroups.Color`) */
+  color?: string
+  collapsed?: boolean
   keywords?: string[]
   audible?: boolean
   muted?: boolean
