@@ -1,6 +1,6 @@
 /**
- * Rozdělí zkratku z `chrome.commands` na jednotlivé klávesy.
- * Na Macu Chrome vrací symboly bez oddělovače (`⌥K`, `⌘⇧K`), jinde `Alt+K`, `Ctrl+Shift+K`.
+ * Splits a `chrome.commands` shortcut into individual keys.
+ * On Mac Chrome returns symbols without a separator (`⌥K`, `⌘⇧K`), elsewhere `Alt+K`, `Ctrl+Shift+K`.
  */
 export function parseShortcut(shortcut: string): string[] {
   if (!shortcut) return []

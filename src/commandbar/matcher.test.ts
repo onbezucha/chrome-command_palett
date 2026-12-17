@@ -42,12 +42,12 @@ describe('rank', () => {
     action('new', 'Nový panel', ['new tab', 'otevřít']),
   ]
 
-  it('řadí skupiny: panely > záložky > historie > příkazy', () => {
+  it('orders groups: tabs > bookmarks > history > commands', () => {
     const r = rank(items, 'analy', null, NOW)
     expect(r.map((x) => x.kind)).toEqual(['tab', 'bookmark', 'history'])
   })
 
-  it('filtr omezí zdroj', () => {
+  it('a filter limits the source', () => {
     const r = rank(items, '', 'bookmark', NOW)
     expect(r.every((x) => x.kind === 'bookmark')).toBe(true)
   })
@@ -56,7 +56,7 @@ describe('rank', () => {
     expect(rank(items, 'novy panel', null, NOW).map((x) => x.kind)).toContain('action')
   })
 
-  it('prázdný dotaz: panely podle recency, pak ostatní', () => {
+  it('empty query: tabs by recency, then the rest', () => {
     const r = rank(
       [tab(1, 'Starý', 'https://a.cz', 5), tab(2, 'Nový', 'https://b.cz', 0)],
       '',
@@ -66,7 +66,7 @@ describe('rank', () => {
     expect(r.map((x) => x.title)).toEqual(['Nový', 'Starý'])
   })
 
-  it('recency boost zvýhodní čerstvou položku při stejné shodě', () => {
+  it('recency boost favours a fresh item on an equal match', () => {
     const r = rank(
       [hist(1, 'Report Q4', 'https://a.cz/1', 30), hist(2, 'Report Q4', 'https://a.cz/2', 0)],
       'report',
@@ -76,13 +76,13 @@ describe('rank', () => {
     expect(r[0]?.id).toBe('h:2')
   })
 
-  it('historie shodná s otevřeným panelem se nezobrazí podruhé', () => {
+  it('history matching an open tab is not shown twice', () => {
     const d = dedupe([tab(1, 'X', 'https://x.cz'), hist(1, 'X', 'https://x.cz')])
     expect(d).toHaveLength(1)
     expect(d[0]?.kind).toBe('tab')
   })
 
-  it('500 položek historie: výsledky do 50 ms', () => {
+  it('500 history items: results within 50 ms', () => {
     const big = Array.from({ length: 500 }, (_, i) =>
       hist(i, `Stránka číslo ${i} o analytice a datech`, `https://example.com/p/${i}`, i % 30),
     )
@@ -94,7 +94,7 @@ describe('rank', () => {
 })
 
 describe('recencyBoost', () => {
-  it('klesá s věkem a pro neznámý čas je 0', () => {
+  it('decreases with age and is 0 for an unknown time', () => {
     expect(recencyBoost(undefined, NOW)).toBe(0)
     expect(recencyBoost(NOW, NOW)).toBeGreaterThan(recencyBoost(NOW - 14 * DAY, NOW))
   })
@@ -102,7 +102,7 @@ describe('recencyBoost', () => {
 
 import { frequencyBoost, prefixBoost } from './matcher'
 
-describe('prefix a frecency', () => {
+describe('prefix and frecency', () => {
   const h = (id: number, title: string, visits: number): ResultItem => ({
     id: `h:${id}`,
     kind: 'history',
@@ -111,22 +111,22 @@ describe('prefix a frecency', () => {
     lastUsed: NOW - 3 * DAY,
     visits,
   })
-  it('titulek začínající dotazem je před shodou uprostřed', () => {
+  it('a title starting with the query ranks above a match in the middle', () => {
     const r = rank([h(1, 'Digital hub', 1), h(2, 'GitHub', 1)], 'git', null, NOW)
     expect(r[0]?.title).toBe('GitHub')
   })
-  it('prefixBoost: začátek > začátek slova > nic', () => {
+  it('prefixBoost: start > word start > none', () => {
     expect(prefixBoost('GitHub', 'git')).toBeGreaterThan(prefixBoost('My GitHub', 'git'))
     expect(prefixBoost('My GitHub', 'git')).toBeGreaterThan(prefixBoost('Digital', 'git'))
     expect(prefixBoost('Žluťoučký kůň', 'zlu')).toBeGreaterThan(0)
   })
-  it('častěji navštěvovaná stránka má při shodě přednost', () => {
+  it('a more visited page wins on a match', () => {
     const r = rank([h(1, 'Report Q4', 1), h(2, 'Report Q4', 500)], 'report', null, NOW)
     expect(r[0]?.id).toBe('h:2')
     expect(frequencyBoost(0)).toBe(0)
     expect(frequencyBoost(1_000_000)).toBeLessThanOrEqual(0.08)
   })
-  it('zavřený panel potlačí stejnou stránku v historii', () => {
+  it('a closed tab suppresses the same page in history', () => {
     const closed: ResultItem = {
       id: 'c:1',
       kind: 'closed',
@@ -139,7 +139,7 @@ describe('prefix a frecency', () => {
   })
 })
 
-describe('okna', () => {
+describe('windows', () => {
   const win = (id: number, title: string, keywords: string[] = []): ResultItem => ({
     id: `win:${id}`,
     kind: 'window',
@@ -147,7 +147,7 @@ describe('okna', () => {
     windowId: id,
     keywords,
   })
-  it('okna jsou hned za panely a filtr @okna je izoluje', () => {
+  it('windows come right after tabs and the @okna filter isolates them', () => {
     const items = [
       win(2, 'Okno 2 – Jira'),
       tab(1, 'Jira board', 'https://jira.example.com'),
@@ -156,7 +156,7 @@ describe('okna', () => {
     expect(rank(items, '', null, NOW).map((i) => i.kind)).toEqual(['tab', 'window', 'bookmark'])
     expect(rank(items, '', 'window', NOW).map((i) => i.kind)).toEqual(['window'])
   })
-  it('okno se najde podle domény otevřených panelů', () => {
+  it('a window is found by the domain of its open tabs', () => {
     const items = [win(2, 'Okno 2 – Úvod', ['github.com']), win(3, 'Okno 3 – Mail', ['gmail.com'])]
     expect(rank(items, 'github', null, NOW)[0]?.id).toBe('win:2')
   })

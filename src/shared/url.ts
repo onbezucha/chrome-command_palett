@@ -1,6 +1,6 @@
 /**
- * Porovnání URL pro hledání duplicit: bez koncového lomítka. `#hash` se zachovává,
- * protože u SPA (Gmail `#inbox` × `#sent`) určuje, o jakou stránku jde.
+ * URL comparison for finding duplicates: without the trailing slash. `#hash` is kept
+ * because in SPAs (Gmail `#inbox` vs `#sent`) it decides which page it is.
  */
 export function normalizeUrl(url: string): string {
   return url.replace(/\/(?=#|$)/, '')
@@ -16,7 +16,7 @@ const OPENABLE_SCHEMES = new Set([
   'about:',
 ])
 
-/** Schémata, která smí Command Bar otevřít (bez `javascript:`, `data:`, `blob:` apod.). */
+/** Schemes the Command Bar may open (no `javascript:`, `data:`, `blob:` etc.). */
 export function isOpenableUrl(s: string): boolean {
   try {
     return OPENABLE_SCHEMES.has(new URL(s).protocol)

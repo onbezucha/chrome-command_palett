@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { nextFilter, parseQuery } from './prefix'
 
 describe('parseQuery', () => {
-  it('bez prefixu vrací celý text', () => {
+  it('without a prefix returns the whole text', () => {
     expect(parseQuery('jira board')).toMatchObject({ filter: null, text: 'jira board' })
   })
-  it('česká i anglická aliasy', () => {
+  it('Czech and English aliases', () => {
     expect(parseQuery('@panely foo')).toMatchObject({ filter: 'tab', text: 'foo' })
     expect(parseQuery('@tabs foo')).toMatchObject({ filter: 'tab', text: 'foo' })
     expect(parseQuery('@okna foo')).toMatchObject({ filter: 'window', text: 'foo' })
@@ -16,22 +16,22 @@ describe('parseQuery', () => {
     expect(parseQuery('@příkazy foo')).toMatchObject({ filter: 'action', text: 'foo' })
     expect(parseQuery('@actions foo')).toMatchObject({ filter: 'action', text: 'foo' })
   })
-  it('ignoruje velikost písmen a diakritiku', () => {
+  it('ignores case and diacritics', () => {
     expect(parseQuery('@ZALOZKY x').filter).toBe('bookmark')
     expect(parseQuery('@Příkazy x').filter).toBe('action')
   })
-  it('samotný prefix = prázdný text', () => {
+  it('a prefix alone = empty text', () => {
     expect(parseQuery('@historie')).toMatchObject({ filter: 'history', text: '' })
     expect(parseQuery('@historie ')).toMatchObject({ filter: 'history', text: '' })
   })
-  it('neznámý nebo rozepsaný prefix zůstává textem', () => {
+  it('an unknown or partial prefix stays text', () => {
     expect(parseQuery('@pan')).toMatchObject({ filter: null, text: '@pan' })
     expect(parseQuery('mail@example.com')).toMatchObject({ filter: null, text: 'mail@example.com' })
   })
 })
 
 describe('nextFilter', () => {
-  it('cykluje a vrací se na Vše', () => {
+  it('cycles and returns to All', () => {
     let f = nextFilter(null)
     expect(f).toBe('tab')
     expect(nextFilter(f)).toBe('window')
@@ -45,22 +45,22 @@ describe('nextFilter', () => {
   })
 })
 
-describe('vyhledávače a zavřené', () => {
+describe('search engines and closed tabs', () => {
   it('@yt foo → YouTube + text', () => {
     const p = parseQuery('@yt kočky')
     expect(p.engine?.id).toBe('youtube')
     expect(p.filter).toBeNull()
     expect(p.text).toBe('kočky')
   })
-  it('@gh bez textu je vyhledávač s prázdným textem', () => {
+  it('@gh without text is an engine with empty text', () => {
     expect(parseQuery('@gh').engine?.id).toBe('github')
     expect(parseQuery('@gh').text).toBe('')
   })
-  it('@zavřené je filtr, ne vyhledávač', () => {
+  it('@zavřené is a filter, not an engine', () => {
     expect(parseQuery('@zavřené x').filter).toBe('closed')
     expect(parseQuery('@closed x').engine).toBeNull()
   })
-  it('filtry mají přednost před vyhledávači', () => {
+  it('filters take precedence over engines', () => {
     expect(parseQuery('@tabs x').filter).toBe('tab')
   })
 })

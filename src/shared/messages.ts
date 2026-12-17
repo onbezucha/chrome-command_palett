@@ -11,7 +11,7 @@ export type Request =
   | { type: 'refreshRates' }
   | { type: 'getFavicon'; url: string }
 
-/** Zpráva ze service workeru do stránky (přepnutí overlaye). */
+/** Message from the service worker to the page (toggles the overlay). */
 export interface ToggleOverlayMessage {
   type: 'toggleOverlay'
 }

@@ -10,8 +10,8 @@ export { needsClipboard } from './tools'
 export type { QuickCtx, QuickResult } from './types'
 
 /**
- * Okamžité výsledky pro napsaný dotaz: emoji, nástroje, DPH, datum/čas, převody a kalkulačka.
- * První modul, který něco vrátí, vyhrává (pořadí odpovídá jednoznačnosti zápisu).
+ * Instant results for the typed query: emoji, tools, VAT, date/time, conversions and calculator.
+ * The first module that returns something wins (the order follows how unambiguous the input is).
  */
 export function quickResults(raw: string, ctx: QuickCtx): QuickResult[] {
   const q = raw.trim()

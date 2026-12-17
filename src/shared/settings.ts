@@ -6,20 +6,20 @@ export interface Settings {
   sources: Record<SourceKind, boolean>
   historyDays: number
   historyMax: number
-  /** Otevření s označeným textem na stránce ho vloží do hledání. */
+  /** Opening with text selected on the page puts it into the search. */
   prefillSelection: boolean
-  /** Nabídnout URL ze schránky, když je Command Bar prázdný. */
+  /** Offer the clipboard URL when the Command Bar is empty. */
   clipboardUrl: boolean
-  /** Otevírání URL, která už je otevřená, přepne na existující panel. */
+  /** Opening a URL that is already open switches to the existing tab. */
   switchToExisting: boolean
-  /** Kalkulačka, převody, datum a čas, drobné nástroje. */
+  /** Calculator, conversions, date and time, small tools. */
   quick: boolean
   vatRate: number
   baseCurrency: string
-  /** Aktuální kurzy z ČNB (vyžaduje volitelné oprávnění pro cnb.cz). */
+  /** Live CNB exchange rates (needs the optional cnb.cz permission). */
   liveRates: boolean
   engines: Engine[]
-  /** Vyhledávač pro `Cmd/Ctrl+Enter` a řádek „hledat napsané“. */
+  /** Search engine for `Cmd/Ctrl+Enter` and the "search what you typed" row. */
   defaultEngine: string
 }
 
@@ -74,7 +74,7 @@ function cleanEngines(raw: unknown): Engine[] {
   return out.length ? out : DEFAULT_ENGINES
 }
 
-/** Libovolný uložený tvar → platné nastavení (chybějící a neplatné hodnoty = výchozí). */
+/** Any stored shape → valid settings (missing and invalid values = defaults). */
 export function normalizeSettings(raw: unknown): Settings {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
   const src = (r.sources && typeof r.sources === 'object' ? r.sources : {}) as Record<

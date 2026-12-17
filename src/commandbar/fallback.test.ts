@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { resolveFallback } from './fallback'
 
 describe('resolveFallback', () => {
-  it('rozpozná URL s protokolem', () => {
+  it('recognizes a URL with a scheme', () => {
     expect(resolveFallback('https://example.com/a?b=1')).toEqual({
       kind: 'url',
       url: 'https://example.com/a?b=1',
     })
   })
-  it('doplní https u domény', () => {
+  it('adds https to a domain', () => {
     expect(resolveFallback('etnetera.cz')).toEqual({
       kind: 'url',
       url: 'https://etnetera.cz',
@@ -22,7 +22,7 @@ describe('resolveFallback', () => {
       url: 'https://localhost:5173',
     })
   })
-  it('text s mezerou nebo bez TLD je hledání', () => {
+  it('text with a space or without a TLD is a search', () => {
     expect(resolveFallback('jak nastavit ga4')).toEqual({
       kind: 'search',
       text: 'jak nastavit ga4',
@@ -33,7 +33,7 @@ describe('resolveFallback', () => {
       text: 'foo. bar',
     })
   })
-  it('názvy souborů nejsou weby', () => {
+  it('file names are not websites', () => {
     expect(resolveFallback('README.md')).toEqual({
       kind: 'search',
       text: 'README.md',

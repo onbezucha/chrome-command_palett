@@ -1,14 +1,14 @@
 export interface Rates {
-  /** ISO datum z hlavičky souboru ČNB (RRRR-MM-DD) */
+  /** ISO date from the CNB file header (YYYY-MM-DD) */
   date: string
-  /** kolik CZK stojí 1 jednotka měny */
+  /** how many CZK one unit of the currency costs */
   rates: Record<string, number>
 }
 
 export const CNB_URL =
   'https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/denni_kurz.txt'
 
-/** Orientační kurzy (CZK za 1 jednotku), když nejsou k dispozici živé. */
+/** Approximate rates (CZK per 1 unit) when live ones are not available. */
 export const STATIC_RATES: Record<string, number> = {
   CZK: 1,
   EUR: 24.3,
@@ -26,7 +26,7 @@ export const STATIC_RATES: Record<string, number> = {
 }
 
 /**
- * Formát denního kurzovního lístku ČNB:
+ * Format of the CNB daily exchange rate list:
  *   26.11.2026 #228
  *   země|měna|množství|kód|kurz
  *   USA|dolar|1|USD|21,500

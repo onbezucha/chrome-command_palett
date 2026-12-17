@@ -167,7 +167,7 @@ const NAV = [
   { id: 'calculator', label: 'optNavCalc' },
 ]
 
-/** Zkratka přiřazená příkazu `open-command-bar`; prázdná, pokud není nastavená. */
+/** Shortcut assigned to the `open-command-bar` command; empty if not set. */
 async function currentShortcut(): Promise<string> {
   try {
     const cmds = await chrome.commands.getAll()
@@ -226,14 +226,14 @@ function App() {
       setS(loaded)
       setRows(toRows(loaded))
     })
-    // Zkratku může uživatel změnit na jiné záložce, proto ji znovu načteme při návratu.
+    // The user may change the shortcut in another tab, so reload it when coming back.
     const refresh = () => void currentShortcut().then(setShortcut)
     refresh()
     window.addEventListener('focus', refresh)
     return () => window.removeEventListener('focus', refresh)
   }, [])
 
-  // Zvýraznění sekce, která je právě vidět.
+  // Highlight the section that is currently visible.
   useEffect(() => {
     if (!s) return
     const obs = new IntersectionObserver(
@@ -252,7 +252,7 @@ function App() {
 
   if (!s) return null
 
-  /** Uloží nastavení s debounce; neplatné řádky vyhledávačů se do úložiště nedostanou. */
+  /** Saves settings with a debounce; invalid search engine rows never reach storage. */
   function commit(next: Settings, nextRows: EngineRow[] = rows) {
     const engines = nextRows.filter(rowValid).map((r) => ({
       id: r.id,
@@ -283,7 +283,7 @@ function App() {
         return
       }
       set('liveRates', true)
-      // uložení proběhne s debounce; kurzy se stáhnou hned
+      // saving is debounced; rates are downloaded right away
       setTimeout(() => void send({ type: 'refreshRates' }), 400)
     } else {
       set('liveRates', false)

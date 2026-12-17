@@ -15,7 +15,7 @@ export async function listTimers(): Promise<TimerInfo[]> {
   return (await read()).filter((t) => t.at > Date.now())
 }
 
-/** Časovač přežije usnutí service workeru, protože běží na `chrome.alarms`. */
+/** The timer survives the service worker going to sleep because it runs on `chrome.alarms`. */
 export async function startTimer(ms: number, label: string): Promise<void> {
   const id = crypto.randomUUID()
   const at = Date.now() + ms

@@ -5,22 +5,22 @@ export interface Part {
   hit: boolean
 }
 
-/** Znak bez diakritiky a velikosti písmen; vždy jeden znak, aby seděly indexy v původním textu. */
+/** Character without diacritics and case; always one character so indexes match the original text. */
 function fold(ch: string): string {
   const f = stripDiacritics(ch).toLowerCase()
   return f.length === 1 ? f : ch.toLowerCase().slice(0, 1) || ch
 }
 
 /**
- * Rozdělí text na části a označí výskyty slov z dotazu (bez ohledu na diakritiku a velikost písmen).
- * Sousední a překrývající se shody se spojí.
+ * Splits text into parts and marks occurrences of query words (ignoring diacritics and case).
+ * Adjacent and overlapping matches are merged.
  */
 export function splitMatches(text: string, query: string): Part[] {
   const tokens = query.split(/\s+/).filter(Boolean)
   if (!tokens.length || !text) return [{ text, hit: false }]
   const chars = [...text]
   const folded = chars.map(fold).join('')
-  // `[...text]` kvůli kódovým bodům mimo BMP; `folded` je pak stejně dlouhé pole znaků
+  // `[...text]` because of code points outside the BMP; `folded` is then an array of the same length
   const foldedChars = [...folded]
   const hit = new Array<boolean>(chars.length).fill(false)
   for (const tok of tokens) {
@@ -49,7 +49,7 @@ const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
   ['minute', 60_000],
 ]
 
-/** „před 3 hodinami“ / „3 hours ago“; do minuty vrací `justNow` (jinak by to bylo „tuto minutu“). */
+/** "před 3 hodinami" / "3 hours ago"; under a minute returns `justNow`. */
 export function relativeTime(ts: number, now: number, locale: string, justNow = ''): string {
   const diff = ts - now
   if (justNow && Math.abs(diff) < 60_000) return justNow

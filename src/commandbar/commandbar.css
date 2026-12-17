@@ -69,7 +69,7 @@ button {
   overflow: hidden;
 }
 
-/* režim popup okna: dialog vyplní celé okno */
+/* popup window mode: the dialog fills the whole window */
 .popup .scrim {
   position: static;
   inset: auto;

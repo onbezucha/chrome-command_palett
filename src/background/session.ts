@@ -1,6 +1,6 @@
 import type { ResultItem } from '../shared/types'
 
-/** Stav service workeru – vše v storage.session, žádné globální proměnné. */
+/** Service worker state: all in storage.session, no global variables. */
 export interface Invoker {
   tabId?: number
   windowId?: number
@@ -20,7 +20,7 @@ export interface Session {
   cache?: Cache
 }
 
-// Každá část má vlastní klíč: souběžné zápisy (otevření × obnovení cache) se tak nepřepisují.
+// Each part has its own key so concurrent writes (open vs cache refresh) do not overwrite each other.
 const INVOKE_KEY = 'trail-invoke'
 const CACHE_KEY = 'trail-cache'
 
@@ -56,7 +56,7 @@ export async function patchSession(patch: Partial<Session>): Promise<void> {
   }
 }
 
-// Id okna s fallback popupem; vlastní klíč, aby se nepřepisoval s ostatním stavem.
+// Id of the fallback popup window; own key so it is not overwritten with the rest of the state.
 const POPUP_KEY = 'cp-popup-window'
 
 export async function getPopupWindowId(): Promise<number | undefined> {

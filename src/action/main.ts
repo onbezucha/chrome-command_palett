@@ -5,7 +5,7 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 
-/** Zkratka přiřazená příkazu `open-command-bar` (uživatel ji může změnit v chrome://extensions/shortcuts). */
+/** Shortcut assigned to the `open-command-bar` command (the user can change it in chrome://extensions/shortcuts). */
 async function currentShortcut(): Promise<string> {
   try {
     const cmds = await chrome.commands.getAll()
@@ -35,7 +35,7 @@ const keyboardIcon = () =>
   ])
 const externalIcon = () => icon(['M7 17 17 7M8 7h9v9'], 'ext')
 
-/** Tlačítko vedoucí na chrome://extensions/shortcuts (otevře novou záložku, popup se zavře). */
+/** Button leading to chrome://extensions/shortcuts (opens a new tab, the popup closes). */
 function shortcutButton(className: string, label: string): HTMLButtonElement {
   const b = document.createElement('button')
   b.className = className
@@ -63,7 +63,7 @@ function renderCard(shortcut: string) {
   const card = $('card')
   const slot = $('open-slot')
   if (!shortcut) {
-    // Bez zkratky je nastavení jediná užitečná akce, proto je primární.
+    // Without a shortcut, settings are the only useful action, so it is the primary one.
     const s = document.createElement('div')
     s.className = 'unset'
     s.textContent = t('popupNoShortcut')

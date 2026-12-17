@@ -1,6 +1,6 @@
 interface Val {
   v: number
-  /** hodnota vznikla zápisem `N%` (už vydělená 100) */
+  /** value written as `N%` (already divided by 100) */
   pct?: boolean
 }
 
@@ -33,7 +33,7 @@ function tokenize(src: string): Tok[] | null {
     const id = /^[a-z]+/i.exec(src.slice(i))
     if (id) {
       const word = id[0].toLowerCase()
-      // `x` mezi čísly = násobení
+      // `x` between numbers = multiplication
       out.push(word === 'x' ? { t: 'op', v: '*' } : { t: 'id', v: word })
       i += id[0].length
       continue
@@ -49,8 +49,8 @@ function tokenize(src: string): Tok[] | null {
 }
 
 /**
- * Sjednotí desetinný oddělovač na tečku. Když jsou v zápisu obě, poslední je desetinný
- * (`1,000.50` i `1.000,50`); samotná čárka je desetinná (`1,5`).
+ * Normalizes the decimal separator to a dot. When both appear, the last one is decimal
+ * (`1,000.50` and `1.000,50`); a lone comma is decimal (`1,5`).
  */
 function decimalSeparators(s: string): string {
   const comma = s.lastIndexOf(',')
@@ -62,9 +62,9 @@ function decimalSeparators(s: string): string {
 }
 
 /**
- * Bezpečný vyhodnocovač výrazů (žádné `eval`): + − * / ^ % závorky, sqrt/abs/round/floor/ceil, pi, e.
- * Desetinná čárka i tečka, `×` `÷`. `100 + 10%` = 110 (procento se počítá z levé strany).
- * Bez `allowPlain` vrací null pro holé číslo, aby se nezobrazoval výsledek u každého čísla.
+ * Safe expression evaluator (no `eval`): + − * / ^ % parentheses, sqrt/abs/round/floor/ceil, pi, e.
+ * Decimal comma and dot, `×` `÷`. `100 + 10%` = 110 (the percentage is taken from the left side).
+ * Without `allowPlain` returns null for a bare number so not every number shows a result.
  */
 export function evaluate(input: string, opts: { allowPlain?: boolean } = {}): number | null {
   const src = decimalSeparators(
@@ -122,7 +122,7 @@ export function evaluate(input: string, opts: { allowPlain?: boolean } = {}): nu
     return val
   }
 
-  // `^` je silnější než unární mínus (`-2^2` = −4) a je pravě asociativní; exponent smí mít znaménko.
+  // `^` binds tighter than unary minus (`-2^2` = −4) and is right-associative; the exponent may have a sign.
   function power(): Val {
     const base = postfix()
     if (isOp('^')) {

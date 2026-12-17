@@ -26,7 +26,7 @@ async function loadTabs(): Promise<ResultItem[]> {
     chrome.windows.getAll({ windowTypes: ['normal'] }),
   ])
   const groupTitle = new Map(groups.map((g) => [g.id, g.title]))
-  // Číslo okna se ukazuje jen když jich je víc.
+  // The window number is shown only when there are several windows.
   const windowNo = new Map(windows.map((w, i) => [w.id, i + 1]))
   const multi = windows.length > 1
 
@@ -60,7 +60,7 @@ async function loadTabs(): Promise<ResultItem[]> {
     })
 }
 
-/** Ostatní okna (přepínač oken); ukazují se, jen když existuje víc než jedno běžné okno. */
+/** Other windows (window switcher); shown only when there is more than one normal window. */
 async function loadWindows(currentWindowId?: number): Promise<ResultItem[]> {
   const windows = await chrome.windows.getAll({ populate: true, windowTypes: ['normal'] })
   if (windows.length < 2) return []
@@ -85,7 +85,7 @@ async function loadWindows(currentWindowId?: number): Promise<ResultItem[]> {
   return out
 }
 
-/** Nedávno zavřené panely (a panely ze zavřených oken). Čtou se živě, mění se rychle. */
+/** Recently closed tabs (and tabs from closed windows). Read live, they change quickly. */
 async function loadClosed(): Promise<ResultItem[]> {
   const sessions = await chrome.sessions.getRecentlyClosed({ maxResults: 10 })
   const out: ResultItem[] = []
@@ -149,7 +149,7 @@ async function loadHistory(settings: Settings): Promise<ResultItem[]> {
     }))
 }
 
-/** Klíč cache: změna nastavení historie ji zneplatní. */
+/** Cache key: changing the history settings invalidates it. */
 const cacheKey = (s: Settings) => `${s.historyDays}:${s.historyMax}`
 
 async function refreshCache(settings: Settings) {
@@ -158,13 +158,13 @@ async function refreshCache(settings: Settings) {
   try {
     await patchSession({ cache })
   } catch (err) {
-    // např. překročená kvóta storage.session: index funguje i bez uložené cache
+    // e.g. storage.session quota exceeded: the index works without the stored cache too
     console.debug('[trail] cache se nepodařilo uložit', err)
   }
   return cache
 }
 
-/** Předehřátí cache při startu prohlížeče/workeru, aby první otevření nečekalo. */
+/** Warm up the cache when the browser/worker starts so the first open does not wait. */
 export async function warmCache(): Promise<void> {
   try {
     await refreshCache(await loadSettings())
@@ -222,18 +222,18 @@ function buildActions(): ResultItem[] {
 }
 
 /**
- * Panely se čtou živě. Záložky a historie jsou v cache (storage.session):
- * vrací se hned a aktualizují se na pozadí, aby start overlaye nečekal na dotazy.
+ * Tabs are read live. Bookmarks and history are cached (storage.session):
+ * returned immediately and refreshed in the background so the overlay does not wait for queries.
  */
 export async function buildIndex(): Promise<IndexData> {
   const [session, settings] = await Promise.all([getSession(), loadSettings()])
   let cache = session.cache
   const age = cache ? Date.now() - cache.at : Infinity
   if (!cache || cache.key !== cacheKey(settings)) {
-    // jediný případ, kdy se čeká: žádná použitelná cache
+    // the only case that waits: no usable cache
     cache = await refreshCache(settings)
   } else if (age > FRESH_MS) {
-    // i zastaralá cache se vrátí hned, obnovuje se na pozadí
+    // even a stale cache is returned immediately and refreshed in the background
     void refreshCache(settings)
   }
 

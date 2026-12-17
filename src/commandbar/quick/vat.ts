@@ -6,11 +6,11 @@ const money = (v: number, locale: string) =>
   new Intl.NumberFormat(locale, { maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(v)
 
 /**
- * DPH:
- *  `dph 1000` / `1000 dph`      → obě varianty (částka je bez DPH / částka je s DPH)
- *  `1000 s dph` / `+ dph`       → přičte DPH
- *  `1210 bez dph`               → odečte DPH
- *  sazba z nastavení, jde přebít: `1000 s dph 12`
+ * VAT (DPH):
+ *  `dph 1000` / `1000 dph`      → both variants (amount without VAT / amount with VAT)
+ *  `1000 s dph` / `+ dph`       → adds VAT
+ *  `1210 bez dph`               → subtracts VAT
+ *  rate from settings, can be overridden: `1000 s dph 12`
  */
 export function vat(raw: string, ctx: QuickCtx): QuickResult[] {
   const q = norm(raw)

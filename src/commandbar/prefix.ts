@@ -3,7 +3,7 @@ import { DEFAULT_ENGINES, type Engine } from './engines'
 
 export interface ParsedQuery {
   filter: ResultFilter | null
-  /** `@yt foo` → hledání rovnou na vybrané službě */
+  /** `@yt foo` → search directly on the chosen service */
   engine: Engine | null
   text: string
 }
@@ -39,7 +39,7 @@ export function stripDiacritics(s: string): string {
 
 /**
  * `@panely foo` → { filter: 'tab', text: 'foo' }, `@yt foo` → { engine: YouTube, text: 'foo' }.
- * Neznámý prefix zůstává běžným textem.
+ * An unknown prefix stays plain text.
  */
 export function parseQuery(raw: string, engines: Engine[] = DEFAULT_ENGINES): ParsedQuery {
   const m = /^\s*@(\S+)(?:\s+([\s\S]*))?$/.exec(raw)
@@ -52,7 +52,7 @@ export function parseQuery(raw: string, engines: Engine[] = DEFAULT_ENGINES): Pa
   return { filter: null, engine: null, text: raw }
 }
 
-/** Pořadí pro cyklení klávesou Tab. */
+/** Order for cycling with the Tab key. */
 export const FILTER_CYCLE: (ResultFilter | null)[] = [
   null,
   'tab',

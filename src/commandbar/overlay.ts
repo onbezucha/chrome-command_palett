@@ -1,9 +1,9 @@
 import type { ToggleOverlayMessage } from '../shared/messages'
 import { mountCommandBar, type Mounted } from './mount'
 
-// Vkládá se přes chrome.scripting.executeScript po zkratce (activeTab).
-// Modul se vyhodnotí jednou na stránku: první vložení overlay rovnou otevře,
-// další zkratky ho přepínají zprávou `toggleOverlay`.
+// Injected with chrome.scripting.executeScript after the shortcut (activeTab).
+// The module is evaluated once per page: the first injection opens the overlay,
+// further shortcuts toggle it with the `toggleOverlay` message.
 
 let mounted: Mounted | null = null
 let opening = false
@@ -21,7 +21,7 @@ function close() {
   mounted = null
 }
 
-/** Označený text na stránce (i v polích formuláře); zjišťuje se dřív, než overlay převezme fokus. */
+/** Selected text on the page (form fields too); read before the overlay takes focus. */
 function selectedText(): string {
   let text = ''
   try {
@@ -32,7 +32,7 @@ function selectedText(): string {
       text = window.getSelection()?.toString() ?? ''
     }
   } catch {
-    /* některé typy inputů nemají selectionStart */
+    /* some input types have no selectionStart */
   }
   return text.replace(/\s+/g, ' ').trim().slice(0, 200)
 }
@@ -43,7 +43,7 @@ async function open() {
   try {
     const selection = selectedText()
     mounted = await mountCommandBar(document.documentElement, 'overlay', close, selection)
-    // Esc funguje i když stránka ukradne fokus z inputu.
+    // Esc works even when the page steals focus from the input.
     window.addEventListener('keydown', onEscape, true)
   } catch (err) {
     console.debug('[trail] overlay se nepodařilo otevřít', err)

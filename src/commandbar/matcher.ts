@@ -11,7 +11,7 @@ export const GROUP_ORDER: ResultFilter[] = [
   'action',
 ]
 
-/** Max. počet výsledků na skupinu při filtru „Vše“ / při zapnutém filtru. */
+/** Max results per group with the "All" filter / with a filter on. */
 const CAP_MIXED: Record<ResultFilter, number> = {
   tab: 8,
   window: 4,
@@ -23,14 +23,14 @@ const CAP_MIXED: Record<ResultFilter, number> = {
 const CAP_FILTERED = 30
 
 const DAY = 86_400_000
-/** Čím čerstvější položka, tím větší bonus (odečítá se od Fuse skóre, 0 = nejlepší shoda). */
+/** The fresher the item, the bigger the bonus (subtracted from the Fuse score, 0 = best match). */
 export function recencyBoost(lastUsed: number | undefined, now: number): number {
   if (!lastUsed) return 0
   const ageDays = Math.max(0, (now - lastUsed) / DAY)
   return 0.1 * Math.exp(-ageDays / 7)
 }
 
-/** Často navštěvované stránky mají malý bonus (logaritmicky, strop 0.08). */
+/** Frequently visited pages get a small bonus (logarithmic, capped at 0.08). */
 export function frequencyBoost(visits: number | undefined): number {
   if (!visits || visits < 1) return 0
   return Math.min(0.08, 0.03 * Math.log10(1 + visits))
@@ -38,7 +38,7 @@ export function frequencyBoost(visits: number | undefined): number {
 
 const norm = (s: string) => stripDiacritics(s).toLowerCase()
 
-/** Titulek začínající dotazem (nebo slovo v něm) je pravděpodobnější cíl než shoda uprostřed. */
+/** A title starting with the query (or a word in it) is a likelier target than a match in the middle. */
 export function prefixBoost(title: string, query: string): number {
   const t = norm(title)
   const q = norm(query.trim())
@@ -48,7 +48,7 @@ export function prefixBoost(title: string, query: string): number {
   return 0
 }
 
-/** Historie, která už je panelem, záložkou nebo zavřeným panelem, se nezobrazuje podruhé. */
+/** History that is already a tab, bookmark or closed tab is not shown twice. */
 export function dedupe(items: ResultItem[]): ResultItem[] {
   const seen = new Set<string>()
   for (const it of items) if (it.url && it.kind !== 'history') seen.add(it.url)

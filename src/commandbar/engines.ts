@@ -1,9 +1,9 @@
 export interface Engine {
   id: string
   name: string
-  /** prefixy bez `@`, malými písmeny a bez diakritiky */
+  /** prefixes without `@`, lowercase and without diacritics */
   aliases: string[]
-  /** `%s` se nahradí zakódovaným dotazem */
+  /** `%s` is replaced with the encoded query */
   url: string
 }
 

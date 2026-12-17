@@ -14,8 +14,8 @@ async function readStored(): Promise<Stored | undefined> {
 }
 
 /**
- * Kurzy se stahují jen když je zapnuté „živé kurzy“ a uživatel povolil přístup k cnb.cz
- * (volitelné oprávnění). Jinak se používají orientační statické kurzy.
+ * Rates are downloaded only when "live rates" are on and the user allowed access to cnb.cz
+ * (optional permission). Otherwise approximate static rates are used.
  */
 export async function refreshRates(force = false): Promise<Stored | undefined> {
   const stored = await readStored()
@@ -29,7 +29,7 @@ export async function refreshRates(force = false): Promise<Stored | undefined> {
     await chrome.storage.local.set({ [KEY]: next })
     return next
   } catch {
-    return stored // bez oprávnění nebo bez sítě zůstanou poslední známé kurzy
+    return stored // without permission or network the last known rates stay
   }
 }
 
@@ -39,7 +39,7 @@ export async function getRates(
   const msg = (k: string, ...subs: string[]) => chrome.i18n.getMessage(k, subs) || k
   if (settings.liveRates) {
     const stored = await readStored()
-    // obnovení na pozadí; výsledek se použije při příštím otevření
+    // refresh in the background; the result is used on the next open
     void refreshRates()
     if (stored) {
       const [y, m, d] = stored.date.split('-')

@@ -2,18 +2,18 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULT_SETTINGS, normalizeSettings } from './settings'
 
 describe('normalizeSettings', () => {
-  it('neplatný vstup → výchozí nastavení', () => {
+  it('invalid input → default settings', () => {
     expect(normalizeSettings(null)).toEqual(DEFAULT_SETTINGS)
     expect(normalizeSettings('x')).toEqual(DEFAULT_SETTINGS)
     expect(normalizeSettings({})).toEqual(DEFAULT_SETTINGS)
   })
-  it('ořízne čísla do povoleného rozsahu', () => {
+  it('clamps numbers to the allowed range', () => {
     const s = normalizeSettings({ historyDays: 9999, historyMax: -5, vatRate: 250 })
     expect(s.historyDays).toBe(365)
     expect(s.historyMax).toBe(10)
     expect(s.vatRate).toBe(100)
   })
-  it('přijme jen booleany, jinak výchozí', () => {
+  it('accepts only booleans, otherwise default', () => {
     const s = normalizeSettings({
       prefillSelection: 'ano',
       quick: false,
@@ -24,7 +24,7 @@ describe('normalizeSettings', () => {
     expect(s.sources.history).toBe(false)
     expect(s.sources.tab).toBe(true)
   })
-  it('vyhledávače: čistí aliasy a zahazuje neplatné', () => {
+  it('search engines: cleans aliases and drops invalid ones', () => {
     const s = normalizeSettings({
       engines: [
         {
@@ -43,16 +43,16 @@ describe('normalizeSettings', () => {
     expect(s.engines[0]?.aliases).toEqual(['sz', 'seznam'])
     expect(s.defaultEngine).toBe('seznam')
   })
-  it('prázdný seznam vyhledávačů → výchozí; neznámý defaultEngine → google', () => {
+  it('empty engine list → defaults; unknown defaultEngine → google', () => {
     const s = normalizeSettings({ engines: [], defaultEngine: 'neexistuje' })
     expect(s.engines).toEqual(DEFAULT_SETTINGS.engines)
     expect(s.defaultEngine).toBe('google')
   })
-  it('měna musí mít 3 písmena', () => {
+  it('currency must have 3 letters', () => {
     expect(normalizeSettings({ baseCurrency: 'eur' }).baseCurrency).toBe('EUR')
     expect(normalizeSettings({ baseCurrency: 'euro' }).baseCurrency).toBe('CZK')
   })
-  it('je idempotentní', () => {
+  it('is idempotent', () => {
     const once = normalizeSettings({ historyDays: 14, quick: false })
     expect(normalizeSettings(once)).toEqual(once)
   })

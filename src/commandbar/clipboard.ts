@@ -1,14 +1,14 @@
 /**
- * Zkopíruje text do schránky. `navigator.clipboard` na některých stránkách selže
- * (chybí fokus dokumentu, Permissions-Policy), proto záloha přes `execCommand('copy')`.
- * Vrací, jestli se kopírování povedlo.
+ * Copies text to the clipboard. `navigator.clipboard` fails on some pages
+ * (document not focused, Permissions-Policy), so there is a fallback via `execCommand('copy')`.
+ * Returns whether copying succeeded.
  */
 export async function copyText(text: string, root?: Node): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text)
     return true
   } catch {
-    /* zkusit zálohu */
+    /* try the fallback */
   }
   const host = root instanceof ShadowRoot ? root : document.body
   const ta = document.createElement('textarea')

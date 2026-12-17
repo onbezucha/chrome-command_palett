@@ -22,14 +22,14 @@ export function b64decode(b64: string): string | null {
   }
 }
 
-/** Které příkazy potřebují schránku, když za nimi není žádný text. */
+/** Which commands need the clipboard when no text follows them. */
 export function needsClipboard(raw: string): boolean {
   return /^\s*(json|url\s*(encode|decode|enc|dec)?|urlencode|urldecode|b64|base64)(\s+(encode|decode|enc|dec))?\s*$/i.test(
     raw,
   )
 }
 
-// ---------- barvy ----------
+// ---------- colours ----------
 function hexToRgb(hex: string): [number, number, number] | null {
   let h = hex.replace('#', '')
   if (h.length === 3) h = [...h].map((c) => c + c).join('')
@@ -57,7 +57,7 @@ const toHex = (r: number, g: number, b: number) =>
 function colors(raw: string): QuickResult[] {
   const s = raw.trim()
   let rgb: [number, number, number] | null = null
-  // hex jen s `#`, jinak by se slova jako `facade` nebo `decade` braly jako barva
+  // hex only with `#`, otherwise words like `facade` or `decade` would be taken as colours
   if (/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)) {
     rgb = hexToRgb(s)
   } else {
@@ -85,7 +85,7 @@ function colors(raw: string): QuickResult[] {
   ]
 }
 
-// ---------- časovač ----------
+// ---------- timer ----------
 const DUR =
   /(\d+(?:[.,]\d+)?)\s*(hodin\w*|hod\w*|hours?|hrs?|h|minut\w*|min\w*|m|sekund\w*|sek\w*|seconds?|sec\w*|s)(?![a-z])/g
 
@@ -105,7 +105,7 @@ export function parseDuration(s: string): number | null {
     ms += n * (u === 'h' ? 3_600_000 : u === 's' ? 1000 : 60_000)
     matched += m[0].length
   }
-  // zbytek bez jednotky (`1h 30`) = minuty
+  // a remainder without a unit (`1h 30`) = minutes
   const rest = q.replace(DUR, '').trim()
   if (matched && /^\d+$/.test(rest)) ms += Number(rest) * 60_000
   else if (!matched || rest) return null
@@ -132,7 +132,7 @@ function timer(raw: string, ctx: QuickCtx): QuickResult[] {
     }))
   }
   const ms = parseDuration(arg)
-  // chrome.alarms má minimum 30 s
+  // chrome.alarms has a 30 s minimum
   if (ms === null || ms < 30_000) return [{ title: t('timerInvalid'), subtitle: t('timerExample') }]
   const label = arg
   const at = new Date(ctx.now.getTime() + ms)
@@ -152,7 +152,7 @@ function timer(raw: string, ctx: QuickCtx): QuickResult[] {
   ]
 }
 
-// ---------- kódování, UUID, JSON ----------
+// ---------- encoding, UUID, JSON ----------
 export function tools(raw: string, ctx: QuickCtx): QuickResult[] {
   const q = raw.trim()
   const n = norm(q)
@@ -178,7 +178,7 @@ export function tools(raw: string, ctx: QuickCtx): QuickResult[] {
   const tm = timer(q, ctx)
   if (tm.length || /^(timer|casovac|stopky|odpocet)\b/.test(n)) return tm
 
-  // url / base64 encode a decode
+  // url / base64 encode and decode
   const enc = /^(url|urlencode|urldecode|b64|base64)\s*(encode|decode|enc|dec)?\s*([\s\S]*)$/i.exec(
     q,
   )
@@ -227,7 +227,7 @@ export function tools(raw: string, ctx: QuickCtx): QuickResult[] {
     return results
   }
 
-  // JSON: za příkazem text, nebo obsah schránky
+  // JSON: text after the command, or the clipboard content
   const js = /^json\s*([\s\S]*)$/i.exec(q)
   if (js) {
     const text = js[1]!.trim() || (ctx.clipboard ?? '').trim()

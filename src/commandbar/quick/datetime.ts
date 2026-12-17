@@ -63,7 +63,7 @@ function addUnits(d: Date, n: number, unit: Unit): Date {
   return r
 }
 
-/** `dnes`, `zítra`, `24.12.`, `24.12.2026`, `2026-12-24` → půlnoc daného dne. */
+/** `dnes`, `zítra`, `24.12.`, `24.12.2026`, `2026-12-24` → midnight of that day. */
 export function parseDate(s: string, now: Date): Date | null {
   const q = norm(s)
   const today = startOfDay(now)
@@ -75,7 +75,7 @@ export function parseDate(s: string, now: Date): Date | null {
     const y = m[3] ? Number(m[3]) : today.getFullYear()
     const d = new Date(y, Number(m[2]) - 1, Number(m[1]))
     if (d.getMonth() !== Number(m[2]) - 1) return null
-    // `do 24.12.` bez roku, který už letos byl → příští rok
+    // `do 24.12.` without a year that already passed this year → next year
     if (!m[3] && d < today) d.setFullYear(y + 1)
     return d
   }
@@ -122,7 +122,7 @@ function relative(days: number, ctx: QuickCtx): string {
 }
 
 /**
- * Datum a čas:
+ * Date and time:
  *  `dnes`, `čas`, `dnes + 30 dní`, `za 2 týdny`, `před 3 měsíci`, `24.12.2026`,
  *  `dní do 24.12.`, `dní od 1.1.2026`, `14:30 + 2h`
  */
@@ -142,7 +142,7 @@ export function dateTime(raw: string, ctx: QuickCtx): QuickResult[] {
     return [out(clock(now, locale, true), longDate(now, locale), clock(now, locale))]
   }
 
-  // za 3 dny / před 2 týdny / 3 days ago
+  // in 3 days / 2 weeks ago (cs and en)
   let m = new RegExp(`^(za|pred)\\s+(\\d+(?:[.,]\\d+)?)\\s*(${UNIT_RE})$`).exec(q)
   const ago = new RegExp(`^(\\d+(?:[.,]\\d+)?)\\s*(${UNIT_RE})\\s+ago$`).exec(q)
   if (m || ago) {
@@ -153,7 +153,7 @@ export function dateTime(raw: string, ctx: QuickCtx): QuickResult[] {
     return [dateResult(d, unit, ctx)]
   }
 
-  // <datum nebo čas> ± N <jednotka>
+  // <date or time> ± N <unit>
   m = new RegExp(`^(.+?)\\s*([+-])\\s*(\\d+(?:[.,]\\d+)?)\\s*(${UNIT_RE})$`).exec(q)
   if (m) {
     const n = Number(m[3]!.replace(',', '.'))
@@ -171,7 +171,7 @@ export function dateTime(raw: string, ctx: QuickCtx): QuickResult[] {
     return []
   }
 
-  // dní do / od <datum>
+  // days until / since <date>
   m = /^(?:kolik )?(?:dni |dnu |days )?(do|od|until|since)\s+(.+)$/.exec(q)
   if (m) {
     const target = parseDate(m[2]!, now)
@@ -182,7 +182,7 @@ export function dateTime(raw: string, ctx: QuickCtx): QuickResult[] {
     return [out(`${n} ${t('dtDays')}`, `${label} · ${relative(days, ctx)}`, String(n))]
   }
 
-  // samotné datum (jen jednoznačný zápis, ne holé číslo)
+  // a date on its own (only an unambiguous form, not a bare number)
   if (/[.-]/.test(q)) {
     const d = parseDate(q, now)
     if (d)

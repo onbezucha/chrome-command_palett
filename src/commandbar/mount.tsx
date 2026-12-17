@@ -8,7 +8,7 @@ export interface Mounted {
   unmount: () => void
 }
 
-/** Vytvoří Shadow DOM hostitele s Command Barem (sdílí overlay i popup). */
+/** Creates the Shadow DOM host with the Command Bar (shared by the overlay and the popup). */
 export async function mountCommandBar(
   parent: HTMLElement,
   mode: 'overlay' | 'popup',
@@ -21,9 +21,9 @@ export async function mountCommandBar(
   if (mode === 'overlay') {
     host.style.cssText = 'display: block; position: fixed; inset: 0; z-index: 2147483647;'
   }
-  // closed: skripty hostitelské stránky nesmí číst obsah dialogu (taby, historie, dotaz)
+  // closed: host page scripts must not read the dialog content (tabs, history, query)
   const shadow = host.attachShadow({ mode: 'closed' })
-  // psaní v dialogu nemá bublat do stránky (capture listenery stránky to ale nezastaví)
+  // typing in the dialog must not bubble to the page (page capture listeners still see it)
   for (const type of ['keydown', 'keyup', 'keypress'] as const) {
     host.addEventListener(type, (e) => e.stopPropagation())
   }

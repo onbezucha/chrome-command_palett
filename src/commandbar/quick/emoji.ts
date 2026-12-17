@@ -1,9 +1,9 @@
 import { norm, type QuickCtx, type QuickResult } from './types'
 
 /**
- * Vyhledávač emoji: `:smile`, `:úsměv`, `emoji srdce`. Vlastní kompaktní sada běžných emoji
- * (bez závislosti); formát řádku je `emoji|česky,klíčová slova|english,keywords`.
- * První slovo v každém seznamu je zobrazený název.
+ * Emoji search: `:smile`, `:úsměv`, `emoji srdce`. Own compact set of common emoji
+ * (no dependency); line format is `emoji|czech,keywords|english,keywords`.
+ * The first word in each list is the displayed name.
  */
 const RAW = `
 😀|úsměv,usmívat se,radost|grin,smile,happy
@@ -409,19 +409,19 @@ function entries(): Entry[] {
   return list
 }
 
-/** Dotaz po prefixu `:` nebo `emoji `; `null`, pokud o emoji nejde. */
+/** Query after the `:` or `emoji ` prefix; `null` if it is not about emoji. */
 export function emojiQuery(raw: string): string | null {
   const m = /^(?::\s*|emoji(?:\s+|$))(.*)$/i.exec(raw.trim())
   return m ? (m[1] ?? '') : null
 }
 
-/** Skóre shody (nižší je lepší), nebo `null`, když nic nesedí. */
+/** Match score (lower is better), or `null` when nothing matches. */
 function score(words: string[], tokens: string[]): number | null {
   let total = 0
   for (const t of tokens) {
     let best: number | null = null
     words.forEach((w, i) => {
-      // klíčové slovo může mít víc slov („usmívat se“); prefix kteréhokoli slova stačí
+      // a keyword may have several words ("usmívat se"); a prefix of any word is enough
       const parts = w.split(' ')
       let s: number | null = null
       if (w === t) s = 0

@@ -3,24 +3,24 @@ import type { RunSpec, TimerInfo } from '../../shared/types'
 export interface QuickResult {
   title: string
   subtitle?: string
-  /** co se zkopíruje po Enteru (bez `run`) */
+  /** what is copied on Enter (without `run`) */
   copy?: string
   run?: RunSpec
 }
 
-/** Vstupy všech „quick“ modulů; čisté funkce, takže jdou testovat bez Chromu. */
+/** Inputs of all "quick" modules; pure functions, so they can be tested without Chrome. */
 export interface QuickCtx {
   now: Date
-  /** např. `cs-CZ`, `en-US` */
+  /** e.g. `cs-CZ`, `en-US` */
   locale: string
-  /** překlad zprávy (`chrome.i18n.getMessage`) */
+  /** message translation (`chrome.i18n.getMessage`) */
   t: (key: string, ...subs: string[]) => string
   vatRate: number
   baseCurrency: string
-  /** CZK za 1 jednotku měny */
+  /** CZK per 1 unit of currency */
   rates: Record<string, number>
   rateNote: string
-  /** obsah schránky, pokud byl přečten */
+  /** clipboard content, if it was read */
   clipboard?: string | null
   timers: TimerInfo[]
 }
@@ -28,7 +28,7 @@ export interface QuickCtx {
 export const norm = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim().replace(/\s+/g, ' ')
 
-/** Číslo pro zobrazení (max. 8 platných míst) nebo pro schránku (bez oddělovačů tisíců). */
+/** Number for display (max 8 significant digits) or for the clipboard (no thousands separators). */
 export function fmt(v: number, locale: string, grouping = true): string {
   if (!Number.isFinite(v)) return String(v)
   return new Intl.NumberFormat(locale, {

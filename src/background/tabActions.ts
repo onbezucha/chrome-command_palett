@@ -9,8 +9,8 @@ interface TabLike {
 }
 
 /**
- * ID panelů, které jsou duplicitou jiného panelu (stejná URL bez #hash).
- * Ponechá se aktivní nebo připnutý panel, jinak ten první v pořadí.
+ * IDs of tabs that duplicate another tab (same URL without #hash).
+ * The active or pinned tab is kept, otherwise the first one in order.
  */
 export function findDuplicateTabIds(tabs: TabLike[]): number[] {
   const groups = new Map<string, TabLike[]>()
@@ -28,7 +28,7 @@ export function findDuplicateTabIds(tabs: TabLike[]): number[] {
   return out
 }
 
-/** ID panelů okna, které se zavřou při „Zavřít ostatní“ (vše kromě `keepId` a připnutých). */
+/** IDs of the window's tabs closed by "Close others" (all except `keepId` and pinned tabs). */
 export function otherTabIds(tabs: TabLike[], keepId: number): number[] {
   return tabs
     .filter((t) => t.id !== undefined && t.id !== keepId && !t.pinned)

@@ -16,7 +16,7 @@ interface Props {
   mode: 'overlay' | 'popup'
   onClose: () => void
   onReady?: () => void
-  /** označený text ze stránky; vloží se do hledání (podle nastavení) */
+  /** selected text from the page; put into the search (per settings) */
   initialQuery?: string
 }
 
@@ -44,7 +44,7 @@ const GROUP_LABEL: Record<ResultKind, string> = {
   calc: 'groupCalc',
 }
 
-/** Alt + fyzická klávesa (e.code, protože Option na Macu mění znak) → akce nad panelem. */
+/** Alt + physical key (e.code, because Option on Mac changes the character) → tab action. */
 const TAB_KEYS: Record<string, TabAction> = {
   KeyW: 'close',
   KeyP: 'pin',
@@ -151,7 +151,7 @@ function Fav({ item }: { item: ResultItem }) {
   return <span class="fav">{(item.title[0] ?? '?').toUpperCase()}</span>
 }
 
-/** Stav panelu: hraje zvuk, ztlumený, spí, připnutý. */
+/** Tab state: playing audio, muted, discarded, pinned. */
 function Flags({ item }: { item: ResultItem }) {
   if (item.kind !== 'tab') return null
   return (
@@ -187,7 +187,7 @@ function Flags({ item }: { item: ResultItem }) {
 export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Props) {
   const [idx, setIdx] = useState(index)
   const [query, setQuery] = useState(index.settings.prefillSelection ? (initialQuery ?? '') : '')
-  // obsah schránky: undefined = ještě nečteno, null = nedostupný
+  // clipboard content: undefined = not read yet, null = unavailable
   const [clip, setClip] = useState<string | null | undefined>(undefined)
   const [chip, setChip] = useState<ResultFilter | null>(null)
   const [sel, setSel] = useState(0)
@@ -203,7 +203,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   const defaultEngine =
     settings.engines.find((e) => e.id === settings.defaultEngine) ?? settings.engines[0]
 
-  // Schránku čteme jen na vyžádání: při otevření (URL ze schránky) a u příkazů, které ji potřebují.
+  // The clipboard is read only on demand: on open (clipboard URL) and for commands that need it.
   const wantClip =
     (settings.clipboardUrl && !query.trim()) || (settings.quick && needsClipboard(query))
   useEffect(() => {
@@ -237,7 +237,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     }))
   }, [query, settings, idx.rates, idx.rateNote, idx.timers, clip])
 
-  // URL ze schránky (jen u prázdného dotazu a jen http/https)
+  // clipboard URL (only for an empty query and only http/https)
   const clipUrl = useMemo<ResultItem[]>(() => {
     const c = clip?.trim()
     if (!settings.clipboardUrl || query.trim() || !c || !isHttpUrl(c)) return []
@@ -252,7 +252,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     ]
   }, [clip, query, settings.clipboardUrl])
 
-  // V režimu vyhledávače (@yt …) se výsledky neukazují, jen řádek „hledat na …“.
+  // In search engine mode (@yt …) no results are shown, only the "search on …" row.
   const results = useMemo(
     () => [
       ...clipUrl,
@@ -261,7 +261,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     ],
     [idx, parsed.text, filter, engine, quick, clipUrl],
   )
-  // Řádek „hledat/otevřít napsané“ je vždy poslední, jakmile je co hledat.
+  // The "search/open what you typed" row is always last once there is something to search.
   const typed = useMemo<Typed | null>(() => {
     const text = parsed.text.trim()
     if (!text) return null
@@ -280,9 +280,9 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
         }
   }, [parsed.text, engine, defaultEngine])
   const total = results.length + (typed ? 1 : 0)
-  // Řádek „hledat/otevřít napsané“ je hned za okamžitými výsledky (kalkulačka, emoji…), před panely a ostatním.
+  // The "search/open what you typed" row comes right after instant results (calculator, emoji…), before tabs and the rest.
   const typedAt = typed ? results.filter((r) => r.kind === 'calc').length : -1
-  /** Výsledek na řádku `gi` (index mezi všemi řádky); `undefined` je řádek „napsané“. */
+  /** Result on row `gi` (index among all rows); `undefined` is the "typed" row. */
   const itemAt = (gi: number): ResultItem | undefined =>
     typed && gi === typedAt ? undefined : results[typed && gi > typedAt ? gi - 1 : gi]
   const selected = itemAt(sel)
@@ -290,13 +290,13 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   useEffect(() => {
     const input = inputRef.current
     input?.focus()
-    // předvyplněný text: kurzor na začátek, ať jde napsat prefix (@yt …) před něj
+    // prefilled text: cursor at the start so a prefix (@yt …) can be typed before it
     if (input && input.value) input.setSelectionRange(0, 0)
-    // dvě animační smyčky = první skutečné vykreslení
+    // two animation frames = first real paint
     requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
 
-    // Stránka může fokus držet nebo si ho po vložení overlaye vzít zpět:
-    // několik pokusů o zaostření, dokud pole fokus skutečně nemá.
+    // The page may hold focus or take it back after the overlay is injected:
+    // several focus attempts until the field really has focus.
     let tries = 0
     const timer = window.setInterval(() => {
       const el = inputRef.current
@@ -313,17 +313,17 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
 
   useEffect(() => setSel(0), [parsed.text, filter, engine])
   useEffect(() => setNotice(null), [query])
-  // po akci nad panelem (zavření) může výběr ukazovat za konec seznamu
+  // after a tab action (close) the selection may point past the end of the list
   useEffect(() => setSel((s) => Math.min(s, Math.max(0, total - 1))), [total])
 
   useEffect(() => {
     listRef.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [sel, results])
 
-  /** Kořen, do kterého se vkládá pomocné pole pro kopírování (Shadow DOM overlaye). */
+  /** Root where the helper field for copying is inserted (the overlay's Shadow DOM). */
   const rootNode = () => inputRef.current?.getRootNode()
 
-  /** Zkopíruje text a ukáže výsledek; při selhání zůstane panel otevřený, ať je to vidět. */
+  /** Copies text and shows the result; on failure the panel stays open so it is visible. */
   async function copyWithNotice(text: string): Promise<boolean> {
     const ok = await copyText(text, rootNode())
     setNotice({ text: t(ok ? 'copied' : 'copyFailed'), ok })
@@ -340,12 +340,12 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
         return
       }
       if (item?.kind === 'action' && item.actionId === 'copy-url') {
-        // schránka potřebuje fokus stránky, proto se overlay zavře až po zápisu
+        // the clipboard needs page focus, so the overlay closes only after writing
         keepOpen = !(await copyWithNotice(idx.activeUrl ?? ''))
         return
       }
-      // Overlay se zavře hned: stránka může po přepnutí panelu zamrznout a odpověď by nedorazila.
-      // Popup se zavírá až po odeslání, jinak by se zpráva mohla zrušit.
+      // The overlay closes immediately: the page may freeze after switching tabs and the reply would not arrive.
+      // The popup closes only after sending, otherwise the message could be cancelled.
       if (mode === 'overlay') onClose()
       if (item?.kind === 'action') {
         if (item.actionId) await send({ type: 'runAction', id: item.actionId })
@@ -359,7 +359,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     }
   }
 
-  /** Řádek `calc`: spustí akci (časovač, pipeta, otevřít URL), jinak zkopíruje výsledek. */
+  /** `calc` row: runs the action (timer, eyedropper, open URL), otherwise copies the result. */
   async function runCalc(item: ResultItem): Promise<boolean | void> {
     const run = item.run
     if (!run) {
@@ -387,12 +387,12 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
         const { sRGBHex } = await new Picker().open()
         await copyWithNotice(sRGBHex)
       } catch {
-        /* zrušeno uživatelem */
+        /* cancelled by the user */
       }
     }
   }
 
-  /** Otevře přesně to, co je napsané: URL, hledání na webu nebo na vybrané službě. */
+  /** Opens exactly what was typed: a URL, a web search or a search on the chosen service. */
   async function openTyped(background = false) {
     if (!typed) return
     await send({
@@ -402,13 +402,13 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
     })
   }
 
-  /** Alt+Enter: otevře na pozadí a nechá Command Bar otevřený (víc věcí po sobě). */
+  /** Alt+Enter: opens in the background and keeps the Command Bar open (several things in a row). */
   async function openBackground(i: number) {
     const item = itemAt(i)
     const id = item ? item.id : 'typed'
     if (item) {
       if (!item.url || item.kind === 'tab' || item.kind === 'action' || item.kind === 'calc') {
-        void activate(i) // panel a příkaz se chovají jako obyčejný Enter
+        void activate(i) // a tab and a command behave like a plain Enter
         return
       }
       await send({ type: 'openItem', item, background: true })
@@ -425,7 +425,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
       onClose()
       return
     }
-    // seznam se po akci načte znovu (zavřený panel zmizí, připnutý dostane ikonu)
+    // the list reloads after the action (a closed tab disappears, a pinned one gets an icon)
     setIdx(await send({ type: 'getIndex' }))
   }
 
@@ -435,7 +435,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
   }
 
   function onKeyDown(e: JSX.TargetedKeyboardEvent<HTMLDivElement>) {
-    // Klávesy nesmí protéct do stránky (Gmail, GitHub… mají vlastní zkratky).
+    // Keys must not leak into the page (Gmail, GitHub… have their own shortcuts).
     e.stopPropagation()
 
     if (e.altKey && !e.metaKey && !e.ctrlKey && TAB_KEYS[e.code]) {
@@ -462,7 +462,7 @@ export function CommandBar({ index, mode, onClose, onReady, initialQuery }: Prop
       case 'Enter':
         e.preventDefault()
         if ((e.metaKey || e.ctrlKey) && typed) {
-          // Cmd/Ctrl+Enter: rovnou hledat/otevřít napsané, bez ohledu na výsledky
+          // Cmd/Ctrl+Enter: search/open what was typed directly, regardless of results
           if (mode === 'overlay') onClose()
           void openTyped().finally(onClose)
         } else if (e.altKey && total) {

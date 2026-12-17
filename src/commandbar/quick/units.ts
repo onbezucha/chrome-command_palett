@@ -2,12 +2,12 @@ import { evaluate } from './expr'
 import { fmt, norm, type QuickCtx, type QuickResult } from './types'
 
 interface Unit {
-  /** kanonické id a zobrazená zkratka */
+  /** canonical id and displayed abbreviation */
   id: string
   cat: string
-  /** násobek základní jednotky kategorie (teplota a měny se řeší zvlášť) */
+  /** multiple of the category base unit (temperature and currencies are handled separately) */
   factor: number
-  /** aliasy bez diakritiky, malými písmeny (včetně českých pádů) */
+  /** aliases without diacritics, lowercase (including Czech cases) */
   aliases: string[]
 }
 
@@ -19,7 +19,7 @@ const U = (id: string, cat: string, factor: number, aliases: string[]): Unit => 
 })
 
 const UNITS: Unit[] = [
-  // délka (m)
+  // length (m)
   U('mm', 'length', 0.001, ['milimetr', 'milimetru', 'milimetry', 'milimetrech', 'millimeter']),
   U('cm', 'length', 0.01, ['centimetr', 'centimetru', 'centimetry', 'centimetrech', 'centimeter']),
   U('m', 'length', 1, ['metr', 'metru', 'metry', 'metrech', 'meter', 'meters', 'metre']),
@@ -29,14 +29,14 @@ const UNITS: Unit[] = [
   U('yd', 'length', 0.9144, ['yard', 'yards', 'yardy', 'yardu']),
   U('mi', 'length', 1609.344, ['mile', 'miles', 'mila', 'mil', 'milich', 'mili']),
   U('nmi', 'length', 1852, ['namorni mile', 'nautical mile']),
-  // hmotnost (g)
+  // mass (g)
   U('mg', 'mass', 0.001, ['miligram', 'miligramu', 'miligramy']),
   U('g', 'mass', 1, ['gram', 'gramu', 'gramy', 'gramech', 'grams']),
   U('kg', 'mass', 1000, ['kilo', 'kila', 'kilogram', 'kilogramu', 'kilogramy', 'kilogramech']),
   U('t', 'mass', 1e6, ['tuna', 'tuny', 'tun', 'tunach', 'tonne', 'tonnes']),
   U('oz', 'mass', 28.349523125, ['unce', 'unci', 'ounce', 'ounces']),
   U('lb', 'mass', 453.59237, ['lbs', 'libra', 'libry', 'liber', 'pound', 'pounds']),
-  // objem (l)
+  // volume (l)
   U('ml', 'volume', 0.001, ['mililitr', 'mililitru', 'mililitry']),
   U('l', 'volume', 1, ['litr', 'litru', 'litry', 'litrech', 'liter', 'liters', 'litre']),
   U('hl', 'volume', 100, ['hektolitr', 'hektolitru']),
@@ -44,19 +44,19 @@ const UNITS: Unit[] = [
   U('cup', 'volume', 0.2365882365, ['cups', 'salek', 'salku']),
   U('tbsp', 'volume', 0.0147867648, ['lzice', 'lzic', 'tablespoon']),
   U('tsp', 'volume', 0.00492892159, ['lzicka', 'lzicky', 'lzicek', 'teaspoon']),
-  // plocha (m²)
+  // area (m²)
   U('cm²', 'area', 1e-4, ['cm2']),
   U('m²', 'area', 1, ['m2', 'metr ctverecni', 'metru ctverecnich']),
   U('km²', 'area', 1e6, ['km2']),
   U('ha', 'area', 1e4, ['hektar', 'hektaru', 'hektary', 'hektarech']),
   U('ac', 'area', 4046.8564224, ['acre', 'acres', 'akr', 'akru', 'akry']),
   U('ft²', 'area', 0.09290304, ['ft2', 'sqft']),
-  // rychlost (m/s)
+  // speed (m/s)
   U('m/s', 'speed', 1, ['mps']),
   U('km/h', 'speed', 1 / 3.6, ['kmh', 'kph', 'kmph']),
   U('mph', 'speed', 0.44704, []),
   U('kn', 'speed', 0.5144444444, ['knot', 'knots', 'uzel', 'uzly', 'uzlu']),
-  // čas (s)
+  // time (s)
   U('s', 'time', 1, ['sec', 'second', 'seconds', 'sekunda', 'sekundy', 'sekund', 'sekundach']),
   U('min', 'time', 60, ['minuta', 'minuty', 'minut', 'minutach', 'minute', 'minutes']),
   U('h', 'time', 3600, ['hr', 'hod', 'hodina', 'hodiny', 'hodin', 'hodinach', 'hour', 'hours']),
@@ -81,7 +81,7 @@ const TEMPS = {
   K: ['k', 'kelvin', 'kelvinu', 'kelviny'],
 } as const
 
-/** Aliasy měn → ISO kód (měny se přepočítávají přes CZK). */
+/** Currency aliases → ISO code (currencies are converted via CZK). */
 const CURRENCY_ALIASES: Record<string, string> = {
   czk: 'CZK',
   kc: 'CZK',
@@ -149,7 +149,7 @@ const fromCelsius = (c: number, id: keyof typeof TEMPS) =>
 const label = (f: Found): string =>
   f.kind === 'unit' ? f.unit.id : f.kind === 'temp' ? f.id : f.code
 
-/** Hodnota ve společné základní jednotce (nebo null, když kategorie nesedí). */
+/** Value in the shared base unit (or null when the category does not match). */
 function convertOne(
   value: number,
   from: Found,
@@ -178,7 +178,7 @@ function split(q: string): { expr: string; from: string; to?: string } | null {
   if (parts.length > 2) return null
   const left = (parts[0] ?? '').trim()
   const to = parts[1]?.trim()
-  // číselná část končí před první písmenem/symbolem měny
+  // the numeric part ends before the first letter/currency symbol
   const m = /^([\d\s.,+\-*/^()%]*\d[\d\s.,+\-*/^()%]*?)\s*([a-z°€$£][a-z0-9°€$£²/. ]*)$/i.exec(left)
   if (!m) return null
   return { expr: m[1]!, from: m[2]!.trim(), to }
@@ -199,7 +199,7 @@ export function convertUnits(raw: string, ctx: QuickCtx): QuickResult[] {
     if (!to) return []
     targets.push(to)
   } else if (from.kind === 'currency') {
-    // `100 usd` → základní měna z nastavení + EUR + USD
+    // `100 usd` → base currency from settings + EUR + USD
     const codes = [ctx.baseCurrency, 'EUR', 'USD'].filter(
       (c, i, a) => a.indexOf(c) === i && c !== from.code,
     )

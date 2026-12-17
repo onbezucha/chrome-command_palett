@@ -9,14 +9,14 @@ USA|dolar|1|USD|21,500
 `
 
 describe('parseCnb', () => {
-  it('parsuje datum a kurzy, přepočítá na 1 jednotku', () => {
+  it('parses the date and rates, normalizes to 1 unit', () => {
     const r = parseCnb(SAMPLE)!
     expect(r.date).toBe('2026-11-26')
     expect(r.rates.USD).toBeCloseTo(21.5)
     expect(r.rates.JPY).toBeCloseTo(0.141)
     expect(r.rates.CZK).toBe(1)
   })
-  it('neplatný vstup → null', () => {
+  it('invalid input → null', () => {
     expect(parseCnb('')).toBeNull()
     expect(parseCnb('<html>chyba</html>')).toBeNull()
     expect(parseCnb('26.11.2026 #1\nhlavička\n')).toBeNull()

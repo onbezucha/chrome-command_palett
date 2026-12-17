@@ -184,7 +184,7 @@ label.rowitem {
   flex-wrap: wrap;
   gap: 20px;
 }
-/* přepínač */
+/* toggle switch */
 .sw {
   appearance: none;
   flex: none;
@@ -215,7 +215,7 @@ label.rowitem {
   left: 19px;
   background: var(--on-blue);
 }
-/* chipy zdrojů */
+/* source chips */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -255,7 +255,7 @@ label.rowitem {
   outline: 2px solid var(--blue);
   outline-offset: 2px;
 }
-/* číselná pole */
+/* number fields */
 .nf {
   display: flex;
   flex-direction: column;
@@ -293,7 +293,7 @@ label.rowitem {
   color: var(--muted);
   font-size: 12.5px;
 }
-/* klávesy zkratky */
+/* shortcut keys */
 .shortcut {
   display: flex;
   align-items: center;
@@ -330,7 +330,7 @@ kbd {
   color: var(--muted);
   font-style: italic;
 }
-/* tlačítka */
+/* buttons */
 button {
   display: inline-flex;
   align-items: center;
@@ -394,7 +394,7 @@ input:focus-visible {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-/* vyhledávače */
+/* search engines */
 .engine {
   display: grid;
   grid-template-columns: 56px 120px 150px minmax(0, 1fr) 36px;

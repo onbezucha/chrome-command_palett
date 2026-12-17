@@ -5,7 +5,7 @@ export interface Rect {
   height: number
 }
 
-/** Střed okna `size` uvnitř okna `win` (pro fallback popup Command Baru). */
+/** Centre of a `size` window inside window `win` (for the Command Bar fallback popup). */
 export function centerIn(win: Rect, size: { width: number; height: number }): Rect {
   return {
     left: Math.round(win.left + (win.width - size.width) / 2),

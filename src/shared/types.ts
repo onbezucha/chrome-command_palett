@@ -1,18 +1,18 @@
-/** Sdílené typy mezi kontexty rozšíření (service worker, overlay, popup). */
+/** Types shared between extension contexts (service worker, overlay, popup). */
 
 import type { Settings } from './settings'
 
-/** `calc` = okamžité výsledky (výpočty, převody, nástroje); nejsou součástí hledání ani filtrů. */
+/** `calc` = instant results (calculations, conversions, tools); not part of search or filters. */
 export type ResultKind = 'tab' | 'window' | 'bookmark' | 'history' | 'closed' | 'action' | 'calc'
 export type ResultFilter = Exclude<ResultKind, 'calc'>
 
 export type ActionId =
   'new-tab' | 'copy-url' | 'close-others' | 'close-duplicates' | 'to-new-window' | 'open-settings'
 
-/** Akce nad jedním panelem (klávesy Alt+W/P/D/M/N na vybraném řádku). */
+/** Actions on one tab (Alt+W/P/D/M/N on the selected row). */
 export type TabAction = 'close' | 'pin' | 'duplicate' | 'mute' | 'new-window'
 
-/** Co se stane po Enteru na řádku typu `calc` (bez `run` se zkopíruje `copy`). */
+/** What Enter does on a `calc` row (without `run`, `copy` is copied). */
 export type RunSpec =
   | { type: 'timer'; ms: number; label: string }
   | { type: 'cancel-timer'; id: string }
@@ -25,13 +25,13 @@ export interface ResultItem {
   title: string
   url?: string
   subtitle?: string
-  /** ms since epoch; tab.lastAccessed, history.lastVisitTime nebo čas zavření */
+  /** ms since epoch; tab.lastAccessed, history.lastVisitTime or close time */
   lastUsed?: number
-  /** počet návštěv (historie) – pro frecency */
+  /** visit count (history), used for frecency */
   visits?: number
   tabId?: number
   windowId?: number
-  /** id relace pro obnovení nedávno zavřeného panelu */
+  /** session id for restoring a recently closed tab */
   sessionId?: string
   actionId?: ActionId
   keywords?: string[]
@@ -39,14 +39,14 @@ export interface ResultItem {
   muted?: boolean
   discarded?: boolean
   pinned?: boolean
-  /** `calc`: text, který se po Enteru zkopíruje */
+  /** `calc`: text copied on Enter */
   copy?: string
   run?: RunSpec
 }
 
 export interface TimerInfo {
   id: string
-  /** ms since epoch, kdy časovač zazní */
+  /** ms since epoch when the timer fires */
   at: number
   label: string
 }
@@ -54,12 +54,12 @@ export interface TimerInfo {
 export interface IndexData {
   items: ResultItem[]
   settings: Settings
-  /** kurzy CZK za 1 jednotku (statické, nebo z ČNB) a popisek k nim */
+  /** CZK rates per 1 unit (static or from CNB) and their label */
   rates: Record<string, number>
   rateNote: string
   timers: TimerInfo[]
-  /** URL aktivního panelu okna, ze kterého byl Command Bar vyvolán */
+  /** URL of the active tab in the window the Command Bar was opened from */
   activeUrl?: string
-  /** Čas vyvolání zkratky (ms) – pro měření zkratka → vykreslení */
+  /** Time the shortcut was pressed (ms), for measuring shortcut → render */
   invokedAt?: number
 }

@@ -10,7 +10,7 @@ function sniffImageType(b: Uint8Array): string | undefined {
   return undefined
 }
 
-/** Favicon jako data URL; čte se ve service workeru, takže `_favicon` nemusí být dostupné webům. */
+/** Favicon as a data URL; read in the service worker so `_favicon` need not be exposed to websites. */
 export async function getFavicon(pageUrl: string): Promise<string | undefined> {
   if (typeof pageUrl !== 'string' || pageUrl.length > 2048) return undefined
   const src = `${chrome.runtime.getURL('/_favicon/')}?pageUrl=${encodeURIComponent(pageUrl)}&size=32`
@@ -18,7 +18,7 @@ export async function getFavicon(pageUrl: string): Promise<string | undefined> {
   if (!res.ok) return undefined
   const bytes = new Uint8Array(await res.arrayBuffer())
   if (bytes.length === 0 || bytes.length > MAX_BYTES) return undefined
-  // Odpověď z `_favicon` nemusí mít hlavičku Content-Type, typ proto určíme z obsahu.
+  // The `_favicon` response may lack a Content-Type header, so the type is detected from the content.
   const type = sniffImageType(bytes)
   if (!type) return undefined
   let bin = ''
